@@ -12,9 +12,9 @@ export default function Gallery() {
 		<>
 			<Toolbar {...controls} />
 			<ul key={run} className="grid gap-3 min-[380px]:grid-cols-2 sm:grid-cols-3">
-				{collection.map((pose) => (
+				{collection.map((pose, index) => (
 					<li key={pose.name}>
-						<MascotCard {...pose} {...{ playing, speed, shadow, size }} />
+						<MascotCard eager={index === 0} {...pose} {...{ playing, speed, shadow, size }} />
 					</li>
 				))}
 			</ul>

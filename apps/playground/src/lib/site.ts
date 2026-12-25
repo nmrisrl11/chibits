@@ -14,5 +14,7 @@ export const schema = {
 	inLanguage: brand.language,
 	applicationCategory: "DeveloperApplication",
 	operatingSystem: "Web",
+	image: brand.url + "/opengraph-image.png",
+	isAccessibleForFree: true,
 	author: { "@type": "Person", name: brand.author, url: brand.portfolio },
 };

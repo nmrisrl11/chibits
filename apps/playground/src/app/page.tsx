@@ -1,3 +1,4 @@
+import { DialogProvider } from "@/components/dialog-provider";
 import { StatusPreview } from "@/components/status-preview";
 import { title, isPublic, schema } from "@/lib/site";
 import { VercelAnalytics } from "@/components/vercel-analytics";
@@ -8,6 +9,7 @@ import { ExternalLink } from "@/components/external-link";
 import { ArrowUpIcon, ArrowUpRightIcon } from "lucide-react";
 
 export const metadata = {
+	verification: isPublic ? { google: brand.googleVerification } : undefined,
 	alternates: { canonical: "/" },
 	openGraph: {
 		type: "website",
@@ -33,18 +35,20 @@ function Playground() {
 	return (
 		<>
 			<main id="main" tabIndex={-1} data-playground="">
-				<Introduction />
-				<section className="py-9 sm:py-12">
-					<h2
-						id="playground"
-						tabIndex={-1}
-						className="scroll-mt-8 text-2xl font-semibold tracking-tight sm:text-3xl"
-					>
-						{brand.heading}
-					</h2>
-					<p className="mt-2 text-sm text-muted-foreground sm:text-base">{brand.intro}</p>
-					<Gallery />
-				</section>
+				<DialogProvider>
+					<Introduction />
+					<section className="py-9 sm:py-12">
+						<h2
+							id="playground"
+							tabIndex={-1}
+							className="scroll-mt-8 text-2xl font-semibold tracking-tight sm:text-3xl"
+						>
+							{brand.heading}
+						</h2>
+						<p className="mt-2 text-sm text-muted-foreground sm:text-base">{brand.intro}</p>
+						<Gallery />
+					</section>
+				</DialogProvider>
 				<script
 					type="application/ld+json"
 					dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replaceAll("<", "\\u003c") }}

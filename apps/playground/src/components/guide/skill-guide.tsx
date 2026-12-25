@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useState } from "react";
+import { usePlaygroundDialog } from "@/components/dialog-provider";
 import { BookOpenIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogTrigger } from "@/components/ui/dialog";
@@ -9,7 +9,7 @@ import { Dialog, DialogTrigger } from "@/components/ui/dialog";
 const Instructions = dynamic(() => import("./instructions"));
 
 export function SkillGuide() {
-	const [open, setOpen] = useState(false);
+	const { open, setOpen } = usePlaygroundDialog();
 
 	return (
 		<Dialog open={open} onOpenChange={setOpen}>
