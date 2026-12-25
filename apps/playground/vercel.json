@@ -1,0 +1,15 @@
+{
+	"git": { "deploymentEnabled": false },
+	"headers": [
+		{
+			"source": "/(icons/.*|opengraph-image.png|icon.svg|apple-icon.png|favicon.ico)",
+			"headers": [
+				{ "key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=3600" }
+			]
+		},
+		{
+			"source": "/(chibit.txt|mascots/manifest.json)",
+			"headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }]
+		}
+	]
+}
