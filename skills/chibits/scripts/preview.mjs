@@ -18,10 +18,11 @@ for (const input of inputs) {
 		input.endsWith(".json") ? join(dirname(input), basename(input, ".json") + ".webp") : input,
 	);
 	let a;
+	let report;
 
 	if (input.endsWith(".json")) {
 		a = await readJson(input);
-		await inspect(bytes, a);
+		report = await inspect(bytes, a);
 	} else {
 		assert(/\.(png|webp)$/i.test(input), "Expected a PNG or WebP pose or JSON configuration");
 		a = { columns: 1, rows: 1, sequence: [0], durations: [1000] };
@@ -31,6 +32,7 @@ for (const input of inputs) {
 
 	items.push({
 		...a,
+		report,
 		name: basename(dirname(input)) + " / " + name,
 		bytes: bytes.length,
 		url: "data:image/" + type + ";base64," + bytes.toString("base64"),

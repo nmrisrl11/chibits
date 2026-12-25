@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { alignment, checkContacts, soles } from "./motion.mjs";
 import { mkdir, writeFile } from "node:fs/promises";
 import { resolve, dirname, basename, join } from "node:path";
 import { encoder, inspect, readJson, validate } from "./animation.mjs";
@@ -14,9 +15,16 @@ const {
 	quality = 92,
 	padding = 4,
 	offsets = {},
+	anchors,
+	motion,
 	lossless = false,
 } = await readJson(spec);
 const n = validate(a);
+
+checkContacts(motion, a.sequence);
+
+const shifts = anchors === "soles" ? [] : alignment(anchors, n);
+let planted;
 const name = basename(a.src, ".webp");
 
 assert(/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(name), "Use a kebab-case file name");
@@ -73,7 +81,6 @@ for (let i = 0; i < n; i++) {
 		"Invalid offset for " + i,
 	);
 
-	const [dx, dy] = offset;
 	const frame = await img
 		.resize(inner, inner, { fit: "contain", background: "#0000" })
 		.png()
@@ -82,6 +89,16 @@ for (let i = 0; i < n; i++) {
 		.ensureAlpha()
 		.raw()
 		.toBuffer({ resolveWithObject: true });
+
+	if (anchors === "soles") {
+		const point = soles(data, inner, info.channels);
+
+		planted ??= point;
+		shifts.push([planted[0] - point[0], planted[1] - point[1]]);
+	}
+
+	const dx = offset[0] + (shifts[i]?.[0] ?? 0);
+	const dy = offset[1] + (shifts[i]?.[1] ?? 0);
 
 	for (let j = 0; j < inner * inner; j++) {
 		if (data[(j + 1) * info.channels - 1] < 24) continue;

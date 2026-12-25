@@ -97,8 +97,60 @@
 			display: block;
 			margin-top: 12px;
 		}
+		nav {
+			padding: 14px;
+			border-radius: 16px;
+			background: var(--paper);
+			border: 1px solid var(--border);
+		}
+		article {
+			box-shadow: 0 4px 16px #0001;
+			border-radius: 18px;
+		}
+		h1 {
+			letter-spacing: -0.04em;
+			margin-bottom: 8px;
+		}
+		summary {
+			cursor: pointer;
+			font-weight: 600;
+			padding: 12px 0;
+		}
+		details {
+			margin-top: 16px;
+			border-top: 1px solid var(--border);
+		}
+		.proof {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 6px;
+		}
+		.proof canvas {
+			width: 100%;
+			display: block;
+			background: repeating-conic-gradient(#ccc 0 25%, white 0 50%) 0 0/16px 16px;
+		}
+		.proof span {
+			width: 82px;
+			font-size: 12px;
+			font-variant-numeric: tabular-nums;
+		}
+		.proof span canvas {
+			image-rendering: pixelated;
+		}
+		body:has(#grid:checked) figure {
+			background: repeating-conic-gradient(#8883 0 25%, transparent 0 50%) 0 0/16px 16px;
+		}
+		button:focus-visible,
+		summary:focus-visible {
+			outline: 3px solid currentColor;
+			outline-offset: 3px;
+		}
 	</style>
 	<h1>Chibits · Review</h1>
+	<p>
+		Compare poses, slow down a loop or open a sheet’s inspection panel to check individual drawings.
+	</p>
 	<nav>
 		<button id="all">Play all</button><button id="restart">Replay</button>
 		<select id="speed" aria-label="Speed">
@@ -115,6 +167,7 @@
 		</select>
 		<label><input type="checkbox" id="dark" /> Dark</label
 		><label><input type="checkbox" id="shadow" checked /> CSS shadows</label>
+		<label><input type="checkbox" id="grid" /> Checkerboard</label>
 	</nav>
 	<main></main>
 	<template

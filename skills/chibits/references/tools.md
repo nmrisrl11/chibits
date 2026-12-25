@@ -2,7 +2,7 @@
 
 Use Node 22.12+ or 24. Run from the target project. Replace SKILL with the absolute folder containing SKILL.md. Quote paths with spaces. Use new output names. Examples assume a private ignored .mascot directory.
 
-Sharp is an authoring tool only. Chibits already provides it. If check-tools reports missing Sharp, run `npm install --prefix .mascot/tools --no-save --no-package-lock sharp@0.35.6`. Verify by rerunning check-tools.mjs. Keep .mascot ignored and leave application dependencies unchanged. The scripts also resolve an existing installation in the working project or skill folder. Stills-only previews and config-only validation need no Sharp.
+Run `node "SKILL/scripts/check-tools.mjs" --setup --character pip` with the chosen slug. Without flags it only diagnoses. Setup protects .mascot with a nested ignore file, creates the private profile once, reuses an available Sharp or installs sharp@0.35.6 under .mascot/tools and tests actual WebP encoding and decoding. Check for an existing tracked .mascot directory before saving private material. A broken native module requires diagnosis, not repeated installation. Stills-only previews and config-only validation need no Sharp.
 
 ## Stills
 
@@ -27,6 +27,28 @@ node "SKILL/scripts/validate.mjs" .mascot/wave-v1/wave.json .mascot/wave-v1/wave
 - Set quality from 1 to 100 or lossless to true. Alpha quality stays at 100. Prefer 224px for small loaders, 288px for most poses.
 - Sequence uses zero-based row-major indices. Durations match sequence length. Scale is a display multiplier. Baseline and shadowWidth are percentages. Optional shadowScale has one multiplier per physical cell.
 
+### Alignment and movement
+
+For planted feet use top-level `"anchors": "soles"` to align the midpoint and bottom of the lowest opaque 4% band to the first drawing. Check the result. Skip this mode for motion off the ground, moving feet, low props, long tails touching the ground or stray marks below the shoes.
+
+For fixed poses measure the same landmark in each resized drawing before offsets. Optional top-level `anchors` is an array of [x,y] pairs in output pixels. The packer translates each cell to match the first anchor and then adds manual offsets. Use a stable torso point or planted boot. Preserve intended bobbing and jumps by leaving the vertical coordinate constant in the anchor data. Never align by a moving tail.
+
+For a conventional biped run, inspect the actual drawings and add a top-level field like this for an eight-step stride.
+
+```json
+{
+	"motion": {
+		"type": "run",
+		"contacts": [
+			{ "step": 0, "foot": "left", "arm": "right" },
+			{ "step": 4, "foot": "right", "arm": "left" }
+		]
+	}
+}
+```
+
+Step is the zero-based playback position. Record the character's leading limbs, not screen sides. Check every contact. Packing rejects repeated feet, identical contact drawings or an arm leading on the same side. These checks depend on accurate annotations. They do not infer anatomy. For other gaits check the intended contact order visually. The encoded scan flags unusually large silhouette changes, similar drawings and jumps in pixel differences, including the loop seam. Check eyes, proportions, outfit details and props against the saved character profile at half speed.
+
 ## Offline review
 
 ```sh
@@ -46,6 +68,8 @@ node "SKILL/scripts/validate.mjs" .mascot/wave-v1/wave.json .mascot/fixed.webp
 
 For offline playback, copy the original configuration beside the repaired sheet as fixed.json. Keep the source files until review is complete.
 
+Open **Inspect** on each animation. Compare each drawing on white, black and checkerboard backgrounds. Review magnified regions grouped by issue. Each tile identifies the cell and coordinates. Use the full JSON report for exact counts.
+
 ## Final review gate
 
 Run validate.mjs with the config and sheet first. Inspect every frame on light and dark backgrounds, then enlarge flagged regions against a contrasting color. Coordinates and cells are zero-based. In alphaReview, detached marks disconnected artwork, pinhole marks a small enclosed opening and row-step marks an abrupt horizontal shift in an outline. The scan uses alpha 48 for connectivity. Faint residue can escape this heuristic. Use transparentRuns for confirmed empty interiors. Check eyes and faces manually even on a clean report.
@@ -56,4 +80,23 @@ Compare with the original pose. Repack broken seams from the unmodified frame or
 node "SKILL/scripts/validate.mjs" .mascot/wave-v1/wave.json .mascot/wave-v1/wave.webp --final .mascot/review.json
 ```
 
-The final check fails on unreviewed candidates or mismatched approval. No review file is needed for an empty report. Keep approvals outside shipped files.
+The final check fails on unreviewed candidates, motion warnings without notes or mismatched approval. No review file is needed for an empty report. Keep approvals outside shipped files. In one-pass mode the agent performs this review, records actual findings and proceeds without asking the user to inspect.
+
+## React export and verification
+
+For a React TypeScript app serving public assets at the root, put each action in its own directory with a matching JSON, WebP and any required review.json. Run from the app root.
+
+```sh
+node "SKILL/scripts/handoff.mjs" .mascot/wave-v1/wave.json .mascot/run-v1/run.json
+```
+
+This rechecks the sheets, skips identical files, refuses conflicting destinations and writes the player, MIT license and runtime configs under src/chibits plus images under public/mascots. Use the host's existing player and paths instead when present. For JS, base paths or other layouts adapt the handoff to the app. Import the named Chibit and action configs, mount the component, switch animation with a key and build the app. Do not stop at copying files.
+
+Use the host browser tests if available. Otherwise for an installed Chrome or Windows Edge, run the following isolated smoke test against a local production preview. Set CHIBITS_BROWSER to a Playwright Chromium channel if necessary.
+
+```sh
+npm install --prefix .mascot/browser --no-save --no-package-lock playwright-core@1.66.1
+node "SKILL/scripts/smoke.mjs" http://127.0.0.1:4173 wave "run=button.run"
+```
+
+Each argument names the sheet, optionally followed by = and a safe local selector that displays it. Use only non-destructive demo controls. The test checks visible decoded sprites, motion over 2.5 seconds at desktop width, a paused mobile reduced-motion view, overflow and page errors. Adapt for long opening holds or custom controls. Also inspect the layout visually.

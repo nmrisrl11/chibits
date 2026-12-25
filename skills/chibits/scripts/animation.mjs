@@ -1,4 +1,5 @@
 import { scanAlpha } from "./alpha-review.mjs";
+import { movement } from "./motion.mjs";
 import { findPatches, checkClear } from "./patches.mjs";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
@@ -8,13 +9,16 @@ import { resolve } from "node:path";
 export const readJson = async (file) =>
 	JSON.parse((await readFile(file, "utf8")).replace(/^\uFEFF/, ""));
 
-export function encoder() {
+export function encoderPath() {
 	const load = createRequire(import.meta.url);
-	const path = load.resolve("sharp", {
+
+	return load.resolve("sharp", {
 		paths: [resolve(".mascot/tools"), process.cwd(), import.meta.dirname],
 	});
+}
 
-	return load(path);
+export function encoder() {
+	return createRequire(import.meta.url)(encoderPath());
 }
 
 export function validate(a) {
@@ -112,5 +116,13 @@ export async function inspect(file, a) {
 		bounds.push([l, t, r, b]);
 	}
 
-	return { width, height, size, bounds, review, alphaReview };
+	return {
+		width,
+		height,
+		size,
+		bounds,
+		review,
+		alphaReview,
+		warnings: movement(rgba, width, size, a, bounds),
+	};
 }

@@ -3,6 +3,118 @@ const get = (id) => document.getElementById(id);
 const media = matchMedia("(prefers-reduced-motion: reduce)");
 const items = JSON.parse(get("items").textContent);
 
+function inspection(el, a) {
+	const { size, review, alphaReview, bounds, warnings } = a.report;
+	const panel = document.createElement("details");
+	const summary = document.createElement("summary");
+
+	summary.textContent =
+		"Inspect · " +
+		bounds.length +
+		" drawings · " +
+		(review.length + alphaReview.length) +
+		" regions · " +
+		warnings.length +
+		" motion flags";
+	panel.append(summary);
+	el.append(panel);
+	panel.ontoggle = async () => {
+		if (!panel.open || panel.dataset.loaded) return;
+
+		panel.dataset.loaded = "yes";
+
+		const img = new Image();
+
+		img.src = a.url;
+		await img.decode();
+
+		function heading(text) {
+			const p = document.createElement("p");
+
+			p.textContent = text;
+			panel.append(p);
+
+			const row = document.createElement("div");
+
+			row.className = "proof";
+			panel.append(row);
+
+			return row;
+		}
+
+		for (const warning of warnings) heading(warning);
+
+		const strip = heading("Cells in drawing order · white, black, transparent");
+
+		for (const cell of bounds.keys()) {
+			const canvas = document.createElement("canvas");
+
+			canvas.width = 384;
+			canvas.height = 128;
+			canvas.setAttribute("aria-label", "Cell " + cell);
+
+			const ctx = canvas.getContext("2d");
+
+			ctx.fillStyle = "white";
+			ctx.fillRect(0, 0, 128, 128);
+			ctx.fillStyle = "black";
+			ctx.fillRect(128, 0, 128, 128);
+
+			for (const x of [0, 128, 256])
+				ctx.drawImage(
+					img,
+					(cell % a.columns) * size,
+					Math.floor(cell / a.columns) * size,
+					size,
+					size,
+					x,
+					0,
+					128,
+					128,
+				);
+
+			strip.append(document.createTextNode("Cell " + cell), canvas);
+		}
+
+		const groups = Map.groupBy([...alphaReview, ...review], (p) => p.issue ?? "Pale region");
+
+		for (const [issue, flags] of groups) {
+			const row = heading(issue + " · cell @ x,y");
+
+			for (const { cell, x, y, count } of flags) {
+				const tile = document.createElement("span");
+
+				tile.textContent = cell + " @ " + x + "," + y;
+				tile.title = count + " pixels";
+
+				const canvas = document.createElement("canvas");
+
+				canvas.width = canvas.height = 82;
+
+				const side = Math.min(size, Math.max(30, Math.ceil(3 * Math.sqrt(count))));
+
+				const start = (v) => Math.min(size - side, Math.max(0, v - Math.floor(side / 2)));
+
+				canvas
+					.getContext("2d")
+					.drawImage(
+						img,
+						(cell % a.columns) * size + start(x),
+						Math.floor(cell / a.columns) * size + start(y),
+						side,
+						side,
+						0,
+						0,
+						82,
+						82,
+					);
+				tile.append(canvas);
+				row.append(tile);
+			}
+		}
+	};
+}
+
 function card(a) {
 	const el = document.querySelector("template").content.firstElementChild.cloneNode(true);
 
@@ -82,6 +194,8 @@ function card(a) {
 	}
 
 	draw();
+
+	if (a.report) inspection(el, a);
 
 	return {
 		set,
