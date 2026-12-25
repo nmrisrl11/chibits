@@ -48,14 +48,16 @@ export function Chibit({
 
 		if (!playing || !Number.isFinite(speed) || speed <= 0 || a.sequence.length < 2) return;
 
-		const media = matchMedia("(prefers-reduced-motion: reduce)");
+		const media = respectReducedMotion ? matchMedia("(prefers-reduced-motion: reduce)") : null;
 		let timer: number,
 			index = cursor.current % a.sequence.length;
 
 		function advance() {
 			clearTimeout(timer);
 
-			if (respectReducedMotion && media.matches) {
+			if (document.hidden) return;
+
+			if (media?.matches) {
 				setStep(0);
 				index = cursor.current % a.sequence.length;
 
@@ -71,11 +73,13 @@ export function Chibit({
 		}
 
 		advance();
-		media.addEventListener("change", advance);
+		media?.addEventListener("change", advance);
+		document.addEventListener("visibilitychange", advance);
 
 		return () => {
 			clearTimeout(timer);
-			media.removeEventListener("change", advance);
+			media?.removeEventListener("change", advance);
+			document.removeEventListener("visibilitychange", advance);
 		};
 	}, [a, playing, speed, respectReducedMotion, frameIndex]);
 

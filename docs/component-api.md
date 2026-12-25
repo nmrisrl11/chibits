@@ -33,3 +33,5 @@ Supply your own transparent sheet with two square cells. Keep the animation obje
 | respectReducedMotion | true                | Display a still when reduced motion is requested. The playground also offers explicit playback |
 
 Keep the MIT notice with copies of the player. Supply artwork you have permission to use.
+
+Playback suspends while the document is hidden. Returning to the tab resumes the current step without advancing through missed frames.
