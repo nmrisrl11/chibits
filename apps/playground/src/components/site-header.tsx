@@ -25,10 +25,7 @@ export function SiteHeader() {
 				<Wordmark />
 				<div className="flex items-center gap-1">
 					<Button variant="ghost" size="default" asChild>
-						<ExternalLink
-							href={brand.repository}
-							title="Star Chibits on GitHub (requires repository access)"
-						>
+						<ExternalLink href={brand.repository} title="Star Chibits on GitHub">
 							<StarIcon />
 							<span className="hidden sm:inline">Star on GitHub</span>
 							<span className="sm:hidden">GitHub</span>

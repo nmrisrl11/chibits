@@ -6,7 +6,7 @@ Install the [skill](../skills/chibits/SKILL.md) once from this checkout with Nod
 npx skills add ./skills/chibits --skill chibits -a codex -g -y
 ```
 
-Open a fresh Codex session in the target app. The skill includes the React player, review templates and validation scripts. Codex checks for Sharp before packing and installs it locally if needed. First use may require network approval. After publication set NEXT_PUBLIC_CHIBITS_SKILL_SOURCE to the GitHub owner/repository slug at build time to show the remote command in the guide.
+Open a fresh Codex session in the target app. The skill includes the React player, review templates and validation scripts. Codex checks for Sharp before packing and installs it locally if needed. First use may require network approval. The production guide uses `NEXT_PUBLIC_CHIBITS_SKILL_SOURCE=nmrisrl11/chibits`. Local previews default to the checkout.
 
 ## Example request
 

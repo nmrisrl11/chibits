@@ -32,7 +32,7 @@ export default function Instructions() {
 						<h3 className="mb-1 font-semibold">Install once</h3>
 						<p className="mb-3">
 							{source.startsWith(".")
-								? "Run this from the " + brand.name + " checkout while the repository is private."
+								? "Run this from the " + brand.name + " checkout."
 								: "Run this in your terminal."}{" "}
 							Use Node.js 24 and Codex with image generation.
 						</p>

@@ -7,7 +7,3 @@ Keep the player React-only. Put playground controls in components/playground/con
 Run `npm run format`, `npm run format:check`, `npm run lint:all`, `npm run typecheck`, `npm run test:skill` and `npm run build`. Include reproduction steps and screenshots for visual changes.
 
 Submit original code under the [MIT license](LICENSE). Respect the [artwork terms](ARTWORK.md). Keep reference photos, generated drafts, credentials and deployment files out of contributions. Report sensitive issues privately to the maintainer.
-
-## Before making the repository public
-
-Verify the repository URL in apps/playground/src/lib/brand.json. Review history for credentials and private references, confirm distribution rights for every included image and audit optional skill sources. Test a fresh checkout without personal skills or cloud access. Keep deployment disabled until the production environment and main branch are protected.

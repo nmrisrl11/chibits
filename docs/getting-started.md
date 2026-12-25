@@ -23,7 +23,7 @@ The first two render the real fallback components without delaying requests or t
 
 - [Gallery data](../apps/playground/src/data/animations.ts) defines the character collections. Match each public URL to a file under [mascots](../examples/mascots).
 - Keep private references and revision folders in the ignored `.mascot/` directory. Keep secrets in local environment files. No API keys are needed to run the gallery.
-- Commit both lockfiles. `package-lock.json` pins npm packages. `skills-lock.json` records optional developer skills. To restore the latter, run `npx skills install` at the root with access to their source repositories. See the [Skills CLI](https://github.com/vercel-labs/skills).
+- Commit both lockfiles. `package-lock.json` pins npm packages. `skills-lock.json` records public developer skills. Keep personal skill entries out of the shared lockfile. To restore the latter, run `npx skills install` at the root with access to their source repositories. See the [Skills CLI](https://github.com/vercel-labs/skills).
 - Installed copies under `.agents/skills/` stay local. The authored [Chibits skill](../skills/chibits/SKILL.md) belongs in source control. The shared editor settings and recommended extensions are tracked.
 - Run `npm run format` before the [verification commands](../README.md#development-scripts).
 

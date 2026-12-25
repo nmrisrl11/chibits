@@ -24,28 +24,12 @@
 			"source": "anthropics/skills",
 			"sourceType": "github"
 		},
-		"load-project-context": {
-			"commit": "38f5dfd6d5162b104b527d28ca128ea57c9b1ad9",
-			"computedHash": "3c8d14b3340fd7e069e9688efb386dce4072dbead9f8b84f80110496bd63bbc8",
-			"installMode": "copy",
-			"skillPath": "skills/load-project-context/SKILL.md",
-			"source": "nmrisrl11/nmrisrl-skills",
-			"sourceType": "github"
-		},
 		"shadcn": {
 			"commit": "c1ead5c92572ce6e95dc7bb3221feaf2b3aa59a7",
 			"computedHash": "388962d16c7a4f13aaeee0d8f128e50a87df8553d42ef7988c39c0e1c74a40e8",
 			"installMode": "copy",
 			"skillPath": "skills/shadcn/SKILL.md",
 			"source": "shadcn-ui/ui",
-			"sourceType": "github"
-		},
-		"sync-and-push": {
-			"commit": "38f5dfd6d5162b104b527d28ca128ea57c9b1ad9",
-			"computedHash": "8a967bc08fbbfb6b62e566fd9e8e92d7fa2fd5a65fa533562dee7fa554a60a94",
-			"installMode": "copy",
-			"skillPath": "skills/sync-and-push/SKILL.md",
-			"source": "nmrisrl11/nmrisrl-skills",
 			"sourceType": "github"
 		},
 		"vercel-react-best-practices": {

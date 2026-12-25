@@ -10,7 +10,7 @@ Chibits turns a character reference into animated WebP sprites for React. Design
 
 ## Install the Codex skill
 
-Run the command below and select Codex. Private repositories require GitHub access. For a local checkout, follow the [local installation guide](docs/creating-mascots.md).
+Run the command below and select Codex. For a local checkout, follow the [local installation guide](docs/creating-mascots.md).
 
 ```sh
 npx skills add nmrisrl11/chibits
