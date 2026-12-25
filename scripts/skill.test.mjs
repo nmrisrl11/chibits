@@ -2,7 +2,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { mkdtemp, readFile, writeFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
+import { alignment, checkContacts, movement } from "../skills/chibits/scripts/motion.mjs";
 import { spawnSync } from "node:child_process";
 import sharp from "sharp";
 import { inspect, validate, readJson } from "../skills/chibits/scripts/animation.mjs";
@@ -11,10 +12,15 @@ const root = "skills/chibits/";
 const recipe = await readJson(root + "assets/templates/recipe.json");
 const source = "examples/mascots/nomer/wave.webp";
 
-function run(command, args, ok = true) {
-	const result = spawnSync(process.execPath, [root + "scripts/" + command + ".mjs", ...args], {
-		encoding: "utf8",
-	});
+function run(command, args, ok = true, cwd = process.cwd()) {
+	const result = spawnSync(
+		process.execPath,
+		[resolve(root + "scripts/" + command + ".mjs"), ...args],
+		{
+			cwd,
+			encoding: "utf8",
+		},
+	);
 
 	assert.equal(result.status === 0, ok, result.stderr);
 
@@ -77,6 +83,16 @@ test("Raw grid and individual frames produce valid versioned exports", async (t)
 
 	assert.equal(report.size, 224);
 
+	const aligned = join(temp, "planted");
+
+	await writeFile(config, JSON.stringify({ ...recipe, input: files, anchors: "soles" }));
+	run("pack", [config, aligned]);
+
+	const planted = await inspect(await readFile(join(aligned, "wave.webp")), recipe.animation);
+	const floor = planted.bounds.map((b) => b[3]);
+
+	assert(Math.max(...floor) - Math.min(...floor) <= 2);
+
 	const review = join(temp, "review.html");
 
 	run("preview", [review, files[0], first, join(v2, "wave.json")]);
@@ -84,10 +100,99 @@ test("Raw grid and individual frames produce valid versioned exports", async (t)
 	const html = await readFile(review, "utf8");
 
 	assert.match(html, /data:image\/webp;base64,/);
+	assert.match(html, /Inspect ·/);
+	assert.match(html, /"alphaReview":/);
 	assert(!html.includes("/*player*/") && !html.includes("/*data*/"));
 	assert.match(run("preview", [review, first], false), /EEXIST/);
 	await writeFile(config, JSON.stringify({ ...recipe, offsets: { 0: [200, 0] } }));
 	assert.match(run("pack", [config, join(temp, "invalid")], false), /Offset clips/);
+});
+
+test("Measured anchors, alternating strides and the playback seam", () => {
+	assert.deepEqual(
+		alignment(
+			[
+				[8, 10],
+				[11, 9],
+			],
+			2,
+		),
+		[
+			[0, 0],
+			[-3, 1],
+		],
+	);
+	assert.throws(() => alignment([[0, 1]], 2), /anchor/);
+
+	const runPlan = {
+		type: "run",
+		contacts: [
+			{ step: 0, foot: "left", arm: "right" },
+			{ step: 2, foot: "right", arm: "left" },
+		],
+	};
+
+	checkContacts(runPlan, [0, 1, 2, 3]);
+	assert.throws(() => checkContacts(runPlan, [0, 1, 0, 2]), /Alternate/);
+	runPlan.contacts[1].arm = "right";
+	assert.throws(() => checkContacts(runPlan, [0, 1, 2, 3]), /Opposite/);
+
+	const data = Buffer.alloc(4 * 4 * 5 * 4, 255);
+
+	for (let y = 0; y < 4; y++)
+		for (let x = 0; x < 20; x++)
+			data.fill(Math.floor(x / 4) * 60, (20 * y + x) * 4, (20 * y + x) * 4 + 3);
+
+	const scan = () =>
+		movement(data, 20, 4, { columns: 5, sequence: [0, 1, 2, 3, 4] }, Array(5).fill([0, 0, 3, 3]));
+
+	assert(scan().includes("Abrupt transition 4 → 0"));
+	assert(scan().includes("Check palette against cell 0 in cell 4"));
+	data.fill(255);
+	assert.match(scan()[0], /Nearly identical/);
+});
+
+test("Setup preserves profiles and handoff checks reviews, conflicts and runtime data", async (t) => {
+	const dir = await mkdtemp(join(tmpdir(), "chibits-flow-"));
+
+	t.after(() => rm(dir, { recursive: true, force: true, maxRetries: 5 }));
+
+	const setup = () => run("check-tools", ["--setup", "--character", "pip"], true, dir);
+
+	setup();
+
+	const profile = join(dir, ".mascot/pip.md");
+
+	await writeFile(profile, "Pip");
+	setup();
+	assert.equal(await readFile(profile, "utf8"), "Pip");
+	assert.match(run("check-tools", ["--setup", "--character", "../test"], false, dir), /kebab-case/);
+	await writeFile(join(dir, "package.json"), JSON.stringify({ dependencies: { react: "19" } }));
+
+	const config = join(dir, "wave.json");
+	const sheet = join(dir, "wave.webp");
+	const a = { ...recipe.animation, transparentRuns: [], privateNotes: "draft" };
+
+	await writeFile(config, JSON.stringify(a));
+	await writeFile(sheet, await readFile(source));
+
+	const { reviewSheet } = await import("../skills/chibits/scripts/review.mjs");
+	const { digest } = await reviewSheet(await readFile(sheet), a);
+
+	const exportFiles = (ok = true) => run("handoff", [config], ok, dir);
+
+	assert.match(exportFiles(false), /review.json/);
+	await writeFile(join(dir, "review.json"), JSON.stringify({ digest, notes: "Fixture" }));
+	exportFiles();
+	exportFiles();
+	assert.deepEqual(await readJson(join(dir, "src/chibits/wave.json")), recipe.animation);
+	assert.deepEqual(await readFile(join(dir, "public/mascots/wave.webp")), await readFile(source));
+
+	const player = join(dir, "src/chibits/chibit.tsx");
+
+	await writeFile(player, "existing");
+	assert.match(exportFiles(false), /Destination conflict/);
+	assert.equal(await readFile(player, "utf8"), "existing");
 });
 
 test("Celebrate interior gaps retain the intended alpha", async () => {
@@ -149,6 +254,22 @@ test("Clear regions reject even one residual alpha unit", async () => {
 	assert.throws(() => checkClear(data, 4, 4, 1, runs), /Residual alpha/);
 	checkClear(data, 4, 4, 1, runs, true);
 	assert.equal(data[7], 0);
+});
+
+test("Every gallery pose has a distinct copyable Codex prompt", async () => {
+	const { characters } = await import("../apps/playground/src/data/animations.ts");
+	const { posePrompt } = await import("../apps/playground/src/data/pose-prompts.ts");
+	const prompts = new Set();
+
+	for (const { poseKey, animation } of Object.values(characters).flat()) {
+		const prompt = posePrompt(poseKey);
+
+		assert.match(prompt, /^\$chibits /);
+		assert.doesNotMatch(prompt, /undefined/);
+		assert(animation.src.includes("/mascots/" + poseKey + ".webp"));
+		assert(!prompts.has(prompt));
+		prompts.add(prompt);
+	}
 });
 
 test("Every gallery preset matches a unique transparent sheet", async () => {

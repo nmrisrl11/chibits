@@ -12,8 +12,8 @@ export function Introduction() {
 				Big personality.
 			</h1>
 			<p className="mt-5 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-				{brand.name} turns a sketch, photo or short description into an animated mascot. Design
-				yours in Codex, then bring it to React with one WebP sheet and a ready-to-use component.
+				{brand.name} turns a sketch, photo or short description into an animated mascot. Let Codex
+				build it into your React app in one pass, or review each design along the way.
 			</p>
 			<div className="mt-6 grid gap-2 min-[400px]:flex">
 				<Button size="lg" asChild>

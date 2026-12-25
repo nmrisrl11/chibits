@@ -1,4 +1,6 @@
 import { track } from "@/lib/analytics";
+import { posePrompt, type PoseKey } from "@/data/pose-prompts";
+import { Snippet } from "@/components/guide/snippet";
 import { sheetFilename } from "@/lib/assets";
 import { Slider } from "@/components/ui/slider";
 import { DownloadSheet } from "./download-sheet";
@@ -16,6 +18,7 @@ import {
 import { PlaybackButton } from "../controls/playback-button";
 
 type Props = {
+	poseKey: PoseKey;
 	name: string;
 	animation: Animation;
 	playing: boolean;
@@ -23,7 +26,7 @@ type Props = {
 	speed: number;
 };
 
-export function FrameInspector({ name, animation, playing, shadow, speed }: Props) {
+export function FrameInspector({ name, poseKey, animation, playing, shadow, speed }: Props) {
 	const [frame, setFrame] = useState<number | undefined>(playing ? undefined : 0);
 	const [current, setCurrent] = useState(0);
 	const count = animation.rows * animation.columns;
@@ -56,78 +59,92 @@ export function FrameInspector({ name, animation, playing, shadow, speed }: Prop
 					title.current.focus();
 				}
 			}}
-			className="subtle-scrollbar max-h-[95dvh] grid-cols-1 overflow-y-auto"
+			className="max-h-[92dvh] grid-cols-1 grid-rows-[auto_minmax(0,1fr)] gap-0 overflow-hidden p-0"
 		>
-			<DialogHeader>
-				<DialogTitle ref={title} tabIndex={-1} className="mr-8">
+			<DialogHeader className="gap-1 border-b p-4 pr-12">
+				<DialogTitle ref={title} tabIndex={-1}>
 					{name}
 				</DialogTitle>
 				<DialogDescription>
 					{animation.columns} × {animation.rows} sprite sheet · {count} frames
 				</DialogDescription>
 			</DialogHeader>
-			<div className="flex justify-center rounded-xl border sprite-stage px-3 pt-10 pb-4">
-				<Chibit
-					respectReducedMotion={false}
-					animation={animation}
-					size={256}
-					playing={frame === undefined}
-					frameIndex={frame}
-					shadow={shadow}
-					speed={speed}
-					onFrame={setCurrent}
-				/>
-			</div>
-			<div className="flex flex-wrap items-center justify-between gap-2">
-				<PlaybackButton
-					playing={frame === undefined}
-					onToggle={() => {
-						track("control_used", {
-							sheet: animation.src,
-							control: frame === undefined ? "pause" : "play",
-						});
-						setFrame(frame === undefined ? current : undefined);
-					}}
-				/>
-				<div className="flex items-center gap-2">
-					<Button
-						variant="outline"
-						size="icon"
-						aria-label="Previous frame"
-						onClick={() => move(-1)}
-					>
-						<ChevronLeftIcon />
-					</Button>
-					<span className="min-w-14 text-center font-mono text-xs">
-						{(frame ?? current) + 1} / {count}
-					</span>
-					<Button variant="outline" size="icon" aria-label="Next frame" onClick={() => move(1)}>
-						<ChevronRightIcon />
-					</Button>
+			<div
+				className="subtle-scrollbar grid grid-cols-1 gap-4 overflow-y-auto overscroll-contain p-4"
+				role="region"
+				aria-label="Animation controls and exports"
+				tabIndex={0}
+			>
+				<div className="flex justify-center rounded-xl border sprite-stage px-3 pt-10 pb-4">
+					<Chibit
+						respectReducedMotion={false}
+						animation={animation}
+						size={256}
+						playing={frame === undefined}
+						frameIndex={frame}
+						shadow={shadow}
+						speed={speed}
+						onFrame={setCurrent}
+					/>
 				</div>
+				<div className="flex flex-wrap items-center justify-between gap-2">
+					<PlaybackButton
+						playing={frame === undefined}
+						onToggle={() => {
+							track("control_used", {
+								sheet: animation.src,
+								control: frame === undefined ? "pause" : "play",
+							});
+							setFrame(frame === undefined ? current : undefined);
+						}}
+					/>
+					<div className="flex items-center gap-2">
+						<Button
+							variant="outline"
+							size="icon"
+							aria-label="Previous frame"
+							onClick={() => move(-1)}
+						>
+							<ChevronLeftIcon />
+						</Button>
+						<span className="min-w-14 text-center font-mono text-xs">
+							{(frame ?? current) + 1} / {count}
+						</span>
+						<Button variant="outline" size="icon" aria-label="Next frame" onClick={() => move(1)}>
+							<ChevronRightIcon />
+						</Button>
+					</div>
+				</div>
+				<Slider
+					min={0}
+					max={count - 1}
+					name="frame"
+					aria-label="Frame"
+					aria-valuetext={(frame ?? current) + 1 + " of " + count}
+					value={[frame ?? current]}
+					onValueChange={([v]) => setFrame(v)}
+					onValueCommit={() => track("control_used", { sheet: animation.src, control: "scrub" })}
+				/>
+				<div className="grid gap-2 sm:grid-cols-2">
+					<DownloadSheet src={animation.src} name={name} />
+					<CopyComponent animation={animation} name={name} />
+				</div>
+				<details className="rounded-lg border px-3 text-sm">
+					<summary className="cursor-pointer py-3 font-medium">Sample Codex prompt</summary>
+					<div className="pb-3">
+						<Snippet label="example prompt" text={posePrompt(poseKey)} sheet={animation.src} />
+					</div>
+				</details>
+				<p className="text-xs text-muted-foreground">
+					Save the code as <code>chibit.tsx</code> and put{" "}
+					<code>{sheetFilename(animation.src)}</code> in <code>public/</code>. Render the default
+					export as <code>&lt;Chibit /&gt;</code>.
+				</p>
+				<p className="text-xs text-muted-foreground">
+					The code is MIT licensed. Mascot artwork is reserved. Use your own sheet for public
+					projects.
+				</p>
 			</div>
-			<Slider
-				min={0}
-				max={count - 1}
-				name="frame"
-				aria-label="Frame"
-				aria-valuetext={(frame ?? current) + 1 + " of " + count}
-				value={[frame ?? current]}
-				onValueChange={([v]) => setFrame(v)}
-				onValueCommit={() => track("control_used", { sheet: animation.src, control: "scrub" })}
-			/>
-			<div className="grid gap-2 sm:grid-cols-2">
-				<DownloadSheet src={animation.src} name={name} />
-				<CopyComponent animation={animation} name={name} />
-			</div>
-			<p className="text-xs text-muted-foreground">
-				Save the code as <code>chibit.tsx</code> and put <code>{sheetFilename(animation.src)}</code>{" "}
-				in <code>public/</code>. Render the default export as <code>&lt;Chibit /&gt;</code>.
-			</p>
-			<p className="text-xs text-muted-foreground">
-				The code is MIT licensed. Mascot artwork is reserved. Use your own sheet for public
-				projects.
-			</p>
 		</DialogContent>
 	);
 }

@@ -1,10 +1,11 @@
 import { useState, useEffect, useRef } from "react";
 import { characters } from "@/data/animations";
+import { usePlayback } from "@/hooks/use-playback";
 
 export function usePlayground() {
 	const [character, setCharacter] = useState<keyof typeof characters>("Nomer");
 	const collection = characters[character];
-	const [playing, setPlaying] = useState(false);
+	const [playing, setPlaying] = usePlayback();
 	const [shadow, setShadow] = useState(true);
 	const [speed, setSpeed] = useState(1);
 	const [size, setSize] = useState(144);
@@ -27,23 +28,6 @@ export function usePlayground() {
 	);
 
 	const [run, setRun] = useState(0);
-
-	useEffect(() => {
-		const media = matchMedia("(prefers-reduced-motion: reduce)");
-
-		const sync = () => {
-			if (media.matches) setPlaying(false);
-		};
-
-		const start = requestAnimationFrame(() => setPlaying(!media.matches));
-
-		media.addEventListener("change", sync);
-
-		return () => {
-			cancelAnimationFrame(start);
-			media.removeEventListener("change", sync);
-		};
-	}, []);
 
 	return {
 		character,

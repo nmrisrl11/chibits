@@ -1,10 +1,11 @@
 import { assetUrl, gallerySource } from "../lib/assets.ts";
 import type { Animation } from "chibits";
+import type { PoseKey } from "./pose-prompts";
 
 type Preset = Pick<Animation, "durations" | "shadowWidth"> &
 	Partial<Omit<Animation, "src" | "durations" | "shadowWidth">>;
 
-function pose(name: string, path: string, settings: Preset) {
+function pose(name: string, path: PoseKey, settings: Preset) {
 	const {
 		columns = 3,
 		rows = 2,
@@ -21,7 +22,12 @@ function pose(name: string, path: string, settings: Preset) {
 
 	const src = gallerySource(animation.src);
 
-	return { name, animation, preview: src === animation.src ? animation : { ...animation, src } };
+	return {
+		name,
+		poseKey: path,
+		animation,
+		preview: src === animation.src ? animation : { ...animation, src },
+	};
 }
 
 export const characters = {

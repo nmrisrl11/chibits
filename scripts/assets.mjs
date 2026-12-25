@@ -10,6 +10,7 @@ import {
 } from "@aws-sdk/client-s3";
 import { inspect } from "../skills/chibits/scripts/animation.mjs";
 import { characters } from "../apps/playground/src/data/animations.ts";
+import { reference, wave } from "../apps/playground/src/data/reference.ts";
 import sharp from "sharp";
 import { assetsBase, previewCell, previewPath } from "../apps/playground/src/lib/assets.ts";
 
@@ -18,6 +19,7 @@ const { values, positionals } = parseArgs({
 	options: {
 		sync: { type: "boolean" },
 		previews: { type: "boolean" },
+		reference: { type: "boolean" },
 		"dry-run": { type: "boolean" },
 		verify: { type: "boolean" },
 	},
@@ -28,6 +30,7 @@ assert(
 	"Pass one gallery file to assets:upload or no files to assets:sync",
 );
 assert(!(values.verify && values["dry-run"]), "Choose one read-only mode");
+assert(!values.reference || (values.sync && !values.previews), "Use --reference with sync only");
 
 const cache = "public, max-age=31536000, immutable";
 const bucket = "assets";
@@ -35,7 +38,7 @@ const prefix = new URL(assetsBase).pathname.slice(1);
 
 assert(/^chibits\/v[1-9]\d*$/.test(prefix), "Invalid versioned prefix");
 
-const entries = Object.values(characters)
+const gallery = Object.values(characters)
 	.flat()
 	.map(({ animation }) => {
 		const path = animation.src.slice(animation.src.lastIndexOf("/mascots/")).split("?")[0];
@@ -52,6 +55,15 @@ const entries = Object.values(characters)
 		};
 	});
 
+const entries = values.reference
+	? Object.values(reference).map((path) => ({
+			animation: path === wave.src ? wave : null,
+			file: resolve("examples" + path),
+			Key: prefix + path,
+			url: assetsBase + path,
+		}))
+	: gallery;
+
 assert.equal(new Set(entries.map((e) => e.Key)).size, entries.length, "Duplicate object key");
 
 const plan = values.sync ? entries : entries.filter((e) => e.file === resolve(positionals[0]));
@@ -62,6 +74,14 @@ const files = [];
 
 for (const entry of plan) {
 	let Body = await readFile(entry.file);
+
+	if (!entry.animation) {
+		const meta = await sharp(Body).metadata();
+
+		assert(meta.format === "webp" && meta.width === 512 && meta.height === 512);
+		files.push({ ...entry, Body });
+		continue;
+	}
 
 	const { size } = await inspect(Body, entry.animation);
 
@@ -87,7 +107,7 @@ for (const entry of plan) {
 }
 
 function disposition(path) {
-	if (values.previews) return "inline";
+	if (values.previews || values.reference) return "inline";
 
 	return 'attachment; filename="' + path.split("/").pop() + '"';
 }

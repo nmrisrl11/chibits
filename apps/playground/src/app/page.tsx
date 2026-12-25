@@ -6,7 +6,7 @@ import brand from "@/lib/brand.json";
 import Gallery from "@/components/playground/gallery";
 import { Introduction } from "@/components/introduction";
 import { ExternalLink } from "@/components/external-link";
-import { ArrowUpIcon, ArrowUpRightIcon } from "lucide-react";
+import { ArrowUpIcon, ArrowUpRightIcon, CoffeeIcon } from "lucide-react";
 
 export const metadata = {
 	verification: isPublic ? { google: brand.googleVerification } : undefined,
@@ -55,18 +55,27 @@ function Playground() {
 				/>
 				{isPublic && <VercelAnalytics />}
 			</main>
-			<footer className="mt-auto flex items-center justify-between gap-2 border-t py-6 text-xs text-muted-foreground sm:text-sm">
-				<span>
-					Made by{" "}
+			<footer className="mt-auto flex flex-wrap items-start justify-between gap-x-4 border-t py-5 text-xs text-muted-foreground sm:text-sm">
+				<div className="flex flex-col items-start sm:flex-row sm:items-center sm:gap-5">
+					<span>
+						Made by{" "}
+						<ExternalLink
+							className="inline-flex items-center gap-0.5 py-2 font-medium text-foreground underline-offset-4 hover:underline"
+							href={brand.portfolio}
+							title={brand.author + " portfolio"}
+						>
+							{brand.author}
+							<ArrowUpRightIcon aria-hidden className="size-3.5" />
+						</ExternalLink>
+					</span>
 					<ExternalLink
-						className="inline-flex items-center gap-0.5 font-medium text-foreground underline-offset-4 hover:underline"
-						href={brand.portfolio}
-						title={brand.author + " portfolio"}
+						href="https://buymeacoffee.com/nmrisrl11"
+						className="inline-flex items-center gap-1.5 py-2 underline-offset-4 hover:text-foreground hover:underline"
 					>
-						{brand.author}
-						<ArrowUpRightIcon aria-hidden className="size-3.5" />
+						<CoffeeIcon aria-hidden className="size-3.5" />
+						Buy me a coffee
 					</ExternalLink>
-				</span>
+				</div>
 				<a
 					href="#top"
 					title="Back to top"

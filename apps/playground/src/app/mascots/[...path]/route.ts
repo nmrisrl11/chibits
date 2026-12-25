@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { characters } from "@/data/animations";
+import { reference } from "@/data/reference";
 import { isPublic } from "@/lib/site";
 
 export const dynamic = "force-static";
@@ -10,9 +11,12 @@ export const dynamicParams = false;
 const paths = new Set(
 	isPublic
 		? []
-		: Object.values(characters)
-				.flat()
-				.map(({ animation }) => animation.src),
+		: [
+				...Object.values(reference),
+				...Object.values(characters)
+					.flat()
+					.map(({ animation }) => animation.src),
+			],
 );
 
 export function generateStaticParams() {

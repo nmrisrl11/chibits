@@ -1,0 +1,9 @@
+{
+	"src": "/mascots/reference/lina-wave.webp",
+	"columns": 3,
+	"rows": 2,
+	"sequence": [2, 4, 3, 4, 5, 2, 4, 3, 4, 2, 1, 0, 1],
+	"durations": [200, 110, 165, 105, 110, 95, 105, 180, 105, 210, 150, 1050, 150],
+	"baseline": 94,
+	"shadowWidth": 32
+}
