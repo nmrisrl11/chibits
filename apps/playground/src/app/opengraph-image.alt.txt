@@ -1,0 +1,1 @@
+Chibits — Tiny characters. Big personality. Animated mascots for React. A nine-frame sheet shows the logo winking and smiling. Install with npx skills add nmrisrl11/chibits.

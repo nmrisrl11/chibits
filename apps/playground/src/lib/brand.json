@@ -1,0 +1,28 @@
+{
+	"name": "Chibits",
+	"url": "https://chibits.vercel.app",
+	"language": "en",
+	"author": "Nomer Israel",
+	"portfolio": "https://nmrisrl.dev",
+	"heading": "Playground",
+	"tagline": "Animated mascots for React",
+	"description": "Create animated chibi mascots with the Chibits Codex skill. Preview WebP sprite sheets frame by frame and copy a React component for your own project.",
+	"intro": "Pick a mascot to inspect frames, copy the React component or download the sheet.",
+	"copiedEvent": "chibits:copied",
+	"iconPrefix": "/icons/chibits-",
+	"status": {
+		"404": {
+			"title": "Page not found",
+			"description": "This page may have moved or the link may be incomplete."
+		},
+		"500": {
+			"title": "Something went wrong",
+			"description": "The playground couldn’t load. Give it another try."
+		},
+		"retry": "Try again",
+		"back": "Back to playground",
+		"loading": "Loading the playground…"
+	},
+	"repository": "https://github.com/nmrisrl11/chibits",
+	"keywords": ["Chibits", "chibi mascots", "React animation", "WebP sprite sheets", "Codex skill"]
+}
