@@ -1,0 +1,108 @@
+import { RotateCcwIcon } from "lucide-react";
+import { Slider } from "@/components/ui/slider";
+import {
+	Select,
+	SelectContent,
+	SelectGroup,
+	SelectItem,
+	SelectTrigger,
+	SelectValue,
+} from "@/components/ui/select";
+import { characters } from "@/data/animations";
+import { Button } from "@/components/ui/button";
+import { Switch } from "@/components/ui/switch";
+import { PlaybackButton } from "./playback-button";
+import type { usePlayground } from "../use-playground";
+
+export function Toolbar({
+	character,
+	setCharacter,
+	playing,
+	setPlaying,
+	shadow,
+	setShadow,
+	speed,
+	setSpeed,
+	size,
+	resize,
+	run,
+	setRun,
+}: ReturnType<typeof usePlayground>) {
+	return (
+		<div className="mt-7 mb-5 flex flex-wrap items-center justify-between gap-4 text-sm">
+			<div className="flex flex-wrap items-center gap-2">
+				<Select
+					name="character"
+					value={character}
+					onValueChange={(value) => {
+						if (value in characters) setCharacter(value as keyof typeof characters);
+					}}
+				>
+					<SelectTrigger aria-label="Character">
+						<SelectValue />
+					</SelectTrigger>
+					<SelectContent position="popper">
+						<SelectGroup>
+							{Object.keys(characters).map((name) => (
+								<SelectItem key={name} value={name}>
+									{name}
+								</SelectItem>
+							))}
+						</SelectGroup>
+					</SelectContent>
+				</Select>
+				<PlaybackButton all playing={playing} onToggle={() => setPlaying(!playing)} />
+				<Button
+					variant="outline"
+					size="icon"
+					aria-label="Replay all"
+					onClick={() => {
+						setRun(run + 1);
+						setPlaying(true);
+					}}
+				>
+					<RotateCcwIcon />
+				</Button>
+				<Select
+					name="playback-speed"
+					value={String(speed)}
+					onValueChange={(v) => setSpeed(Number(v))}
+				>
+					<SelectTrigger aria-label="Playback speed">
+						<SelectValue />
+					</SelectTrigger>
+					<SelectContent position="popper">
+						<SelectGroup>
+							{[0.25, 0.5, 1, 1.5, 2].map((s) => (
+								<SelectItem key={s} value={String(s)}>
+									{s}×
+								</SelectItem>
+							))}
+						</SelectGroup>
+					</SelectContent>
+				</Select>
+			</div>
+			<div className="flex flex-wrap items-center gap-4">
+				<label className="flex flex-wrap items-center gap-2">
+					Size
+					<Slider
+						name="sprite-size"
+						aria-label="Size"
+						aria-valuetext={size + " pixels"}
+						min={80}
+						max={168}
+						step={8}
+						value={[size]}
+						onValueChange={resize}
+						className="w-20 sm:w-28"
+					/>
+					<span className="w-11 font-mono text-xs text-muted-foreground">{size}px</span>
+				</label>
+				<label className="flex cursor-pointer items-center gap-2 border-l pl-4">
+					Shadows
+					<Switch name="shadows" checked={shadow} onCheckedChange={setShadow} />
+				</label>
+			</div>
+		</div>
+	);
+}
