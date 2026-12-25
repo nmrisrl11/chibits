@@ -1,4 +1,4 @@
-import { assetUrl } from "../lib/assets.ts";
+import { assetUrl, gallerySource } from "../lib/assets.ts";
 import type { Animation } from "chibits";
 
 type Preset = Pick<Animation, "durations" | "shadowWidth"> &
@@ -19,7 +19,9 @@ function pose(name: string, path: string, settings: Preset) {
 		...options,
 	};
 
-	return { name, animation };
+	const src = gallerySource(animation.src);
+
+	return { name, animation, preview: src === animation.src ? animation : { ...animation, src } };
 }
 
 export const characters = {

@@ -10,9 +10,13 @@ const FrameInspector = dynamic(() =>
 	import("./inspector/frame-inspector").then((m) => m.FrameInspector),
 );
 
-type Props = ComponentProps<typeof FrameInspector> & { size: number; eager: boolean };
+type Props = ComponentProps<typeof FrameInspector> & {
+	size: number;
+	eager: boolean;
+	preview: ComponentProps<typeof Chibit>["animation"];
+};
 
-export function MascotCard({ size, eager, ...props }: Props) {
+export function MascotCard({ size, eager, preview, ...props }: Props) {
 	const { name, animation, shadow, playing, speed } = props;
 	const { open, setOpen, covered } = usePlaygroundDialog();
 	const { stage, loaded, visible } = useCardVisibility(eager);
@@ -28,7 +32,7 @@ export function MascotCard({ size, eager, ...props }: Props) {
 					{loaded && (
 						<Chibit
 							respectReducedMotion={false}
-							animation={animation}
+							animation={preview}
 							size={size}
 							shadow={shadow}
 							speed={speed}

@@ -183,3 +183,33 @@ test("Every gallery preset matches a unique transparent sheet", async () => {
 		await inspect("examples" + path, animation);
 	}
 });
+
+test("Only production gallery previews use the smaller R2 variant", () => {
+	const check = spawnSync(
+		process.execPath,
+		[
+			"--input-type=module",
+			"-e",
+			'import {characters} from "./apps/playground/src/data/animations.ts";console.log(JSON.stringify(Object.values(characters).flat()))',
+		],
+		{
+			encoding: "utf8",
+			env: {
+				...process.env,
+				NODE_ENV: "production",
+				NEXT_PUBLIC_CHIBITS_PRODUCTION: "true",
+				NEXT_PUBLIC_ASSETS_URL: "https://example.org/v1",
+			},
+		},
+	);
+
+	assert.equal(check.status, 0, check.stderr);
+
+	for (const { animation, preview } of JSON.parse(check.stdout)) {
+		assert(animation.src.startsWith("https://example.org/v1/mascots/"));
+		assert.deepEqual(preview, {
+			...animation,
+			src: animation.src.replace("/mascots/", "/previews-192/"),
+		});
+	}
+});

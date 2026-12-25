@@ -10,12 +10,14 @@ import {
 } from "@aws-sdk/client-s3";
 import { inspect } from "../skills/chibits/scripts/animation.mjs";
 import { characters } from "../apps/playground/src/data/animations.ts";
-import { assetsBase } from "../apps/playground/src/lib/assets.ts";
+import sharp from "sharp";
+import { assetsBase, previewCell, previewPath } from "../apps/playground/src/lib/assets.ts";
 
 const { values, positionals } = parseArgs({
 	allowPositionals: true,
 	options: {
 		sync: { type: "boolean" },
+		previews: { type: "boolean" },
 		"dry-run": { type: "boolean" },
 		verify: { type: "boolean" },
 	},
@@ -40,11 +42,13 @@ const entries = Object.values(characters)
 
 		assert(/^\/mascots\/[a-z0-9-]+\/[a-z0-9-]+\.webp$/.test(path));
 
+		const keyPath = values.previews ? previewPath(path) : path;
+
 		return {
 			animation,
 			file: resolve("examples" + path),
-			Key: prefix + path,
-			url: assetsBase + path,
+			Key: prefix + keyPath,
+			url: assetsBase + keyPath,
 		};
 	});
 
@@ -57,13 +61,34 @@ assert(plan.length, "Expected an active gallery sheet under examples/mascots");
 const files = [];
 
 for (const entry of plan) {
-	const Body = await readFile(entry.file);
+	let Body = await readFile(entry.file);
 
-	await inspect(Body, entry.animation);
+	const { size } = await inspect(Body, entry.animation);
+
+	if (values.previews) {
+		assert(size > previewCell, "Preview must be smaller than its source");
+
+		const originalBytes = Body.length;
+
+		Body = await sharp(Body)
+			.resize(entry.animation.columns * previewCell, entry.animation.rows * previewCell, {
+				fit: "fill",
+			})
+			.webp({ quality: 84, alphaQuality: 100, effort: 5 })
+			.toBuffer();
+
+		const preview = await inspect(Body, entry.animation);
+
+		assert.equal(preview.size, previewCell);
+		assert(Body.length < originalBytes, "Preview did not reduce bytes: " + entry.file);
+	}
+
 	files.push({ ...entry, Body });
 }
 
 function disposition(path) {
+	if (values.previews) return "inline";
+
 	return 'attachment; filename="' + path.split("/").pop() + '"';
 }
 

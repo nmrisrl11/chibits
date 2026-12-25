@@ -3,15 +3,16 @@ import { readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { gzipSync } from "node:zlib";
 import { characters } from "../apps/playground/src/data/animations.ts";
-import { assetsBase } from "../apps/playground/src/lib/assets.ts";
+import { assetsBase, previewPath } from "../apps/playground/src/lib/assets.ts";
 
 const app = "apps/playground";
 const next = join(app, ".next");
 const html = await readFile(join(next, "server/app/index.html"), "utf8");
 
 assert(
-	html.includes(assetsBase + "/mascots/"),
-	"Production must reference the versioned R2 prefix",
+	html.includes(assetsBase + previewPath("/mascots/")) &&
+		!html.includes("url(&quot;" + assetsBase + "/mascots/"),
+	"The production gallery must reference R2 previews",
 );
 
 const initial = new Set(

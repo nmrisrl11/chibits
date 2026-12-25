@@ -8,3 +8,15 @@ const base =
 export function assetUrl(path: string) {
 	return base + path;
 }
+
+export const previewCell = 192;
+
+export function previewPath(path: string) {
+	return path.replace("/mascots/", "/previews-" + previewCell + "/");
+}
+
+export function gallerySource(src: string) {
+	return base && src.startsWith(base + "/mascots/")
+		? base + previewPath(src.slice(base.length))
+		: src;
+}
