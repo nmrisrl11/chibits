@@ -1,9 +1,24 @@
 import { SiteHeader } from "@/components/site-header";
 import { title, isPublic } from "@/lib/site";
 import brand from "@/lib/brand.json";
-import { GeistSans } from "geist/font/sans";
-import { GeistMono } from "geist/font/mono";
+import localFont from "next/font/local";
 import "./globals.css";
+
+const GeistSans = localFont({
+	src: "../../../../node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2",
+	weight: "100 900",
+	display: "swap",
+	variable: "--font-geist-sans",
+});
+
+const GeistMono = localFont({
+	src: "../../../../node_modules/@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2",
+	weight: "100 900",
+	display: "swap",
+	preload: false,
+	adjustFontFallback: false,
+	variable: "--font-geist-mono",
+});
 
 export const metadata = {
 	robots: { index: isPublic, follow: isPublic },
