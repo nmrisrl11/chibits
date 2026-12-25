@@ -1,0 +1,38 @@
+{
+	"name": "chibits-workspace",
+	"private": true,
+	"workspaces": [
+		"apps/*",
+		"packages/*"
+	],
+	"scripts": {
+		"dev": "npm run dev -w playground",
+		"build": "npm run build -w playground",
+		"typecheck": "npm run typecheck -w playground",
+		"lint": "oxlint .",
+		"lint:fix": "oxlint . --fix",
+		"format": "oxfmt . --write && node scripts/spacing.mjs --write",
+		"format:check": "oxfmt . --check && node scripts/spacing.mjs",
+		"lint:tailwind": "tailwind-lint --config apps/playground/src/app/globals.css \"apps/playground/src/**/*.{js,jsx,ts,tsx,css,mdx}\"",
+		"lint:tailwind:fix": "npm run lint:tailwind -- --fix",
+		"lint:all": "npm run lint && npm run lint:tailwind",
+		"brand": "node scripts/brand-assets.mjs",
+		"test:skill": "node --test scripts/skill.test.mjs scripts/copied-chibit.test.mjs",
+		"hooks:install": "lefthook install",
+		"assets:upload": "node --env-file-if-exists=.env.local scripts/assets.mjs",
+		"assets:sync": "node --env-file-if-exists=.env.local scripts/assets.mjs --sync",
+		"assets:verify": "node scripts/assets.mjs --sync --verify",
+		"bundle:check": "node scripts/check-bundle.mjs",
+		"build:vercel": "node scripts/build-vercel.mjs && npm run bundle:check -- --vercel"
+	},
+	"devDependencies": {
+		"@aws-sdk/client-s3": "^3.1197.0",
+		"lefthook": "^2.3.3",
+		"opentype.js": "^1.3.4",
+		"oxfmt": "^0.84.0",
+		"oxlint": "^1.99.0",
+		"sharp": "^0.35.6",
+		"tailwind-lint": "^0.17.3",
+		"typescript": "^6.0.3"
+	}
+}

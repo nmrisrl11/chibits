@@ -1,0 +1,9 @@
+docs/
+skills/
+scripts/
+.agents/
+.vscode/
+.mascot/
+**/.env*
+**/*.tsbuildinfo
+packages/chibit/examples/

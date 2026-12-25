@@ -1,0 +1,37 @@
+node_modules/
+.next/
+.vercel/
+.env*
+*.tsbuildinfo
+next-env.d.ts
+.mascot/
+
+# Installed development skills and local agent state
+/.agents/skills/
+/.codex/
+/.claude/
+!.env.example
+/.vscode/*
+!/.vscode/settings.json
+!/.vscode/extensions.json
+
+# Generated output, tests, local artifacts
+coverage/
+dist/
+out/
+build/
+.turbo/
+.cache/
+playwright-report/
+test-results/
+*.log
+*.pem
+*.key
+.DS_Store
+Thumbs.db
+
+# Personal Lefthook overrides
+/lefthook-local.yml
+.vercel
+.env*
+!/apps/playground/.env.example
