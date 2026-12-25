@@ -105,6 +105,8 @@ function walk(dir) {
 
 		const path = join(dir, entry.name);
 
+		if (path === "launch-video") continue;
+
 		if (entry.isDirectory()) walk(path);
 		else if (entry.isFile() && /\.[cm]?[jt]sx?$/.test(path)) space(path);
 	}

@@ -1,5 +1,42 @@
 # Chibits skill acceptance tests
 
+## Lina · Published project install and automatic discovery
+
+**Passed on Windows in two complementary tests.** The first exercised the published workflow from a photo to a React build. The second isolated automatic discovery in new Codex sessions. We have yet to run generation and integration in the same fresh session with no global copy.
+
+### Published one-pass workflow
+
+In a new Git repository named `chibits-github-photo`, scaffolded with Vite 8.4.6, React 19 and TypeScript on Node 24.14.0, we installed from GitHub with the project command.
+
+```sh
+npx skills add nmrisrl11/chibits --skill chibits -a codex -y
+```
+
+- **Source.** `skills-lock.json` pinned [66e57c2](https://github.com/nmrisrl11/chibits/tree/66e57c2186951feac9f4b83f7332ea48ddb9d422). The existing session also had a global copy. All authoring commands used the installed project directory.
+- **Setup.** The agent ran `check-tools.mjs --setup --character lina`. It created a private profile, installed Sharp under `.mascot/tools` and verified WebP support. Git ignored the reference. The user supplied no manual dependency setup, file copies or design approvals.
+- **Artwork.** Starting from [the sample photo](../examples/mascots/reference/photo.webp) alone, the agent generated a new character, raised-hand pose and six drawings for a double wave with a blink. The resulting test sheet differs from the playground example.
+- **Recovery.** Packing initially failed with `EEXIST` because the agent had created the output directory. It retried with a new path and centered the character in a further revision. Use a fresh destination that the packer can create.
+- **Review.** The final 3 × 2 transparent WebP used 288px cells, quality 92 and 109,874 bytes. The offline preview showed all six drawings on white, black and checkerboard backgrounds. Inspection identified seven intentional openings between curls and 180 light regions in facial and clothing details. Final validation passed with the recorded review digest and zero motion warnings.
+- **React.** Handoff exported the player, MIT license, WebP and playback JSON. The agent wired the controls. Lint and production build passed with only React and React DOM as runtime dependencies. Edge observed six positions at 1280px and one at 390px with reduced motion. Play, pause, speed and overflow checks passed at 320px and 1024px. The app ran locally.
+
+### Automatic discovery without a global installation
+
+Codex CLI 0.180.0-alpha.5.1 started separate ephemeral, read-only threads with independent Codex homes. The first control still saw a user copy despite overrides to `HOME`, `USERPROFILE` and `CODEX_HOME`. We temporarily moved the global Chibits folder outside the search path, repeated both sessions and restored the folder, verifying the original skill file contents.
+
+| Fresh session        | Native `skills/list` result                                           | Errors |
+| -------------------- | --------------------------------------------------------------------- | ------ |
+| Empty Git repository | No Chibits entry                                                      | 0      |
+| React repository     | Exactly one enabled `repo` entry at `.agents/skills/chibits/SKILL.md` | 0      |
+
+Neither session supplied a skill path or forced a refresh. This verifies automatic registration for the project. The registry check did not invoke image generation or test model selection from an untagged prompt.
+
+### Recommended next checks and improvements
+
+1. **P0 · Repeatable discovery test.** Automate the negative and positive controls on a clean account. Assert scope, enabled state and path. Then invoke `$chibits` in that same new project session and complete the [one-pass workflow](creating-mascots.md#one-pass). Repeat on macOS or Linux.
+2. **P1 · Safer packing and structured output.** Check the destination before encoding and suggest an unused revision on conflict. Add a JSON-only validator output option. The cell-count line currently prevents direct JSON parsing.
+3. **P1 · Faster visual review.** Group similar candidate crops across frames while preserving each coordinate and the final digest. Keep human or agent inspection for genuine defects.
+4. **P2 · Playback coverage.** Derive smoke-test duration from the playback sequence, check all expected positions and exercise pause, resume and speed. The fixed 2.5-second sample can miss long holds or partial loops.
+
 ## Miso · Project install and one pass · 2026-12-25
 
 **Passed locally on Windows.** In a fresh Vite React TypeScript repository, Codex created a red panda, drew a tea pose and six sipping frames, inspected the encoded sheet and integrated a working break timer without intermediate artwork approvals. The app lets users choose one, three or five minutes and pause motion independently.
@@ -15,7 +52,7 @@
 | Reproducibility | A clean local clone of `cbd795e` passed `npm ci`, lint and production build with the WebP present in dist. Private artwork, the project skill and its local-path lock were excluded from this commit.                                                    |
 | Playground      | The local static build passed all four combinations of installation scope and workflow at 390px and 1280px. Both copy buttons supplied the displayed text to a simulated clipboard.                                                                      |
 
-This trial used the existing conversation and a local skill source. A new account, the published release command and other operating systems remain unverified. Repeat the [one-pass prompt](creating-mascots.md#one-pass) in a fresh chat after publication. The permission prompts required by the host are separate from artwork approval.
+This trial used the existing conversation and a local skill source. The later Lina trial above covers the published command and isolated project discovery. The permission prompts required by the host are separate from artwork approval.
 
 ## Local regression check · 2026-12-25
 
@@ -63,14 +100,9 @@ All 29 drawings were inspected on white, black and checkerboard backgrounds. Enl
 - Lint and production build passed. A separate local clone built with `npm ci` and `npm run build` using only the repository and its locked dependencies. Runtime dependencies were React and React DOM.
 - Edge loaded all three sheets with HTTP 200 at 1280px and 390px viewport widths. Desktop playback advanced through the delivery flow. The narrow viewport used reduced motion and held each initial frame. Play and pause controls switched state. This was browser emulation on Windows. Physical phones, other operating systems and deployed test-app hosting were outside this run.
 
-### Improvements in priority order
+### Follow-up on Pip findings
 
-1. **Make setup failures actionable.** Have `check-tools.mjs` distinguish a missing Sharp install from a broken encoder, show the isolated install command and verify it after setup. Add the Windows home check to the installation guide for discovery failures.
-2. **Check movement before packing.** For a run, compare opposite foot contacts and require the leading arm to swap. Check the last-to-first transition at half speed. A valid grid can still contain an incorrect stride.
-3. **Bundle visual review into the skill.** Generate the contrast sheets and enlarged candidate crops used here in one command. Group repeated highlights for inspection while retaining per-cell coordinates and the final digest check. This run produced 191 candidates and required custom inspection scripts.
-4. **Make the handoff repeatable.** Provide a command that exports the player, license, sheets and runtime JSON, checks destination collisions and verifies the asset URLs. Include a small smoke test for action switching and reduced motion.
-
-**Next acceptance run.** Use a fresh OS account, copy the command directly from the live guide and start a new Codex conversation in the target repository. Complete the workflow after one install without reading the skill manually. Record the result separately and repeat on macOS or Linux before claiming cross-platform coverage.
+The Miso and Lina trials exercised the resulting setup diagnostics, motion checks, contrast inspector, React handoff and browser smoke test. Run contacts still rely on accurate annotations. Keep checking the stride visually.
 
 ## Guided release test
 
@@ -90,6 +122,6 @@ On Windows, use a fresh OS account for full isolation. For a fresh Codex configu
 
 ## Pass criteria
 
-The only user actions after project creation should be the single install, starting Codex, describing the mascot, granting required permissions and reviewing artwork. Record any manual file copying, dependency setup, path repair or code fixes as failures before attempting a workaround.
+For guided review, the only user actions after project creation should be the single install, starting Codex, describing the mascot, granting required permissions and reviewing artwork. Record any manual file copying, dependency setup, path repair or code fixes as failures before attempting a workaround.
 
 Record the test repository, date, Vercel URL, GitHub revision, environment, build results and first failing step. Keep reference images, credentials and authoring drafts private.

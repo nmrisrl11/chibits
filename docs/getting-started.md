@@ -76,7 +76,7 @@ npm run assets:sync -- --reference
 npm run assets:verify -- --reference
 ```
 
-Review the keys before removing `--dry-run`. By default, sync selects only gallery entries. Use `--reference` separately for the photo, character and wave in [the guide example](../examples/mascots/reference). Both commands validate the sheets, compare existing objects and skip identical bytes. They never delete objects or replace existing keys. The preview flag generates smaller inline WebPs in memory and checks the grid, transparency and byte savings before uploading. Always verify both sets before releasing a new prefix. The original uploader preserves the original WebPs and sets attachment filenames for direct downloads without cross-origin JavaScript access.
+Review the keys before removing `--dry-run`. By default, sync selects only gallery entries. Use `--reference` separately for the photo, character and wave in [the guide example](../examples/mascots/reference). Both commands validate the sheets, compare existing objects and skip identical bytes. They never delete objects or replace existing keys. The preview flag generates smaller inline WebPs in memory and checks the grid, transparency and byte savings before uploading. Verify originals, previews and reference assets before releasing a new prefix. The original uploader preserves the original WebPs and sets attachment filenames for direct downloads without cross-origin JavaScript access.
 
 Objects use `public, max-age=31536000, immutable`. For changed artwork, increment the version in the asset helper, sync the new prefix and verify it before switching the public environment variable. Retain prior versions for cached clients.
 

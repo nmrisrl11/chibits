@@ -22,7 +22,7 @@ To test an unpublished checkout, stay in the **target app** and substitute the f
 npx skills add "/absolute/path/to/chibits/skills/chibits" --skill chibits -a codex -y
 ```
 
-Open a fresh Codex session in the target app. The skill includes the React player, review templates and validation scripts. Codex checks for Sharp before packing and installs it locally if needed. First use may require network approval. The playground defaults to `nmrisrl11/chibits`. Set `NEXT_PUBLIC_CHIBITS_SKILL_SOURCE` to override the source at build time.
+Open a fresh Codex session in the target app. A project install needs no global copy. See the [Windows discovery test](skill-acceptance-test.md#automatic-discovery-without-a-global-installation). The skill includes the React player, review templates and validation scripts. Codex checks for Sharp before packing and installs it locally if needed. First use may require network approval. The playground defaults to `nmrisrl11/chibits`. Set `NEXT_PUBLIC_CHIBITS_SKILL_SOURCE` to override the source at build time.
 
 If discovery fails, restart Codex in the target project. Check the installed location with `node ".agents/skills/chibits/scripts/check-tools.mjs"` for a project install, or substitute the absolute user installation path. On Windows keep the normal account home. Redirecting `HOME` or `USERPROFILE` can put the global install outside Codex's search path. A fresh `CODEX_HOME` does not isolate user-wide skills.
 
