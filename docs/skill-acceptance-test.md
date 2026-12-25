@@ -1,8 +1,17 @@
 # Chibits skill acceptance tests
 
+## Mika · Project-only one pass · 2026-12-25
+
+**Passed on Windows.** The separate Vite React TypeScript repository `chibits-clean-session` built before authoring. The Skills CLI installed the revised local checkout at project scope. With the global Chibits folder temporarily outside discovery, an empty repository returned zero entries and the app returned exactly one enabled project skill. A fresh ephemeral Codex session received `$chibits` and the fictional sample photo without a skill path. The global installation was restored and its skill file verified afterward.
+
+- The session generated the character, wave pose and six drawings, aligned the shoes and repaired residual alpha in a shoe gap. It completed final review, offline preview, React handoff and production build without user intervention. The 3 × 2 sheet has 288px cells and weighs 268,236 bytes.
+- The offline inspector retained all 184 candidate coordinates and counts across 41 groups and individual tiles. The motion report contained no warnings.
+- Edge verified six positions at 1280px, one stationary position with reduced motion at 390px, pause, resume and half speed. A separate run against the production build reproduced those results.
+- The session retried npm with a private cache after a Windows permissions error and switched preview ports after a conflict. The subsequent cache default was tested separately with a clean Linux installation. Linux passed discovery, setup and the 15-test suite. Photo generation and React browser verification ran on Windows.
+
 ## Lina · Published project install and automatic discovery
 
-**Passed on Windows in two complementary tests.** The first exercised the published workflow from a photo to a React build. The second isolated automatic discovery in new Codex sessions. We have yet to run generation and integration in the same fresh session with no global copy.
+**Passed on Windows in two complementary tests.** The first exercised the published workflow from a photo to a React build. The second isolated automatic discovery in new Codex sessions. The original Lina run used separate sessions for those checks.
 
 ### Published one-pass workflow
 
@@ -30,12 +39,19 @@ Codex CLI 0.180.0-alpha.5.1 started separate ephemeral, read-only threads with i
 
 Neither session supplied a skill path or forced a refresh. This verifies automatic registration for the project. The registry check did not invoke image generation or test model selection from an untagged prompt.
 
-### Recommended next checks and improvements
+### Repeatable release checks
 
-1. **P0 · Repeatable discovery test.** Automate the negative and positive controls on a clean account. Assert scope, enabled state and path. Then invoke `$chibits` in that same new project session and complete the [one-pass workflow](creating-mascots.md#one-pass). Repeat on macOS or Linux.
-2. **P1 · Safer packing and structured output.** Check the destination before encoding and suggest an unused revision on conflict. Add a JSON-only validator output option. The cell-count line currently prevents direct JSON parsing.
-3. **P1 · Faster visual review.** Group similar candidate crops across frames while preserving each coordinate and the final digest. Keep human or agent inspection for genuine defects.
-4. **P2 · Playback coverage.** Derive smoke-test duration from the playback sequence, check all expected positions and exercise pause, resume and speed. The fixed 2.5-second sample can miss long holds or partial loops.
+Run the following in the Chibits checkout with Codex CLI on PATH and a separate project containing the installed skill. Use an account without a global Chibits installation. The command leaves installed skills alone and fails on duplicate or user-wide entries.
+
+```sh
+npm run test:discovery -- "/absolute/path/to/target-app"
+```
+
+The [discovery check](../scripts/check-discovery.mjs) opens two ephemeral read-only threads, first in a temporary empty repository and then in the target project. It checks the enabled status, scope and resolved path. Both controls passed on Windows and in a Linux Node 24 container. The [portability workflow](../.github/workflows/skill-portability.yml) repeats installation, WebP setup, discovery and the skill suite on Ubuntu and macOS for relevant pull requests or manual dispatch. macOS results are pending. These checks require no image generation.
+
+For a full acceptance run, start a separate fresh session in that project, attach the sample photo and invoke `$chibits` with the [one-pass prompt](creating-mascots.md#one-pass). Request pause and half-speed controls. Verify the offline preview, all scheduled positions, reduced motion, controls and production build. Record any retries. Keep drafts and review notes private.
+
+The [tool guide](../skills/chibits/references/tools.md) covers revision suggestions, JSON-only validation, grouped review crops and sequence-based smoke tests. Setup uses the ignored `.mascot/cache` directory for npm downloads so a locked user cache does not prevent a first install.
 
 ## Miso · Project install and one pass · 2026-12-25
 
