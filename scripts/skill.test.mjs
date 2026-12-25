@@ -6,6 +6,7 @@ import { join, resolve } from "node:path";
 import { alignment, checkContacts, movement } from "../skills/chibits/scripts/motion.mjs";
 import { spawnSync } from "node:child_process";
 import sharp from "sharp";
+import { resizePreview } from "./resize-preview.mjs";
 import { inspect, validate, readJson } from "../skills/chibits/scripts/animation.mjs";
 
 const root = "skills/chibits/";
@@ -303,7 +304,16 @@ test("Every gallery preset matches a unique transparent sheet", async () => {
 	const { characters } = await import("../apps/playground/src/data/animations.ts");
 	const seen = new Set();
 
-	assert.deepEqual(Object.keys(characters), ["Nomer", "Tala", "Tibo", "Dog", "Cat"]);
+	assert.deepEqual(Object.keys(characters), [
+		"Nomer",
+		"Tala",
+		"Tibo",
+		"Dog",
+		"Cat",
+		"Byte",
+		"Mochi",
+		"Sprout",
+	]);
 
 	for (const items of Object.values(characters)) assert.equal(items.length, 6);
 
@@ -315,6 +325,57 @@ test("Every gallery preset matches a unique transparent sheet", async () => {
 
 		assert(path.startsWith("/mascots/"));
 		await inspect("examples" + path, animation);
+	}
+});
+
+test("Byte, Mochi and Sprout keep clear margins and no isolated haze at both sizes", async () => {
+	const { characters } = await import("../apps/playground/src/data/animations.ts");
+
+	for (const { animation } of [...characters.Byte, ...characters.Mochi, ...characters.Sprout]) {
+		const path = animation.src.slice(animation.src.lastIndexOf("/mascots/"));
+		const bytes = await readFile("examples" + path);
+		const preview = await resizePreview(
+			bytes,
+			animation.columns * 192,
+			animation.rows * 192,
+			"chibits/v1" + path.replace("/mascots/", "/previews-192/"),
+		);
+		const small = await preview.webp({ quality: 84, alphaQuality: 100, effort: 5 }).toBuffer();
+
+		assert(small.length < bytes.length, path);
+
+		for (const sheet of [bytes, small]) {
+			const { data, info } = await sharp(sheet)
+				.extractChannel("alpha")
+				.raw()
+				.toBuffer({ resolveWithObject: true });
+			const size = info.width / animation.columns;
+
+			for (let pixel = 0; pixel < data.length; pixel++) {
+				if (!data[pixel]) continue;
+
+				const x = pixel % size;
+				const y = Math.floor(pixel / info.width) % size;
+
+				if (x < 2 || y < 2 || x >= size - 2 || y >= size - 2)
+					assert.fail(path + " crossed the cell margin");
+
+				if (data[pixel] >= 100) continue;
+
+				let supported = false;
+
+				for (let dy = -2; dy <= 2 && !supported; dy++) {
+					for (let dx = -2; dx <= 2; dx++) {
+						if (data[pixel + dy * info.width + dx] > 140) {
+							supported = true;
+							break;
+						}
+					}
+				}
+
+				if (!supported) assert.fail(path + " isolated alpha at pixel " + pixel);
+			}
+		}
 	}
 });
 

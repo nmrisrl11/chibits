@@ -12,6 +12,7 @@ import { inspect } from "../skills/chibits/scripts/animation.mjs";
 import { characters } from "../apps/playground/src/data/animations.ts";
 import { reference, wave } from "../apps/playground/src/data/reference.ts";
 import sharp from "sharp";
+import { resizePreview } from "./resize-preview.mjs";
 import { assetsBase, previewCell, previewPath } from "../apps/playground/src/lib/assets.ts";
 
 const { values, positionals } = parseArgs({
@@ -90,12 +91,14 @@ for (const entry of plan) {
 
 		const originalBytes = Body.length;
 
-		Body = await sharp(Body)
-			.resize(entry.animation.columns * previewCell, entry.animation.rows * previewCell, {
-				fit: "fill",
-			})
-			.webp({ quality: 84, alphaQuality: 100, effort: 5 })
-			.toBuffer();
+		const resized = await resizePreview(
+			Body,
+			entry.animation.columns * previewCell,
+			entry.animation.rows * previewCell,
+			entry.Key,
+		);
+
+		Body = await resized.webp({ quality: 84, alphaQuality: 100, effort: 5 }).toBuffer();
 
 		const preview = await inspect(Body, entry.animation);
 

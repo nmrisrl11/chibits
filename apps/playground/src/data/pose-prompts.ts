@@ -1,4 +1,25 @@
 const movements = {
+	"byte/not-found":
+		"Search for a missing page with a magnifying glass. Sweep it away from one eye and look around.",
+	"byte/forbidden": "Brace both boots and tug a padlock on a red door twice before recoiling.",
+	"byte/server-error":
+		"Slump with crossed-out eyes and tiny antenna sparks, then reboot with a smile.",
+	"byte/loading": "Watch the antenna as it wiggles from side to side with a blue loading ring.",
+	"byte/error": "Lift a yellow warning triangle and shake it from side to side in surprise.",
+	"byte/success": "Bend the knees and punch both fists upward with a green check on the chest.",
+	"mochi/empty-cart": "Peer into an empty shopping cart, blink and glance around.",
+	"mochi/order-placed": "Stamp a receipt and show the green check with a grin.",
+	"mochi/processing": "Tuck blue tissue into a shipping carton, fold the flaps and blink.",
+	"mochi/shipping": "Waddle in place carrying a taped parcel and swing the free flipper.",
+	"mochi/delivered": "Offer a wrapped mint gift with a red bow and bow politely.",
+	"mochi/payment-failed": "Study a declined payment card with a red cross, then frown.",
+	"sprout/welcome": "Raise a hand and wave twice while the leaves sway.",
+	"sprout/empty-state": "Lower a seed into a terracotta pot and pat the soil.",
+	"sprout/in-progress": "Tip a blue watering can and let drops fall onto a seedling.",
+	"sprout/achievement": "Jump with raised arms as a yellow flower opens between the leaves.",
+	"sprout/reminder": "Ring a little gold handbell twice with a playful lean.",
+	"sprout/streak-lost": "Lower the eyes and let the leaves wilt, then take a breath and perk up.",
+
 	"nomer/wave":
 		"Give a friendly double wave, blink once and lower the hand. Keep both feet planted.",
 	"nomer/celebrate":
@@ -52,6 +73,10 @@ const movements = {
 export type PoseKey = keyof typeof movements;
 
 const subjects = {
+	byte: "a white robot with a navy screen, cyan eyes and a blue antenna",
+	mochi: "a penguin courier with a red cap and tan satchel",
+	sprout: "a green seed spirit with two leaves and an acorn clasp",
+
 	nomer: "a young designer in a dark jacket",
 	tala: "a friendly gardener",
 	tibo: "a gamer in a hoodie",
