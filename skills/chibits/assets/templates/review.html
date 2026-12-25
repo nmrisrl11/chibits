@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width,initial-scale=1" />
+	<meta
+		http-equiv="Content-Security-Policy"
+		content="default-src 'none';img-src data:;style-src 'unsafe-inline';script-src 'unsafe-inline'"
+	/>
+	<title>Chibits · Review</title>
+	<style>
+		body {
+			font: 15px system-ui;
+			margin: 4vw auto;
+			max-width: 1250px;
+			padding: 0 4vw;
+			color: #191919;
+			background: #fafafa;
+			--paper: white;
+			--border: #ddd;
+			--ink: #0004;
+		}
+		body:has(#dark:checked) {
+			color-scheme: dark;
+			background: #121212;
+			color: white;
+			--paper: #1b1b1b;
+			--border: #444;
+			--ink: #000c;
+		}
+		nav,
+		footer {
+			display: flex;
+			gap: 10px;
+			flex-wrap: wrap;
+			align-items: center;
+		}
+		main {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+			gap: 14px;
+			margin-top: 24px;
+		}
+		article,
+		button,
+		select {
+			border: 1px solid var(--border);
+			border-radius: 10px;
+			background: var(--paper);
+			color: inherit;
+			padding: 10px;
+			font: inherit;
+		}
+		button,
+		select,
+		input {
+			cursor: pointer;
+			accent-color: currentColor;
+		}
+		article {
+			padding: 16px;
+			overflow-wrap: anywhere;
+		}
+		figure {
+			position: relative;
+			margin: 38px auto 12px;
+			width: min(100%, var(--size, 210px));
+			aspect-ratio: 1;
+		}
+		figure:before {
+			content: "";
+			position: absolute;
+			left: 50%;
+			top: 90%;
+			height: 8%;
+			width: var(--width);
+			transform: translateX(-50%) scaleX(var(--s, 1));
+			background: radial-gradient(ellipse, var(--ink), transparent 70%);
+			opacity: var(--s, 1);
+		}
+		body:not(:has(#shadow:checked)) figure:before {
+			display: none;
+		}
+		i {
+			position: absolute;
+			inset: 0;
+			background-repeat: no-repeat;
+		}
+		article input {
+			margin: 14px 0;
+			width: 100%;
+		}
+		output {
+			font-variant-numeric: tabular-nums;
+		}
+		a {
+			color: inherit;
+			display: block;
+			margin-top: 12px;
+		}
+	</style>
+	<h1>Chibits · Review</h1>
+	<nav>
+		<button id="all">Play all</button><button id="restart">Replay</button>
+		<select id="speed" aria-label="Speed">
+			<option value=".25">0.25×</option>
+			<option value=".5">0.5×</option>
+			<option value="1" selected>1×</option>
+			<option value="2">2×</option>
+		</select>
+		<select id="size" aria-label="Size">
+			<option>96px</option>
+			<option>128px</option>
+			<option selected>210px</option>
+			<option>288px</option>
+		</select>
+		<label><input type="checkbox" id="dark" /> Dark</label
+		><label><input type="checkbox" id="shadow" checked /> CSS shadows</label>
+	</nav>
+	<main></main>
+	<template
+		><article>
+			<strong></strong>
+			<figure><i></i></figure>
+			<footer>
+				<button aria-label="Previous frame">‹</button><button>Play</button
+				><button aria-label="Next frame">›</button><output></output>
+			</footer>
+			<input type="range" min="0" aria-label="Frame" /><a target="_blank" rel="noreferrer">Sheet</a>
+		</article></template
+	>
+	<script type="application/json" id="items">/*data*/</script>
+	<script>
+		/*player*/
+	</script>
+</html>
