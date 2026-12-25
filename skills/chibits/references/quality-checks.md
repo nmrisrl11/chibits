@@ -6,3 +6,5 @@
 - Replay at 0.5× and 1×. Check the loop seam, blink length, jump timing, visual weight and synchronized shadows. Reduced motion should start paused.
 - Compare the output size and visual quality. If compression damages outlines, increase quality or choose lossless. Repack from the original artwork.
 - Share only the intended deliverables. Exclude private references and raw generations from public assets.
+
+Align each frame by translating the whole character. Never copy rows between poses to pin the feet. Inspect cuffs, knees and loose clothing on light and dark backgrounds for seams and detached fragments.

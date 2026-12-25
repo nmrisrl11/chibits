@@ -93,7 +93,7 @@ test("Raw grid and individual frames produce valid versioned exports", async (t)
 test("Interior gaps and exposed glass retain the intended alpha", async () => {
 	for (const [name, columns, edits] of [
 		[
-			"search",
+			"search-v2",
 			3,
 			[
 				{ cell: 0, x: 231, y: 107, count: 347, glass: false },
@@ -153,7 +153,7 @@ test("Reviewed patches only, with stale selection protection", async () => {
 test("Search openings reject even one residual alpha unit", async () => {
 	const config = await readJson("scripts/search-alpha.json");
 
-	await inspect("examples/mascots/nomer/search.webp", config);
+	await inspect("examples/mascots/nomer/search-v2.webp", config);
 
 	const { checkClear } = await import("../skills/chibits/scripts/patches.mjs");
 	const data = Buffer.alloc(64);
@@ -211,5 +211,28 @@ test("Only production gallery previews use the smaller R2 variant", () => {
 			...animation,
 			src: animation.src.replace("/mascots/", "/previews-192/"),
 		});
+	}
+});
+
+test("Nomer frames have clear space below the Search sleeve and beside the Offline knee", async () => {
+	for (const [name, frame, x, y, width] of [
+		["search-v2", 3, 182, 179, 23],
+		["offline-v2", 4, 180, 209, 4],
+	]) {
+		const alpha = await sharp("examples/mascots/nomer/" + name + ".webp")
+			.extract({
+				left: ((frame - 1) % 3) * 288 + x,
+				top: Math.floor((frame - 1) / 3) * 288 + y,
+				width,
+				height: 6,
+			})
+			.extractChannel("alpha")
+			.raw()
+			.toBuffer();
+
+		assert(
+			alpha.every((value) => value === 0),
+			name + " frame " + frame,
+		);
 	}
 });
