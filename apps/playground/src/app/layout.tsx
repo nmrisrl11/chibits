@@ -41,7 +41,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 			className={GeistSans.variable + " " + GeistMono.variable}
 		>
 			<body className="font-sans antialiased">
-				<div className="mx-auto flex min-h-dvh max-w-6xl flex-col px-5 sm:px-9">
+				<div data-page-root="" className="mx-auto flex min-h-dvh max-w-6xl flex-col px-5 sm:px-9">
 					<SiteHeader />
 					{children}
 				</div>

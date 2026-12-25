@@ -92,13 +92,7 @@ export function ReferenceExample({ guide, expanded }: { guide: GuideContext; exp
 						Lina’s photo is AI-generated. Attach your own photo, sketch or illustration in Codex and
 						describe what to keep.
 					</p>
-					<Snippet
-						guide={guide}
-						referencePrompt
-						key={prompt}
-						label="example prompt"
-						text={prompt}
-					/>
+					<Snippet guide={guide} key={prompt} label="reference prompt" text={prompt} />
 				</div>
 			)}
 		</details>

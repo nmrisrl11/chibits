@@ -10,6 +10,7 @@ import {
 	SelectValue,
 } from "@/components/ui/select";
 import { characters } from "@/data/animations";
+import { Chibit } from "chibits";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import { PlaybackButton } from "./playback-button";
@@ -43,12 +44,13 @@ export function Toolbar({
 					}}
 				>
 					<SelectTrigger aria-label="Character">
-						<SelectValue />
+						<SelectValue>{character}</SelectValue>
 					</SelectTrigger>
 					<SelectContent position="popper">
 						<SelectGroup>
-							{Object.keys(characters).map((name) => (
-								<SelectItem key={name} value={name}>
+							{Object.entries(characters).map(([name, poses]) => (
+								<SelectItem key={name} value={name} textValue={name}>
+									<Chibit animation={poses[0].preview} size={36} playing={false} shadow={false} />
 									{name}
 								</SelectItem>
 							))}

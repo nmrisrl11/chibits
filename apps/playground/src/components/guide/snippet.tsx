@@ -7,13 +7,11 @@ export function Snippet({
 	label,
 	sheet,
 	guide,
-	referencePrompt,
 }: {
 	text: string;
-	label: "installation command" | "example prompt";
+	label: "installation command" | "example prompt" | "additional poses prompt" | "reference prompt";
 	sheet?: string;
 	guide?: GuideContext;
-	referencePrompt?: boolean;
 }) {
 	const { status, copy } = useCopy();
 
@@ -39,7 +37,7 @@ export function Snippet({
 									? undefined
 									: sheet
 										? "inspector"
-										: referencePrompt
+										: label === "reference prompt"
 											? "reference"
 											: "guide",
 						},

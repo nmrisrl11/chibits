@@ -11,6 +11,8 @@ import { Snippet } from "./snippet";
 import { useState } from "react";
 import { GuideChoice } from "./guide-choice";
 import { ReferenceExample } from "./reference-example";
+import { SetupHelp } from "./setup-help";
+import { PoseExample } from "./pose-example";
 
 export default function Instructions({ photo }: { photo: boolean }) {
 	const source = process.env.NEXT_PUBLIC_CHIBITS_SKILL_SOURCE || "nmrisrl11/chibits";
@@ -59,6 +61,7 @@ export default function Instructions({ photo }: { photo: boolean }) {
 							{source.startsWith(".") &&
 								" For this local build, replace the relative source with the quoted full path to the skill."}
 						</p>
+						<SetupHelp globalInstall={globalInstall} />
 						<Snippet guide={guide} key={command} label="installation command" text={command} />
 					</li>
 					<li>
@@ -79,6 +82,7 @@ export default function Instructions({ photo }: { photo: boolean }) {
 						</p>
 						{!photo && <Snippet guide={guide} key={prompt} label="example prompt" text={prompt} />}
 						<ReferenceExample guide={guide} expanded={photo} />
+						{!photo && <PoseExample guide={guide} />}
 					</li>
 					<li>
 						<h3 className="mb-1 font-semibold">Try it in React</h3>

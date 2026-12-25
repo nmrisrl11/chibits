@@ -49,6 +49,19 @@ function SelectTrigger({
 	);
 }
 
+// Radix hides the page from screen readers while the listbox is portaled.
+function disableBackground(listbox: HTMLDivElement | null) {
+	const page = listbox?.ownerDocument.querySelector<HTMLElement>("[data-page-root]");
+
+	if (!page || page.inert || page.contains(listbox)) return;
+
+	page.inert = true;
+
+	return () => {
+		page.inert = false;
+	};
+}
+
 function SelectContent({
 	className,
 	children,
@@ -59,6 +72,7 @@ function SelectContent({
 	return (
 		<SelectPrimitive.Portal>
 			<SelectPrimitive.Content
+				ref={disableBackground}
 				data-slot="select-content"
 				data-align-trigger={position === "item-aligned"}
 				className={cn(
