@@ -45,10 +45,12 @@ export const characters = {
 			scale: 1.04,
 			shadowWidth: 32,
 		}),
-		pose("Search", "nomer/search", {
-			sequence: [0, 1, 2, 1, 3, 4, 5],
-			durations: [490, 340, 650, 340, 100, 510, 260],
-			shadowWidth: 60,
+		pose("Lookout", "nomer/lookout", {
+			sequence: [0, 1, 0, 2, 3, 4, 5, 2],
+			durations: [510, 430, 155, 90, 145, 530, 220, 80],
+			shadowWidth: 46,
+			baseline: 93.1,
+			scale: 1.035,
 		}),
 		pose("Sleep", "nomer/sleep", {
 			columns: 2,
@@ -139,6 +141,76 @@ export const characters = {
 			durations: [420, 120, 120, 170, 140, 520, 130, 120, 120, 120],
 			baseline: 94.4,
 			shadowWidth: 43,
+		}),
+	],
+	Dog: [
+		pose("Paw wave", "dog/paw-wave", {
+			columns: 4,
+			sequence: [0, 1, 2, 3, 4, 5, 2, 3, 2, 6, 7],
+			durations: [380, 110, 150, 115, 135, 110, 110, 115, 105, 130, 255],
+			shadowWidth: 58,
+			baseline: 93.1,
+		}),
+		pose("Head tilt", "dog/head-tilt", {
+			durations: [450, 420, 200, 460, 155, 340],
+			shadowWidth: 57,
+			baseline: 94,
+		}),
+		pose("Fetch", "dog/fetch", {
+			durations: [95, 95, 110, 95, 85, 85],
+			shadowWidth: 66,
+			baseline: 94,
+			shadowScale: [0.78, 1, 1, 1, 0.74, 0.66],
+		}),
+		pose("Beg", "dog/beg", {
+			durations: [420, 160, 300, 130, 170, 350],
+			shadowWidth: 54,
+			baseline: 94,
+		}),
+		pose("Shake off", "dog/shake-off", {
+			durations: [650, 80, 85, 100, 110, 380],
+			shadowWidth: 57,
+			baseline: 94,
+		}),
+		pose("Nap", "dog/nap", {
+			durations: [470, 290, 320, 850, 570, 460],
+			shadowWidth: 77,
+			baseline: 94,
+		}),
+	],
+	Cat: [
+		pose("Yarn chase", "cat/yarn-chase", {
+			columns: 4,
+			sequence: [0, 1, 2, 3, 4, 5, 6, 7],
+			durations: [420, 220, 180, 85, 95, 220, 155, 195],
+			shadowWidth: 63,
+			baseline: 92,
+		}),
+		pose("Stretch", "cat/stretch", {
+			durations: [490, 215, 370, 460, 210, 420],
+			shadowWidth: 68,
+			baseline: 94,
+		}),
+		pose("Groom", "cat/groom", {
+			durations: [550, 150, 240, 240, 360, 460],
+			shadowWidth: 55,
+			baseline: 94,
+		}),
+		pose("Pounce", "cat/pounce", {
+			durations: [540, 160, 90, 120, 100, 245],
+			shadowWidth: 62,
+			baseline: 94,
+			shadowScale: [1, 1, 0.9, 0.63, 0.98, 1],
+		}),
+		pose("Knead", "cat/knead", {
+			durations: [235, 140, 230, 160, 220, 150],
+			shadowWidth: 69,
+			baseline: 94,
+		}),
+		pose("Doze", "cat/doze", {
+			durations: [750, 600, 770, 430, 215, 840],
+			shadowWidth: 77,
+			baseline: 94,
 		}),
 	],
 };

@@ -90,20 +90,8 @@ test("Raw grid and individual frames produce valid versioned exports", async (t)
 	assert.match(run("pack", [config, join(temp, "invalid")], false), /Offset clips/);
 });
 
-test("Interior gaps and exposed glass retain the intended alpha", async () => {
+test("Celebrate interior gaps retain the intended alpha", async () => {
 	for (const [name, columns, edits] of [
-		[
-			"search",
-			3,
-			[
-				{ cell: 0, x: 231, y: 107, count: 347, glass: false },
-				{ cell: 1, x: 230, y: 110, count: 304, glass: false },
-				{ cell: 2, x: 234, y: 83, count: 330, glass: false },
-				{ cell: 3, x: 233, y: 105, count: 342, glass: false },
-				{ cell: 4, x: 234, y: 103, count: 323, glass: false },
-				{ cell: 5, x: 237, y: 103, count: 322, glass: false },
-			],
-		],
 		[
 			"celebrate",
 			4,
@@ -150,11 +138,7 @@ test("Reviewed patches only, with stale selection protection", async () => {
 	assert.equal(data[19], 255);
 });
 
-test("Search openings reject even one residual alpha unit", async () => {
-	const config = await readJson("scripts/search-alpha.json");
-
-	await inspect("examples/mascots/nomer/search.webp", config);
-
+test("Clear regions reject even one residual alpha unit", async () => {
 	const { checkClear } = await import("../skills/chibits/scripts/patches.mjs");
 	const data = Buffer.alloc(64);
 
@@ -170,6 +154,8 @@ test("Search openings reject even one residual alpha unit", async () => {
 test("Every gallery preset matches a unique transparent sheet", async () => {
 	const { characters } = await import("../apps/playground/src/data/animations.ts");
 	const seen = new Set();
+
+	assert.deepEqual(Object.keys(characters), ["Nomer", "Tala", "Tibo", "Dog", "Cat"]);
 
 	for (const items of Object.values(characters)) assert.equal(items.length, 6);
 
@@ -214,9 +200,9 @@ test("Only production gallery previews use the smaller R2 variant", () => {
 	}
 });
 
-test("Nomer frames have clear space below the Search sleeve and beside the Offline knee", async () => {
+test("Nomer frames have clear space beside the Lookout shoes and Offline knee", async () => {
 	for (const [name, frame, x, y, width] of [
-		["search", 3, 182, 179, 23],
+		["lookout", 3, 195, 250, 23],
 		["offline", 4, 180, 209, 4],
 	]) {
 		const alpha = await sharp("examples/mascots/nomer/" + name + ".webp")
@@ -234,5 +220,52 @@ test("Nomer frames have clear space below the Search sleeve and beside the Offli
 			alpha.every((value) => value === 0),
 			name + " frame " + frame,
 		);
+	}
+});
+
+test("Alpha review flags detached artwork, pinholes and a cut across a limb", async () => {
+	const { scanAlpha } = await import("../skills/chibits/scripts/alpha-review.mjs");
+	const size = 40;
+	const data = Buffer.alloc(size * size * 4);
+
+	for (let y = 3; y < 35; y++)
+		for (let x = 4; x < (y < 20 ? 20 : 25); x++) data[(y * size + x) * 4 + 3] = 255;
+
+	data[(10 * size + 10) * 4 + 3] = 0;
+	data[(12 * size + 30) * 4 + 3] = 255;
+
+	const issues = scanAlpha(data, size, size, 0);
+
+	assert(issues.some((p) => p.issue === "row-step" && p.y === 20));
+	assert(issues.some((p) => p.issue === "pinhole" && p.x === 10));
+	assert(issues.some((p) => p.issue === "detached" && p.x === 30));
+
+	const dir = await mkdtemp(join(tmpdir(), "alpha-review-"));
+
+	try {
+		const config = join(dir, "config.json"),
+			sheet = join(dir, "sprite.webp"),
+			approval = join(dir, "review.json");
+
+		await writeFile(
+			config,
+			JSON.stringify({ src: "sprite.webp", columns: 1, rows: 1, sequence: [0], durations: [100] }),
+		);
+		await sharp(data, { raw: { width: size, height: size, channels: 4 } })
+			.webp({ lossless: true })
+			.toFile(sheet);
+		assert.match(run("validate", [config, sheet, "--final"], false), /Review flagged/);
+
+		const result = spawnSync(process.execPath, [root + "scripts/validate.mjs", config, sheet], {
+			encoding: "utf8",
+		});
+		const { digest } = JSON.parse(result.stdout.slice(result.stdout.indexOf("{")));
+
+		await writeFile(approval, JSON.stringify({ digest, notes: "Synthetic test fixture" }));
+		run("validate", [config, sheet, "--final", approval]);
+		await writeFile(approval, JSON.stringify({ digest: "old", notes: "Previously approved" }));
+		assert.match(run("validate", [config, sheet, "--final", approval], false), /stale approval/);
+	} finally {
+		await rm(dir, { recursive: true, force: true });
 	}
 });

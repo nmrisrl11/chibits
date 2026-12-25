@@ -25,7 +25,15 @@ npm ci
 npm run dev
 ```
 
-Open [localhost:3000](http://localhost:3000) or the address printed by Next.js. Select **Nomer** for six everyday reactions, **Tala** for six gardening activities, or **Tibo** for six Codex token reset animations.
+Open [localhost:3000](http://localhost:3000) or the address printed by Next.js. Choose from 30 animations across five characters. Each has six sheets.
+
+| Character | Animations                                                        |
+| --------- | ----------------------------------------------------------------- |
+| Nomer     | Wave, Celebrate, Offline, Lookout, Sleep, Empty                   |
+| Tala      | Sowing, Watering, Repotting, Pruning, Harvesting, Wheelbarrow     |
+| Tibo      | Limit reached, Waiting, Almost there, Reset, Token drop, Restored |
+| Dog       | Paw wave, Head tilt, Fetch, Beg, Shake off, Nap                   |
+| Cat       | Yarn chase, Stretch, Groom, Pounce, Knead, Doze                   |
 
 ![Tala’s gallery with six gardening animations and controls for speed, size and shadows](docs/images/tala-playground.webp)
 

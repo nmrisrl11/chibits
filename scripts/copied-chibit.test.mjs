@@ -51,7 +51,9 @@ test("Every copied Chibit compiles with the README example and React alone", asy
 	host.fileExists = (file) => files.has(file) || fileExists(file);
 	host.directoryExists = (path) => path.startsWith(root) || directoryExists(path);
 
-	for (const { animation, name } of Object.values(characters).flat()) {
+	const presets = Object.values(characters).flat();
+
+	for (const { animation, name } of presets) {
 		const filename = animation.src.split("/").pop();
 		const folder = root + "/" + filename;
 		const code = createChibitSource(
@@ -73,7 +75,7 @@ test("Every copied Chibit compiles with the README example and React alone", asy
 		files.set(folder + "/welcome.tsx", example);
 	}
 
-	assert.equal(files.size, 36);
+	assert.equal(files.size, presets.length * 2);
 
 	const program = ts.createProgram([...files.keys()], options, host);
 	const diagnostics = ts.getPreEmitDiagnostics(program);

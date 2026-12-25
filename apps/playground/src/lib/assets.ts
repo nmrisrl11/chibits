@@ -8,7 +8,6 @@ const base =
 // Bypass previously cached immutable responses without duplicating R2 objects.
 const fingerprints: Record<string, string> = {
 	"/mascots/nomer/offline.webp": "9f01e765a764",
-	"/mascots/nomer/search.webp": "b49b62f76705",
 };
 
 export function requestPath(path: string) {
