@@ -1,3 +1,4 @@
+import { scanAlpha } from "./alpha-review.mjs";
 import { findPatches, checkClear } from "./patches.mjs";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
@@ -78,6 +79,7 @@ export async function inspect(file, a) {
 	checkClear(rgba, width, size, n, a.transparentRuns ?? []);
 
 	const review = [];
+	const alphaReview = [];
 	const bounds = [];
 
 	for (let i = 0; i < n; i++) {
@@ -106,8 +108,9 @@ export async function inspect(file, a) {
 		for (const { cell, x, y, count } of findPatches(rgba, width, size, i))
 			review.push({ cell, x, y, count });
 
+		alphaReview.push(...scanAlpha(rgba, width, size, i));
 		bounds.push([l, t, r, b]);
 	}
 
-	return { width, height, size, bounds, review };
+	return { width, height, size, bounds, review, alphaReview };
 }

@@ -45,3 +45,15 @@ node "SKILL/scripts/validate.mjs" .mascot/wave-v1/wave.json .mascot/fixed.webp
 ```
 
 For offline playback, copy the original configuration beside the repaired sheet as fixed.json. Keep the source files until review is complete.
+
+## Final review gate
+
+Run validate.mjs with the config and sheet first. Inspect every frame on light and dark backgrounds, then enlarge flagged regions against a contrasting color. Coordinates and cells are zero-based. In alphaReview, detached marks disconnected artwork, pinhole marks a small enclosed opening and row-step marks an abrupt horizontal shift in an outline. The scan uses alpha 48 for connectivity. Faint residue can escape this heuristic. Use transparentRuns for confirmed empty interiors. Check eyes and faces manually even on a clean report.
+
+Compare with the original pose. Repack broken seams from the unmodified frame or redraw the damaged pose. Never erase all candidates automatically. Confirm intentional details such as confetti, loose curls and water droplets. If candidates remain, save a private review.json containing the reported digest and notes describing the frames and reasons for keeping those details. Never approve unresolved defects. Repeat after changing the artwork or config.
+
+```sh
+node "SKILL/scripts/validate.mjs" .mascot/wave-v1/wave.json .mascot/wave-v1/wave.webp --final .mascot/review.json
+```
+
+The final check fails on unreviewed candidates or mismatched approval. No review file is needed for an empty report. Keep approvals outside shipped files.
