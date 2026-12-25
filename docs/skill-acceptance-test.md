@@ -1,5 +1,24 @@
 # Chibits skill acceptance tests
 
+## P1 · Continuing Mika in an existing Next.js app
+
+**Passed on Windows in a local copy of the Chibits playground.** The existing Next.js App Router app built before integration. The test added a separate `/mika` page with the existing Chibit player, site header, buttons and reduced-motion hook. No tracked host files changed. The test used local public assets and a static export. Production R2 delivery and deployment were outside this run.
+
+| Action | Cells | WebP bytes | Result                                                                           |
+| ------ | ----: | ---------: | -------------------------------------------------------------------------------- |
+| Wave   |     6 |    268,236 | Original bytes and parsed playback data preserved. Only the runtime URL changed. |
+| Think  |     4 |     69,162 | Hand to chin, head tilt and blink.                                               |
+| Cheer  |     4 |     82,868 | Arms open and lift into a two-fist cheer.                                        |
+
+All three sheets passed final validation. The new sheets used 288px cells, quality 92 and sole alignment. Review covered 229 pale regions and five intentional gaps around curls and hands, with zero motion warnings.
+
+### Regression run with the revised skill
+
+- [Profile discovery and import](../skills/chibits/references/existing-apps.md) found Mika in the earlier React and current Next.js projects. A separate private target accepted the original profile and concept twice. The concept matched byte for byte. The existing Next.js profile remained intact.
+- Against Wave cell zero, Think was 0.4% taller and Cheer was 5.2–5.6% taller. All eight new drawings passed the standing silhouette checks. Visual comparison remains necessary for facial details and clothing.
+- The preservation baseline covered 112 existing source and asset files **after** the initial P1 integration. All remained byte-identical through rebuild and browser testing. Separate automated fixtures exercised changed and missing files.
+- Edge observed 6, 4 and 4 positions at 1280px and one stationary position per action at 390px with reduced motion. Pause, resume and half speed passed for each action. At 320px the controls fit, navigation returned to the gallery and the inspector opened without browser errors.
+
 ## Mika · Project-only one pass · 2026-12-25
 
 **Passed on Windows.** The separate Vite React TypeScript repository `chibits-clean-session` built before authoring. The Skills CLI installed the revised local checkout at project scope. With the global Chibits folder temporarily outside discovery, an empty repository returned zero entries and the app returned exactly one enabled project skill. A fresh ephemeral Codex session received `$chibits` and the fictional sample photo without a skill path. The global installation was restored and its skill file verified afterward.
@@ -47,7 +66,7 @@ Run the following in the Chibits checkout with Codex CLI on PATH and a separate 
 npm run test:discovery -- "/absolute/path/to/target-app"
 ```
 
-The [discovery check](../scripts/check-discovery.mjs) opens two ephemeral read-only threads, first in a temporary empty repository and then in the target project. It checks the enabled status, scope and resolved path. Both controls passed on Windows and in a Linux Node 24 container. The [portability workflow](../.github/workflows/skill-portability.yml) repeats installation, WebP setup, discovery and the skill suite on Ubuntu and macOS for relevant pull requests or manual dispatch. macOS results are pending. These checks require no image generation.
+The [discovery check](../scripts/check-discovery.mjs) opens two ephemeral read-only threads, first in a temporary empty repository and then in the target project. It checks the enabled status, scope and resolved path. Both controls passed on Windows and in a Linux Node 24 container. The [portability workflow](../.github/workflows/skill-portability.yml) repeats installation, WebP setup, discovery and the skill suite on Ubuntu and macOS for relevant pull requests or manual dispatch. [The earlier release run](https://github.com/nmrisrl11/chibits/actions/runs/51805384875) passed on both platforms. These checks require no image generation.
 
 For a full acceptance run, start a separate fresh session in that project, attach the sample photo and invoke `$chibits` with the [one-pass prompt](creating-mascots.md#one-pass). Request pause and half-speed controls. Verify the offline preview, all scheduled positions, reduced motion, controls and production build. Record any retries. Keep drafts and review notes private.
 

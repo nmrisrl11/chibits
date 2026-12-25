@@ -27,6 +27,10 @@ function run(command, args, ok = true, cwd = process.cwd()) {
 	return result.stderr;
 }
 
+test("The documented wave configuration matches the packing recipe", async () => {
+	assert.deepEqual(await readJson(root + "assets/templates/wave.json"), recipe.animation);
+});
+
 test("Reject invalid playback data", () => {
 	for (const patch of [
 		{ sequence: [80], durations: [10] },
@@ -422,4 +426,98 @@ test("Alpha review flags detached artwork, pinholes and a cut across a limb", as
 	} finally {
 		await rm(dir, { recursive: true, force: true });
 	}
+});
+test("Project profiles are explicit, private, repeatable and never replaced", async (t) => {
+	const sourceDir = await mkdtemp(join(tmpdir(), "profile-source-"));
+	const target = await mkdtemp(join(tmpdir(), "profile-target-"));
+
+	t.after(async () => {
+		for (const dir of [sourceDir, target])
+			await rm(dir, { recursive: true, force: true, maxRetries: 5 });
+	});
+	run("check-tools", ["--setup", "--character", "mika"], true, sourceDir);
+	await writeFile(join(sourceDir, ".mascot/mika.md"), "Mika");
+	await sharp(source).png().toFile(join(sourceDir, ".mascot/concept.png"));
+
+	const list = spawnSync(
+		process.execPath,
+		[resolve(root + "scripts/profile.mjs"), "list", sourceDir],
+		{ encoding: "utf8", cwd: target },
+	);
+
+	assert.equal(list.status, 0);
+	assert.equal(list.stdout.trim(), join(sourceDir, ".mascot/mika.md"));
+
+	const args = ["import", sourceDir, "mika", "concept.png"];
+
+	run("profile", args, true, target);
+	run("profile", args, true, target);
+	assert.equal(await readFile(join(target, ".mascot/.gitignore"), "utf8"), "*\n");
+	assert.deepEqual(
+		await readFile(join(target, ".mascot/mika.png")),
+		await readFile(join(sourceDir, ".mascot/concept.png")),
+	);
+	assert.match(
+		run("profile", ["import", sourceDir, "mika", "../concept.png"], false, target),
+		/single PNG/,
+	);
+	await writeFile(join(target, ".mascot/mika.md"), "Existing");
+	assert.match(run("profile", args, false, target), /Refusing/);
+	assert.equal(await readFile(join(target, ".mascot/mika.md"), "utf8"), "Existing");
+});
+
+test("Preservation permits additions but detects changed and missing originals", async (t) => {
+	const dir = await mkdtemp(join(tmpdir(), "preserve-"));
+
+	t.after(() => rm(dir, { recursive: true, force: true, maxRetries: 5 }));
+	await writeFile(join(dir, "page.tsx"), "original");
+	await writeFile(join(dir, "wave.webp"), "sprite");
+
+	const save = ["save", "p1", "page.tsx", "wave.webp"];
+
+	run("preserve", save, true, dir);
+	await writeFile(join(dir, "think.webp"), "new");
+	run("preserve", ["check", "p1"], true, dir);
+	await writeFile(join(dir, "page.tsx"), "changed");
+	await rm(join(dir, "wave.webp"));
+	assert.match(run("preserve", ["check", "p1"], false, dir), /page.tsx, wave.webp/);
+	assert.match(run("preserve", ["save", "p1", "page.tsx"], false, dir), /EEXIST/);
+	assert.match(run("preserve", ["save", "other", "../"], false, dir), /project source/);
+});
+
+test("Continuity normalizes stills and detects upper silhouette drift per cell", async (t) => {
+	const dir = await mkdtemp(join(tmpdir(), "continuity-"));
+
+	t.after(() => rm(dir, { recursive: true, force: true, maxRetries: 5 }));
+
+	const block = async (width, height) =>
+		sharp({ create: { width, height, channels: 4, background: "red" } })
+			.png()
+			.toBuffer();
+
+	await writeFile(join(dir, "ref.png"), await block(40, 80));
+
+	const a = { src: "/pair.webp", columns: 2, rows: 1, sequence: [0, 1], durations: [100, 100] };
+
+	await writeFile(join(dir, "pair.json"), JSON.stringify(a));
+	await sharp({ create: { width: 200, height: 100, channels: 4, background: "#0000" } })
+		.composite([
+			{ input: await block(40, 80), top: 10, left: 30 },
+			{ input: await block(40, 80), top: 10, left: 130 },
+			{ input: await block(80, 30), top: 10, left: 110 },
+		])
+		.webp({ lossless: true })
+		.toFile(join(dir, "pair.webp"));
+
+	const result = spawnSync(
+		process.execPath,
+		[resolve(root + "scripts/continuity.mjs"), "ref.png", "pair.json"],
+		{ cwd: dir, encoding: "utf8" },
+	);
+
+	assert.equal(result.status, 2, result.stderr);
+	assert.deepEqual(
+		JSON.parse(result.stdout).results.map((r) => r.warnings),
+		[[], ["upper"]],
+	);
 });
