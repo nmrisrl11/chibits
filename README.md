@@ -50,7 +50,7 @@ Open [localhost:3000](http://localhost:3000) or the address printed by Next.js. 
 | Dog       | Paw wave, Head tilt, Fetch, Beg, Shake off, Nap                   |
 | Cat       | Yarn chase, Stretch, Groom, Pounce, Knead, Doze                   |
 
-![Tala’s gallery with six gardening animations and controls for speed, size and shadows](docs/images/tala-playground.webp)
+![Tala selected in the playground, with six gardening poses, frame counts and playback, size and shadow controls](docs/images/tala-playground.webp)
 
 Choose **Use the Codex skill** for installation, a starter prompt and React integration. Choose a card to pause playback, inspect individual frames or download its sheet for local review. Try **Harvesting** at half speed to see how a longer pause makes the final grin readable.
 
@@ -92,21 +92,24 @@ For design approval before animation, try this instead.
 
 The skill uses image generation for artwork and Node.js with Sharp for processing. Its [offline review](skills/chibits/references/tools.md) works without the Next.js server.
 
+Adding a pose to an existing mascot? Tell Codex which app holds the original profile and which animations to preserve. See [continuing a character in React or Next.js](skills/chibits/references/existing-apps.md).
+
 See [R2 sprite sheets](docs/getting-started.md#r2-sprite-sheets) for single-file uploads, dry runs and public verification.
 
 ## Development scripts
 
-| Command                | Purpose                                                    |
-| ---------------------- | ---------------------------------------------------------- |
-| `npm run dev`          | Start the playground                                       |
-| `npm run format`       | Apply Oxfmt and blank-line rules                           |
-| `npm run format:check` | Check formatting without writing                           |
-| `npm run lint:all`     | Check source and Tailwind classes                          |
-| `npm run typecheck`    | Generate route types and check TypeScript                  |
-| `npm run test:skill`   | Test the skill, gallery sheets and copied React components |
-| `npm run build:vercel` | Build and measure the linked production artifact locally   |
-| `npm run build`        | Build a static preview with local sheets                   |
-| `npm run brand`        | Regenerate the project’s icons, wordmarks and social image |
+| Command                               | Purpose                                                    |
+| ------------------------------------- | ---------------------------------------------------------- |
+| `npm run dev`                         | Start the playground                                       |
+| `npm run format`                      | Apply Oxfmt and blank-line rules                           |
+| `npm run format:check`                | Check formatting without writing                           |
+| `npm run lint:all`                    | Check source and Tailwind classes                          |
+| `npm run typecheck`                   | Generate route types and check TypeScript                  |
+| `npm run test:skill`                  | Test the skill, gallery sheets and copied React components |
+| `npm run test:discovery -- <project>` | Check project-only Codex discovery without a global copy   |
+| `npm run build:vercel`                | Build and measure the linked production artifact locally   |
+| `npm run build`                       | Build a static preview with local sheets                   |
+| `npm run brand`                       | Regenerate the project’s icons, wordmarks and social image |
 
 The six CI checks run without deployment credentials. See [Git hooks and CI](docs/getting-started.md#git-hooks-and-ci) for parallel checks and production deployment setup. Run `npm run hooks:install` to restore local hooks. See [development setup](docs/getting-started.md) for optional agent skills and local files.
 

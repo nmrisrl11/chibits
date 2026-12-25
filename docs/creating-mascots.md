@@ -68,11 +68,13 @@ The default React handoff uses `src/chibits/` for the player, MIT license and ti
 
 > $chibits Reuse Miso’s profile. Keep the sip animation unchanged and add a wave when the timer finishes. Integrate and test it in one pass.
 
+If the original profile lives in another project, give Codex its location and name the approved illustration. The [existing app guide](../skills/chibits/references/existing-apps.md) covers private imports, proportion checks, file preservation and the Next.js App Router. See [Mika’s test results](skill-acceptance-test.md) for an example.
+
 ## Local workflow
 
 Use Node.js 24 and run `npm ci` from the Chibits root. Open [the tool guide](../skills/chibits/references/tools.md) for the recipe, CLI and standalone setup. Sharp is only needed for authoring. The HTML preview runs offline. No reference photos or generated sheets are included with the skill.
 
-Run `npm run test:skill` to check the gallery sheets, packing, transparency and offline previews. Run `npm run format` and `npm run format:check` before sharing revisions.
+Run `npm run test:skill` to check gallery sheets, packing, transparency, offline previews, profile imports, proportion comparisons and file preservation. Run `npm run format` and `npm run format:check` before sharing revisions.
 
 ## Release verification
 
