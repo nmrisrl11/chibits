@@ -1,0 +1,43 @@
+name: Skill portability
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "skills/chibits/**"
+      - "scripts/check-discovery.mjs"
+      - "scripts/skill.test.mjs"
+      - ".github/workflows/skill-portability.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  isolated:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run test:skill
+      - name: Verify project-only discovery and isolated WebP setup
+        run: |
+          npm install -g @openai/codex@0.180.0
+          project=$(mktemp -d)
+          git init -q "$project"
+          (
+            cd "$project"
+            npx --yes skills@1.12.2 add "$GITHUB_WORKSPACE/skills/chibits" --skill chibits -a codex -y
+            node .agents/skills/chibits/scripts/check-tools.mjs --setup --character test
+          )
+          npm run test:discovery -- "$project"
