@@ -1,6 +1,6 @@
 # Chibits
 
-**Tiny characters. Big personality.**
+**Tiny characters. Big personality.** · [Try the live playground](https://chibits.vercel.app/)
 
 ![Chibits — Tiny characters. Big personality. Animated mascots for React. A nine-frame sheet shows the logo winking and smiling. Install with npx skills add nmrisrl11/chibits.](apps/playground/src/app/opengraph-image.png)
 
@@ -27,7 +27,7 @@ From your React project, install for **this project only**. Add `-g` for all pro
 npx skills add nmrisrl11/chibits --skill chibits -a codex -y
 ```
 
-Start a new Codex chat in the app. The playground’s **Use the Codex skill** guide has separate controls for installation scope and workflow. You can switch workflows without reinstalling.
+Start a new Codex chat in the app. The playground’s **Use the Codex skill** guide has separate controls for installation scope and workflow. You can switch workflows without reinstalling. [New to Codex?](docs/creating-mascots.md#first-time-using-codex) · [Update Chibits](docs/creating-mascots.md#update-chibits)
 
 Open any gallery animation and expand **Sample Codex prompt** to copy a starting point for your own character and movement.
 
@@ -40,15 +40,18 @@ npm ci
 npm run dev
 ```
 
-Open [localhost:3000](http://localhost:3000) or the address printed by Next.js. Choose from 30 animations across five characters. Each has six sheets.
+Open [localhost:3000](http://localhost:3000) or the address printed by Next.js. Choose from 48 animations across eight characters. Each has six sheets.
 
-| Character | Animations                                                        |
-| --------- | ----------------------------------------------------------------- |
-| Nomer     | Wave, Celebrate, Offline, Lookout, Sleep, Empty                   |
-| Tala      | Sowing, Watering, Repotting, Pruning, Harvesting, Wheelbarrow     |
-| Tibo      | Limit reached, Waiting, Almost there, Reset, Token drop, Restored |
-| Dog       | Paw wave, Head tilt, Fetch, Beg, Shake off, Nap                   |
-| Cat       | Yarn chase, Stretch, Groom, Pounce, Knead, Doze                   |
+| Character | Animations                                                                |
+| --------- | ------------------------------------------------------------------------- |
+| Nomer     | Wave, Celebrate, Offline, Lookout, Sleep, Empty                           |
+| Tala      | Sowing, Watering, Repotting, Pruning, Harvesting, Wheelbarrow             |
+| Tibo      | Limit reached, Waiting, Almost there, Reset, Token drop, Restored         |
+| Dog       | Paw wave, Head tilt, Fetch, Beg, Shake off, Nap                           |
+| Cat       | Yarn chase, Stretch, Groom, Pounce, Knead, Doze                           |
+| Byte      | 404 Not found, 403 Forbidden, 500 Server error, Loading, Error, Success   |
+| Mochi     | Empty cart, Order placed, Processing, Shipping, Delivered, Payment failed |
+| Sprout    | Welcome, Empty state, In progress, Achievement, Reminder, Streak lost     |
 
 ![Tala selected in the playground, with six gardening poses, frame counts and playback, size and shadow controls](docs/images/tala-playground.webp)
 
@@ -92,7 +95,7 @@ For design approval before animation, try this instead.
 
 The skill uses image generation for artwork and Node.js with Sharp for processing. Its [offline review](skills/chibits/references/tools.md) works without the Next.js server.
 
-Adding a pose to an existing mascot? Tell Codex which app holds the original profile and which animations to preserve. See [continuing a character in React or Next.js](skills/chibits/references/existing-apps.md).
+Adding a pose to an existing mascot? Try [the Offline and Empty prompt](docs/creating-mascots.md#add-poses-to-an-existing-character) or see [continuing a character in React or Next.js](skills/chibits/references/existing-apps.md).
 
 See [R2 sprite sheets](docs/getting-started.md#r2-sprite-sheets) for single-file uploads, dry runs and public verification.
 

@@ -7,7 +7,7 @@ npm ci
 npm run dev
 ```
 
-Open the local URL printed by Next.js. Use the character picker to switch between Nomer, Tala and Tibo. Open a card to inspect frames and copy its TSX. For the portable version see the [React API](component-api.md).
+Open the local URL printed by Next.js. Use the character picker to switch between Nomer, Tala, Tibo, Dog, Cat, Byte, Mochi and Sprout. Open a card to inspect frames and copy its TSX. For the portable version see the [React API](component-api.md).
 
 ## Preview status screens
 
@@ -56,11 +56,11 @@ Only a push to main that passes all six checks can deploy. Pull requests and man
 
 The [brand settings](../apps/playground/src/lib/brand.json) drive the metadata, manifest, structured data, status copy and logo generator. Run `npm run brand` after changing the name, repository or tagline. The [standalone SVG variants](brand) stay outside the deployed app. Local and preview builds request no indexing. Production lists only the homepage in the sitemap. Web Analytics accepts only the canonical production playground and discards query strings and fragments.
 
-The [gallery](../apps/playground/src/data/animations.ts) exposes six sheets per character. Local development and preview builds read those 30 files from [examples](../examples/mascots). The four extra Nomer sheets remain local references. Vercel production builds use [the asset URL helper](../apps/playground/src/lib/assets.ts) and exclude the sample directory. Keep brand icons, social metadata and the generated component text on the application origin.
+The [gallery](../apps/playground/src/data/animations.ts) exposes six sheets per character. Local development and preview builds read those 48 files from [examples](../examples/mascots). The four extra Nomer sheets remain local references. Vercel production builds use [the asset URL helper](../apps/playground/src/lib/assets.ts) and exclude the sample directory. Keep brand icons, social metadata and the generated component text on the application origin.
 
 ## R2 sprite sheets
 
-Production gallery cards use 192px cells under `assets/chibits/v1/previews-192/`. The inspector, downloads, copied code and manifest use the original `mascots/` sheets. Set `NEXT_PUBLIC_ASSETS_URL=https://assets.nmrisrl.dev/chibits/v1` only in Vercel Production. Local builds and previews prerender the 30 gallery files and three reference images. Production emits no local sheets.
+Production gallery cards use 192px cells under `assets/chibits/v1/previews-192/`. The inspector, downloads, copied code and manifest use the original `mascots/` sheets. Set `NEXT_PUBLIC_ASSETS_URL=https://assets.nmrisrl.dev/chibits/v1` only in Vercel Production. Local builds and previews prerender the 48 gallery files and three reference images. Production emits no local sheets. Byte, Mochi and Sprout use a linear preview resize with isolated alpha cleanup. Earlier immutable previews keep their original encoder settings.
 
 Run commands from the repository root. The upload and sync commands read `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY` and optional `R2_BUCKET_NAME=assets` from the shell or ignored root `.env.local`. Use credentials scoped to this bucket. Keep them out of Vercel and browser code. Public verification needs no credentials.
 

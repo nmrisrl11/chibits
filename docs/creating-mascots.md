@@ -1,5 +1,9 @@
 # Creating mascots with Codex
 
+## First time using Codex?
+
+Follow the [Codex quickstart](https://developers.openai.com/codex/quickstart/) and sign in with an account that has image generation. Open your React project in Codex. Open a terminal in the folder containing the app’s `package.json` and check `node -v`. Use [Node.js 24](https://nodejs.org/en/download) for the commands below. Run the install command in the terminal, then send the mascot prompt in a new Codex chat in that project.
+
 ## Choose one installation scope
 
 Choose project scope for a team or a version tied to one app. Choose global scope for personal use across apps. Codex can list both copies at once. If both are installed, check which path you are using before troubleshooting a version mismatch.
@@ -25,6 +29,17 @@ npx skills add "/absolute/path/to/chibits/skills/chibits" --skill chibits -a cod
 Open a fresh Codex session in the target app. A project install needs no global copy. See the [Windows discovery test](skill-acceptance-test.md#automatic-discovery-without-a-global-installation). The skill includes the React player, review templates and validation scripts. Codex checks for Sharp before packing and installs it locally if needed. First use may require network approval. The playground defaults to `nmrisrl11/chibits`. Set `NEXT_PUBLIC_CHIBITS_SKILL_SOURCE` to override the source at build time.
 
 If discovery fails, restart Codex in the target project. Check the installed location with `node ".agents/skills/chibits/scripts/check-tools.mjs"` for a project install, or substitute the absolute user installation path. On Windows keep the normal account home. Redirecting `HOME` or `USERPROFILE` can put the global install outside Codex's search path. A fresh `CODEX_HOME` does not isolate user-wide skills.
+
+## Update Chibits
+
+Save any local edits to the installed skill first. From your app folder, update only Chibits in the scope you installed. With the [Skills CLI](https://github.com/vercel-labs/skills), choose one command.
+
+| Installed scope | Update command                 | Verify               |
+| --------------- | ------------------------------ | -------------------- |
+| This project    | `npx skills update chibits -p` | `npx skills list`    |
+| All projects    | `npx skills update chibits -g` | `npx skills list -g` |
+
+Review any project lockfile changes. Start a fresh chat and type `$chibits`. If the expected version is missing, check both lists for duplicate installations. Updating the skill leaves existing artwork and copied React players in place.
 
 ## One pass
 
@@ -59,6 +74,14 @@ The wave uses [six drawings](../examples/mascots/reference/lina-wave.webp) and [
 For checkpoints, replace the final two sentences with “Wait for my approval after the character, wave pose and animated preview before integrating into React.”
 
 In the playground, open **Use the Codex skill → From photo to Chibit**. On wider screens, you can also open the example directly below Lina’s animation. The prompt follows your workflow selection.
+
+## Add poses to an existing character
+
+Select **Nomer** in the playground and compare **Wave**, **Offline** and **Empty**. The same character greets visitors, searches for a signal and looks into an empty box. In **Use the Codex skill**, expand **Add poses to an existing character** for a copyable prompt. Open your own mascot’s project and name the action you want to preserve.
+
+> $chibits Use my mascot’s approved design in this app. Keep the existing wave and components intact. Add Offline by raising a phone to look for a signal. Add Empty by peeking into an empty box and blinking. Animate and integrate both in one pass. Verify the original wave still plays unchanged.
+
+See the [separate Next.js acceptance test](skill-acceptance-test.md#p1--continuing-mika-in-an-existing-nextjs-app) for how we verified that adding two poses preserved the original animation.
 
 ## Make the result fit your app
 
