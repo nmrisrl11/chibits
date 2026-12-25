@@ -6,18 +6,28 @@ Vercel counts pageviews. [Chibits Playground Activity](https://us.posthog.com/pr
 
 All event names start with `chibits_`.
 
-| Suffix                 | When it counts                                                                                      |
-| ---------------------- | --------------------------------------------------------------------------------------------------- |
-| character_selected     | A different character is selected. The initial gallery is excluded.                                 |
-| inspector_opened       | A sheet opens in the inspector.                                                                     |
-| download_requested     | Someone activates Download WebP. The browser does not confirm completion.                           |
-| component_copied       | The React component reaches the clipboard.                                                          |
-| manual_copy_offered    | A clipboard write fails and the interface offers manual selection.                                  |
-| control_used           | Explicit play, pause, replay, step, scrub, size, speed or shadow controls. Sliders count on commit. |
-| guide_opened           | The Codex guide opens.                                                                              |
-| install_command_copied | The installation command reaches the clipboard. Installation itself is unknown.                     |
-| prompt_copied          | A guide or inspector prompt reaches the clipboard. Inspector copies include character and pose.     |
-| github_clicked         | The header repository link is activated. GitHub stars are unknown.                                  |
+| Suffix                   | When it counts                                                                                      |
+| ------------------------ | --------------------------------------------------------------------------------------------------- |
+| character_selected       | A different character is selected. The initial gallery is excluded.                                 |
+| inspector_opened         | A sheet opens in the inspector.                                                                     |
+| download_requested       | Someone activates Download WebP. The browser does not confirm completion.                           |
+| component_copied         | The React component reaches the clipboard.                                                          |
+| manual_copy_offered      | A clipboard write fails and the interface offers manual selection.                                  |
+| control_used             | Explicit play, pause, replay, step, scrub, size, speed or shadow controls. Sliders count on commit. |
+| guide_opened             | The Codex guide opens.                                                                              |
+| install_command_copied   | The installation command reaches the clipboard. Installation itself is unknown.                     |
+| prompt_copied            | A guide or inspector prompt reaches the clipboard. Inspector copies include character and pose.     |
+| github_clicked           | The header repository link is activated. GitHub stars are unknown.                                  |
+| reference_example_opened | The photo link opens the guide with the example expanded, or someone expands it inside the guide.   |
+| coffee_clicked           | Someone follows the footer coffee link. A donation is unknown.                                      |
+
+## Launch reporting
+
+The four launch tables require `reporting_period = launch_v1`. Earlier actions remain in the six historical charts. Download requests and successful component copies are grouped by character and pose. Manual copy offers count separately.
+
+Guide copies include `installation_scope` (project or global) and `workflow` (one_pass or guided). Prompt copies include `prompt_source` (guide, reference or inspector). Inspector prompts have no guide settings. The `copy_type` field distinguishes install, prompt and component actions, including failed writes.
+
+For a production smoke test, keep `?chibits_qa=1` in the page URL to suppress Chibits PostHog events. This does not disable Vercel pageviews. Unmarked QA actions count alongside public activity.
 
 ## Configuration and privacy
 

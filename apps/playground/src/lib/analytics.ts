@@ -1,6 +1,8 @@
 import brand from "./brand.json" with { type: "json" };
 
 type Action =
+	| "coffee_clicked"
+	| "reference_example_opened"
 	| "character_selected"
 	| "inspector_opened"
 	| "download_requested"
@@ -14,9 +16,21 @@ type Action =
 
 type Control = "play" | "pause" | "replay" | "speed" | "size" | "shadows" | "step" | "scrub";
 
+export type GuideContext = {
+	installationScope: "project" | "global";
+	workflow: "one_pass" | "guided";
+};
+
 export function track(
 	action: Action,
-	context?: { sheet?: string; character?: string; control?: Control },
+	context?: {
+		sheet?: string;
+		character?: string;
+		control?: Control;
+		guide?: GuideContext;
+		promptSource?: "guide" | "reference" | "inspector";
+		copyType?: "install" | "prompt" | "component";
+	},
 ) {
 	try {
 		const key = process.env.NEXT_PUBLIC_POSTHOG_KEY?.trim();
@@ -29,6 +43,7 @@ export function track(
 			location.origin !== brand.url ||
 			location.pathname !== "/" ||
 			!document.querySelector("[data-playground]") ||
+			new URLSearchParams(location.search).get("chibits_qa") === "1" ||
 			!browser.onLine ||
 			browser.globalPrivacyControl ||
 			browser.doNotTrack === "1"
@@ -55,6 +70,11 @@ export function track(
 				distinct_id: crypto.randomUUID(),
 				properties: {
 					app: "chibits",
+					reporting_period: "launch_v1",
+					installation_scope: context?.guide?.installationScope,
+					workflow: context?.guide?.workflow,
+					prompt_source: context?.promptSource,
+					copy_type: context?.copyType,
 					character,
 					pose: match?.[2],
 					control: context?.control,

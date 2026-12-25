@@ -58,12 +58,16 @@ test("Production actions omit URLs and use independent identities", async (t) =>
 	assert.equal(b.event, "chibits_component_copied");
 	assert.deepEqual(a.properties, {
 		app: "chibits",
+		reporting_period: "launch_v1",
 		character: "dog",
 		pose: "fetch",
 		$process_person_profile: false,
 		$geoip_disable: true,
 	});
 	track("inspector_opened", { sheet: "unknown" });
+	location.search = "?chibits_qa=1";
+	track("coffee_clicked");
+	location.search = "";
 	gallery = false;
 	track("github_clicked");
 	gallery = true;
@@ -88,4 +92,28 @@ test("Production actions omit URLs and use independent identities", async (t) =>
 	}
 
 	assert.equal(requests.length, 2);
+
+	const guide = { installationScope: "global", workflow: "guided" };
+
+	track("prompt_copied", { guide, promptSource: "reference", copyType: "prompt" });
+	track("reference_example_opened", { guide });
+	track("coffee_clicked");
+	track("manual_copy_offered", { copyType: "component", sheet });
+
+	const events = requests.slice(2).map((r) => JSON.parse(r.options.body));
+
+	assert.deepEqual(
+		events.map((e) => e.event),
+		[
+			"chibits_prompt_copied",
+			"chibits_reference_example_opened",
+			"chibits_coffee_clicked",
+			"chibits_manual_copy_offered",
+		],
+	);
+	assert.equal(events[0].properties.installation_scope, "global");
+	assert.equal(events[0].properties.workflow, "guided");
+	assert.equal(events[0].properties.prompt_source, "reference");
+	assert.equal(events[3].properties.copy_type, "component");
+	assert.equal(events[3].properties.pose, "fetch");
 });
