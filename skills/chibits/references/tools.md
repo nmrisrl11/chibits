@@ -14,6 +14,8 @@ Only pass artwork intended for review. The HTML embeds its inputs. Never include
 
 ## Pack
 
+Let the packer create the output directory. If it already exists, retry with the suggested unused revision. Never overwrite a previous attempt. For machine-readable validation append `--json` to validate.mjs. Standard output contains one JSON object with `cells` and, when a sheet is supplied, the review fields and digest. Always check the exit status, including with `--final`.
+
 Copy assets/templates/recipe.json beside the source sheet. Edit input to point to the transparent grid or an array of separate frame paths in reading order, relative to the recipe. Use PNG or WebP sources. Use a new directory per action and revision.
 
 ```sh
@@ -68,7 +70,7 @@ node "SKILL/scripts/validate.mjs" .mascot/wave-v1/wave.json .mascot/fixed.webp
 
 For offline playback, copy the original configuration beside the repaired sheet as fixed.json. Keep the source files until review is complete.
 
-Open **Inspect** on each animation. Compare each drawing on white, black and checkerboard backgrounds. Review magnified regions grouped by issue. Each tile identifies the cell and coordinates. Use the full JSON report for exact counts.
+Open **Inspect** on each animation. Compare each drawing on white, black and checkerboard backgrounds. Expand similar crops within each issue and inspect every tile. Groups use nearby coordinates and comparable areas across different cells. They do not imply identical artwork. Each tile identifies the cell and coordinates. Use the full JSON report for exact counts.
 
 ## Final review gate
 
@@ -95,8 +97,10 @@ This rechecks the sheets, skips identical files, refuses conflicting destination
 Use the host browser tests if available. Otherwise for an installed Chrome or Windows Edge, run the following isolated smoke test against a local production preview. Set CHIBITS_BROWSER to a Playwright Chromium channel if necessary.
 
 ```sh
-npm install --prefix .mascot/browser --no-save --no-package-lock playwright-core@1.66.1
+npm install --prefix .mascot/browser --cache .mascot/cache --no-save --no-package-lock playwright-core@1.66.1
 node "SKILL/scripts/smoke.mjs" http://127.0.0.1:4173 wave "run=button.run"
 ```
 
-Each argument names the sheet, optionally followed by = and a safe local selector that displays it. Use only non-destructive demo controls. The test checks visible decoded sprites, motion over 2.5 seconds at desktop width, a paused mobile reduced-motion view, overflow and page errors. Adapt for long opening holds or custom controls. Also inspect the layout visually.
+Each argument names the sheet, optionally followed by = and a safe local selector that displays it. Use only non-destructive demo controls. The test reads each runtime JSON from src/chibits (override with CHIBITS_CONFIG_DIR), watches a full cycle plus slack at 1× and checks every distinct scheduled position, the reduced-motion initial frame, overflow and page errors. Inspect the layout visually too.
+
+For a demo with playback controls, add `data-chibits="playback"` to the pause/resume toggle and `data-chibits="speed"` to a 1×/0.5× toggle. Pass `--controls` to smoke.mjs to exercise them on desktop. For other controls use the host tests.

@@ -53,11 +53,32 @@ test("Raw grid and individual frames produce valid versioned exports", async (t)
 	const v1 = join(temp, "v1");
 
 	run("pack", [config, v1]);
-	assert.match(run("pack", [config, v1], false), /EEXIST/);
+	assert.match(run("pack", [join(temp, "missing.json"), v1], false), /EEXIST.*v2/);
 
 	const first = join(v1, "wave.json");
 
 	run("validate", [first, join(v1, "wave.webp")]);
+
+	for (const withSheet of [false, true]) {
+		const result = spawnSync(
+			process.execPath,
+			[
+				root + "scripts/validate.mjs",
+				first,
+				...(withSheet ? [join(v1, "wave.webp")] : []),
+				"--json",
+			],
+			{ encoding: "utf8" },
+		);
+
+		assert.equal(result.status, 0, result.stderr);
+
+		const report = JSON.parse(result.stdout);
+
+		assert.equal(report.cells, 6);
+
+		if (withSheet) assert.match(report.digest, /^[a-f0-9]{64}$/);
+	}
 
 	const files = [];
 
@@ -78,6 +99,7 @@ test("Raw grid and individual frames produce valid versioned exports", async (t)
 		JSON.stringify({ ...recipe, input: files, cell: 224, offsets: { 1: [2, 0] } }),
 	);
 	run("pack", [config, v2]);
+	assert.match(run("pack", [config, v1], false), /EEXIST.*v3/);
 
 	const report = await inspect(await readFile(join(v2, "wave.webp")), recipe.animation);
 
@@ -101,6 +123,7 @@ test("Raw grid and individual frames produce valid versioned exports", async (t)
 
 	assert.match(html, /data:image\/webp;base64,/);
 	assert.match(html, /Inspect ·/);
+	assert.match(html, /similar crops near/);
 	assert.match(html, /"alphaReview":/);
 	assert(!html.includes("/*player*/") && !html.includes("/*data*/"));
 	assert.match(run("preview", [review, first], false), /EEXIST/);
@@ -377,15 +400,25 @@ test("Alpha review flags detached artwork, pinholes and a cut across a limb", as
 			.toFile(sheet);
 		assert.match(run("validate", [config, sheet, "--final"], false), /Review flagged/);
 
-		const result = spawnSync(process.execPath, [root + "scripts/validate.mjs", config, sheet], {
-			encoding: "utf8",
-		});
-		const { digest } = JSON.parse(result.stdout.slice(result.stdout.indexOf("{")));
+		const result = spawnSync(
+			process.execPath,
+			[root + "scripts/validate.mjs", config, sheet, "--json"],
+			{
+				encoding: "utf8",
+			},
+		);
+
+		assert.equal(result.status, 0, result.stderr);
+
+		const { digest } = JSON.parse(result.stdout);
 
 		await writeFile(approval, JSON.stringify({ digest, notes: "Synthetic test fixture" }));
-		run("validate", [config, sheet, "--final", approval]);
+		run("validate", [config, sheet, "--final", approval, "--json"]);
 		await writeFile(approval, JSON.stringify({ digest: "old", notes: "Previously approved" }));
-		assert.match(run("validate", [config, sheet, "--final", approval], false), /stale approval/);
+		assert.match(
+			run("validate", [config, sheet, "--final", approval, "--json"], false),
+			/stale approval/,
+		);
 	} finally {
 		await rm(dir, { recursive: true, force: true });
 	}

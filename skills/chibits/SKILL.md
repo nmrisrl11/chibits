@@ -33,7 +33,7 @@ Use the built-in ChatGPT or Codex image generator for artwork. Use local scripts
 3. Follow [packing and review](references/tools.md). Default to 288px, quality 92 and CSS shadows. Preserve original large frames and recipes.
 4. Open the generated HTML locally. Apply [quality checks](references/quality-checks.md) at actual display size. Compare against the selected pose. Fix visible faults and recheck. Never present a passing file check as visual approval.
 5. Run the [final review gate](references/tools.md#final-review-gate) on every encoded sheet. Resolve motion warnings, alphaReview and review candidates visually. Recheck after any edit. Provide preview, WebP and JSON paths, frame count, file size and remaining issues. In guided mode wait for animation approval before integration.
-6. For requested integration use [React export and verification](references/tools.md#react-export-and-verification). Wire up the UI yourself, build and verify playback, reduced motion and responsive sizing.
+6. For requested integration use [React export and verification](references/tools.md#react-export-and-verification). Wire up the UI yourself, build and verify all scheduled frames, reduced motion and responsive sizing. Exercise playback and speed controls when present.
 
 ## React handoff
 

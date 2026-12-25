@@ -81,35 +81,67 @@ function inspection(el, a) {
 		for (const [issue, flags] of groups) {
 			const row = heading(issue + " · cell @ x,y");
 
-			for (const { cell, x, y, count } of flags) {
-				const tile = document.createElement("span");
+			const clusters = [];
 
-				tile.textContent = cell + " @ " + x + "," + y;
-				tile.title = count + " pixels";
+			for (const flag of flags) {
+				const nearby = clusters.find(
+					([first, ...others]) =>
+						Math.abs(first.x - flag.x) <= 3 &&
+						Math.abs(first.y - flag.y) <= 3 &&
+						Math.max(first.count, flag.count) <= 2 * Math.min(first.count, flag.count) &&
+						first.cell !== flag.cell &&
+						!others.some((item) => item.cell === flag.cell),
+				);
 
-				const canvas = document.createElement("canvas");
+				if (nearby) nearby.push(flag);
+				else clusters.push([flag]);
+			}
 
-				canvas.width = canvas.height = 82;
+			for (const cluster of clusters) {
+				let group = row;
 
-				const side = Math.min(size, Math.max(30, Math.ceil(3 * Math.sqrt(count))));
+				if (cluster.length > 1) {
+					const fold = document.createElement("details");
+					const title = document.createElement("summary");
 
-				const start = (v) => Math.min(size - side, Math.max(0, v - Math.floor(side / 2)));
+					title.textContent =
+						cluster.length + " similar crops near " + cluster[0].x + "," + cluster[0].y;
+					group = document.createElement("div");
+					group.className = "proof";
+					fold.append(title, group);
+					row.append(fold);
+				}
 
-				canvas
-					.getContext("2d")
-					.drawImage(
-						img,
-						(cell % a.columns) * size + start(x),
-						Math.floor(cell / a.columns) * size + start(y),
-						side,
-						side,
-						0,
-						0,
-						82,
-						82,
-					);
-				tile.append(canvas);
-				row.append(tile);
+				for (const { cell, x, y, count } of cluster) {
+					const tile = document.createElement("span");
+
+					tile.textContent = cell + " @ " + x + "," + y;
+					tile.title = count + " pixels";
+
+					const canvas = document.createElement("canvas");
+
+					canvas.width = canvas.height = 82;
+
+					const side = Math.min(size, Math.max(30, Math.ceil(3 * Math.sqrt(count))));
+
+					const start = (v) => Math.min(size - side, Math.max(0, v - Math.floor(side / 2)));
+
+					canvas
+						.getContext("2d")
+						.drawImage(
+							img,
+							(cell % a.columns) * size + start(x),
+							Math.floor(cell / a.columns) * size + start(y),
+							side,
+							side,
+							0,
+							0,
+							82,
+							82,
+						);
+					tile.append(canvas);
+					group.append(tile);
+				}
 			}
 		}
 	};

@@ -16,10 +16,10 @@ const setup = process.argv.includes("--setup");
 const cwd = process.cwd();
 const skill = dirname(import.meta.dirname);
 const args =
-	"install --prefix .mascot/tools --no-save --no-package-lock --no-audit --no-fund sharp@0.35.6";
+	"install --prefix .mascot/tools --cache .mascot/cache --no-save --no-package-lock --no-audit --no-fund sharp@0.35.6";
 
 function prepare() {
-	for (const dir of [".mascot", ".mascot/tools"]) {
+	for (const dir of [".mascot", ".mascot/tools", ".mascot/cache"]) {
 		if (!existsSync(dir)) mkdirSync(dir);
 
 		const stat = lstatSync(dir);

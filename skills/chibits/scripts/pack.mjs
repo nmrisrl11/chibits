@@ -1,12 +1,38 @@
 import assert from "node:assert/strict";
 import { alignment, checkContacts, soles } from "./motion.mjs";
-import { mkdir, writeFile } from "node:fs/promises";
+import { lstat, mkdir, writeFile } from "node:fs/promises";
 import { resolve, dirname, basename, join } from "node:path";
 import { encoder, inspect, readJson, validate } from "./animation.mjs";
 
 const [spec, target] = process.argv.slice(2);
 
 assert(spec && target, "Usage: node pack.mjs recipe.json new-directory");
+
+async function occupied(path) {
+	try {
+		await lstat(path);
+
+		return true;
+	} catch (error) {
+		if (error.code === "ENOENT") return false;
+
+		throw error;
+	}
+}
+
+if (await occupied(target)) {
+	const name = basename(target);
+	const match = /(^|-)v(\d+)$/.exec(name);
+	const prefix = match ? name.slice(0, -match[2].length) : name + "-v";
+	let revision = BigInt(match?.[2] ?? 0);
+	let next;
+
+	do {
+		next = join(dirname(target), prefix + ++revision);
+	} while (await occupied(next));
+
+	throw new Error(`EEXIST: ${target} already exists. Try "${next}" without creating it first.`);
+}
 
 const {
 	input,
