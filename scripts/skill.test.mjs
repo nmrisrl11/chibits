@@ -1,0 +1,185 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { mkdtemp, readFile, writeFile, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { spawnSync } from "node:child_process";
+import sharp from "sharp";
+import { inspect, validate, readJson } from "../skills/chibits/scripts/animation.mjs";
+
+const root = "skills/chibits/";
+const recipe = await readJson(root + "assets/templates/recipe.json");
+const source = "examples/mascots/nomer/wave.webp";
+
+function run(command, args, ok = true) {
+	const result = spawnSync(process.execPath, [root + "scripts/" + command + ".mjs", ...args], {
+		encoding: "utf8",
+	});
+
+	assert.equal(result.status === 0, ok, result.stderr);
+
+	return result.stderr;
+}
+
+test("Reject invalid playback data", () => {
+	for (const patch of [
+		{ sequence: [80], durations: [10] },
+		{ durations: [100] },
+		{ columns: 0 },
+		{ shadowScale: [1] },
+		{ scale: -1 },
+	]) {
+		assert.throws(() => validate({ ...recipe.animation, ...patch }));
+	}
+});
+
+test("Raw grid and individual frames produce valid versioned exports", async (t) => {
+	const temp = await mkdtemp(join(tmpdir(), "chibits-test-"));
+
+	t.after(() => rm(temp, { recursive: true, force: true, maxRetries: 5 }));
+
+	const config = join(temp, "recipe.json");
+	const input = join(temp, "wave.png");
+
+	await sharp(source).png().toFile(input);
+	await writeFile(config, JSON.stringify(recipe));
+
+	const v1 = join(temp, "v1");
+
+	run("pack", [config, v1]);
+	assert.match(run("pack", [config, v1], false), /EEXIST/);
+
+	const first = join(v1, "wave.json");
+
+	run("validate", [first, join(v1, "wave.webp")]);
+
+	const files = [];
+
+	for (let i = 0; i < 6; i++) {
+		const frame = join(temp, i + ".png");
+
+		await sharp(source)
+			.extract({ width: 288, height: 288, left: (i % 3) * 288, top: Math.floor(i / 3) * 288 })
+			.png()
+			.toFile(frame);
+		files.push(frame);
+	}
+
+	const v2 = join(temp, "v2");
+
+	await writeFile(
+		config,
+		JSON.stringify({ ...recipe, input: files, cell: 224, offsets: { 1: [2, 0] } }),
+	);
+	run("pack", [config, v2]);
+
+	const report = await inspect(await readFile(join(v2, "wave.webp")), recipe.animation);
+
+	assert.equal(report.size, 224);
+
+	const review = join(temp, "review.html");
+
+	run("preview", [review, files[0], first, join(v2, "wave.json")]);
+
+	const html = await readFile(review, "utf8");
+
+	assert.match(html, /data:image\/webp;base64,/);
+	assert(!html.includes("/*player*/") && !html.includes("/*data*/"));
+	assert.match(run("preview", [review, first], false), /EEXIST/);
+	await writeFile(config, JSON.stringify({ ...recipe, offsets: { 0: [200, 0] } }));
+	assert.match(run("pack", [config, join(temp, "invalid")], false), /Offset clips/);
+});
+
+test("Interior gaps and exposed glass retain the intended alpha", async () => {
+	for (const [name, columns, edits] of [
+		[
+			"search",
+			3,
+			[
+				{ cell: 0, x: 231, y: 107, count: 347, glass: false },
+				{ cell: 1, x: 230, y: 110, count: 304, glass: false },
+				{ cell: 2, x: 234, y: 83, count: 330, glass: false },
+				{ cell: 3, x: 233, y: 105, count: 342, glass: false },
+				{ cell: 4, x: 234, y: 103, count: 323, glass: false },
+				{ cell: 5, x: 237, y: 103, count: 322, glass: false },
+			],
+		],
+		[
+			"celebrate",
+			4,
+			[
+				{ cell: 5, x: 103, y: 92, count: 86, glass: false },
+				{ cell: 5, x: 126, y: 106, count: 53, glass: false },
+				{ cell: 5, x: 155, y: 192, count: 34, glass: false },
+				{ cell: 6, x: 103, y: 87, count: 86, glass: false },
+				{ cell: 6, x: 132, y: 101, count: 54, glass: false },
+				{ cell: 6, x: 155, y: 187, count: 34, glass: false },
+				{ cell: 7, x: 124, y: 97, count: 57, glass: false },
+				{ cell: 8, x: 124, y: 96, count: 57, glass: false },
+				{ cell: 9, x: 124, y: 97, count: 57, glass: false },
+			],
+		],
+	]) {
+		const data = await sharp("examples/mascots/nomer/" + name + ".webp")
+			.raw()
+			.toBuffer();
+
+		for (const { cell, x, y } of edits) {
+			const alpha =
+				data[
+					4 *
+						((Math.floor(cell / columns) * 288 + y) * columns * 288 + (cell % columns) * 288 + x) +
+						3
+				];
+
+			assert.equal(alpha, 0);
+		}
+	}
+});
+
+test("Reviewed patches only, with stale selection protection", async () => {
+	const { findPatches, repair } = await import("../skills/chibits/scripts/patches.mjs");
+	const data = Buffer.alloc(8 * 8 * 4, 255);
+	const patches = findPatches(data, 8, 4, 0);
+	const { cell, x, y, count } = patches[0];
+
+	assert.equal(count, 16);
+	assert.throws(() => repair(data, patches, [{ cell, x, y, count: 17 }]));
+	repair(data, patches, [{ cell, x, y, count }]);
+	assert.equal(data[3], 0);
+	assert.equal(data[19], 255);
+});
+
+test("Search openings reject even one residual alpha unit", async () => {
+	const config = await readJson("scripts/search-alpha.json");
+
+	await inspect("examples/mascots/nomer/search.webp", config);
+
+	const { checkClear } = await import("../skills/chibits/scripts/patches.mjs");
+	const data = Buffer.alloc(64);
+
+	data[7] = 1;
+
+	const runs = [[0, 0, 1, 2]];
+
+	assert.throws(() => checkClear(data, 4, 4, 1, runs), /Residual alpha/);
+	checkClear(data, 4, 4, 1, runs, true);
+	assert.equal(data[7], 0);
+});
+
+test("Every gallery preset matches a unique transparent sheet", async () => {
+	const { characters } = await import("../apps/playground/src/data/animations.ts");
+	const seen = new Set();
+
+	for (const items of Object.values(characters)) assert.equal(items.length, 6);
+
+	for (const { animation } of Object.values(characters).flat()) {
+		assert(!seen.has(animation.src), animation.src);
+		seen.add(animation.src);
+
+		const path = animation.src.slice(animation.src.lastIndexOf("/mascots/"));
+
+		assert(path.startsWith("/mascots/"));
+		await inspect("examples" + path, animation);
+	}
+});
