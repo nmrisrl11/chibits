@@ -56,7 +56,7 @@ test("Every copied Chibit compiles with the README example and React alone", asy
 		const folder = root + "/" + filename;
 		const code = createChibitSource(
 			source,
-			{ ...animation, src: "https://example.org/sheets/" + filename },
+			{ ...animation, src: "https://example.org/sheets/" + filename + "?hash=abc" },
 			name,
 		);
 		const ast = ts.createSourceFile("chibit.tsx", code, options.target, true, ts.ScriptKind.TSX);

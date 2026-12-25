@@ -3,7 +3,7 @@ import { readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { gzipSync } from "node:zlib";
 import { characters } from "../apps/playground/src/data/animations.ts";
-import { assetsBase, previewPath } from "../apps/playground/src/lib/assets.ts";
+import { assetsBase, previewPath, requestPath } from "../apps/playground/src/lib/assets.ts";
 
 const app = "apps/playground";
 const next = join(app, ".next");
@@ -85,7 +85,9 @@ if (process.argv.includes("--vercel")) {
 	const expected = Object.values(characters)
 		.flat()
 		.map(
-			({ animation }) => assetsBase + animation.src.slice(animation.src.lastIndexOf("/mascots/")),
+			({ animation }) =>
+				assetsBase +
+				requestPath(animation.src.slice(animation.src.lastIndexOf("/mascots/")).split("?")[0]),
 		);
 
 	assert.deepEqual(

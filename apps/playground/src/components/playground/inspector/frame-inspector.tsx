@@ -1,3 +1,4 @@
+import { sheetFilename } from "@/lib/assets";
 import { Slider } from "@/components/ui/slider";
 import { DownloadSheet } from "./download-sheet";
 import { CopyComponent } from "./copy-component";
@@ -111,9 +112,8 @@ export function FrameInspector({ name, animation, playing, shadow, speed }: Prop
 				<CopyComponent animation={animation} name={name} />
 			</div>
 			<p className="text-xs text-muted-foreground">
-				Save the code as <code>chibit.tsx</code> and put{" "}
-				<code>{animation.src.split("/").pop()}</code> in <code>public/</code>. Render the default
-				export as <code>&lt;Chibit /&gt;</code>.
+				Save the code as <code>chibit.tsx</code> and put <code>{sheetFilename(animation.src)}</code>{" "}
+				in <code>public/</code>. Render the default export as <code>&lt;Chibit /&gt;</code>.
 			</p>
 			<p className="text-xs text-muted-foreground">
 				The code is MIT licensed. Mascot artwork is reserved. Use your own sheet for public

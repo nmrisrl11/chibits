@@ -38,7 +38,7 @@ assert(/^chibits\/v[1-9]\d*$/.test(prefix), "Invalid versioned prefix");
 const entries = Object.values(characters)
 	.flat()
 	.map(({ animation }) => {
-		const path = animation.src.slice(animation.src.lastIndexOf("/mascots/"));
+		const path = animation.src.slice(animation.src.lastIndexOf("/mascots/")).split("?")[0];
 
 		assert(/^\/mascots\/[a-z0-9-]+\/[a-z0-9-]+\.webp$/.test(path));
 

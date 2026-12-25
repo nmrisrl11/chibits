@@ -39,13 +39,13 @@ export const characters = {
 			shadowWidth: 46,
 			shadowScale: [1, 1, 1, 0.9, 0.82, 0.74, 0.68, 0.63, 0.62, 0.63, 0.68, 0.74, 0.82, 0.92, 1, 1],
 		}),
-		pose("Offline", "nomer/offline-v2", {
+		pose("Offline", "nomer/offline", {
 			sequence: [0, 1, 2, 3, 2, 1, 4, 5],
 			durations: [520, 200, 260, 700, 260, 200, 470, 620],
 			scale: 1.04,
 			shadowWidth: 32,
 		}),
-		pose("Search", "nomer/search-v2", {
+		pose("Search", "nomer/search", {
 			sequence: [0, 1, 2, 1, 3, 4, 5],
 			durations: [490, 340, 650, 340, 100, 510, 260],
 			shadowWidth: 60,

@@ -1,7 +1,8 @@
+import { sheetFilename } from "./assets.ts";
 import type { Animation } from "chibits";
 
 export function createChibitSource(source: string, animation: Animation, name: string): string {
-	const filename = animation.src.split("/").pop();
+	const filename = sheetFilename(animation.src);
 	const config = JSON.stringify({ ...animation, src: "/" + filename }, null, 2);
 
 	return (
