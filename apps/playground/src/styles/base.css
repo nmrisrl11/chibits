@@ -1,0 +1,58 @@
+@layer base {
+	* {
+		border-color: var(--border);
+	}
+	body {
+		background: var(--background);
+		color: var(--foreground);
+	}
+	.dark {
+		color-scheme: dark;
+	}
+	button:enabled,
+	select {
+		cursor: pointer;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		*,
+		*::before,
+		*::after {
+			animation: none !important;
+			transition-duration: 0s !important;
+		}
+	}
+}
+@utility sprite-stage {
+	background-color: var(--stage);
+	background-image: radial-gradient(circle, var(--dot) 0.8px, transparent 1px);
+	background-size: 14px 14px;
+	background-position: center;
+}
+
+@keyframes show-status {
+	from {
+		opacity: 0;
+	}
+	to {
+		opacity: 1;
+	}
+}
+.loading-status {
+	animation: show-status 120ms ease-out 300ms backwards;
+}
+
+/* Keep keyboard focus visible above component outline resets. */
+:focus-visible {
+	outline: 2px solid var(--foreground);
+	outline-offset: 3px;
+	scroll-margin-block: 8px;
+}
+:is([role="option"], [role="region"]):focus-visible {
+	outline-offset: -3px;
+}
+@media (forced-colors: active) {
+	:focus-visible {
+		outline-color: Highlight;
+	}
+}

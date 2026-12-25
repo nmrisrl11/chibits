@@ -1,0 +1,48 @@
+@media (prefers-reduced-motion: no-preference) {
+	.wordmark [data-eyes] {
+		transform-box: fill-box;
+		transform-origin: center;
+		transition: transform 130ms ease-out;
+	}
+	.wordmark[data-expression="logo"] [data-eyes] {
+		transform: var(--gaze, translate(0, 0));
+	}
+	@media (hover: hover) and (pointer: fine) {
+		.wordmark[data-expression="logo"]:hover [data-eyes] {
+			animation: chibit-blink 360ms ease-out;
+		}
+	}
+	.wordmark[data-expression="wink"] svg {
+		animation: chibit-nod 460ms ease-out;
+	}
+	.wordmark[data-expression="wink"] span span {
+		animation: chibit-wave 380ms ease-in-out;
+	}
+}
+@keyframes chibit-blink {
+	30% {
+		transform: scaleY(0.1);
+	}
+	65% {
+		transform: var(--gaze, translate(0, 0)) scaleY(1.08);
+	}
+}
+@keyframes chibit-nod {
+	25% {
+		transform: rotate(-12deg);
+	}
+	56% {
+		transform: rotate(7deg) translateY(1px);
+	}
+	80% {
+		transform: rotate(-2deg);
+	}
+}
+@keyframes chibit-wave {
+	35% {
+		transform: translateY(-3px) rotate(-4deg);
+	}
+	68% {
+		transform: translateY(1px) rotate(2deg);
+	}
+}

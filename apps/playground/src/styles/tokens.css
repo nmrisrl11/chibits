@@ -1,0 +1,39 @@
+@theme inline {
+	--font-sans: var(--font-geist-sans);
+	--font-mono: var(--font-geist-mono);
+	--color-background: var(--background);
+	--color-foreground: var(--foreground);
+	--color-primary: var(--foreground);
+	--color-primary-foreground: var(--background);
+	--color-muted: var(--muted);
+	--color-muted-foreground: var(--subtle);
+	--color-secondary: var(--muted);
+	--color-secondary-foreground: var(--foreground);
+	--color-popover: var(--background);
+	--color-popover-foreground: var(--foreground);
+	--color-accent: var(--muted);
+	--color-accent-foreground: var(--foreground);
+	--color-destructive: var(--foreground);
+	--color-border: var(--border);
+	--color-input: var(--border);
+	--color-ring: var(--subtle);
+}
+:root {
+	--background: #fff;
+	--foreground: #171717;
+	--muted: #f6f6f6;
+	--subtle: #626262;
+	--border: #e5e5e5;
+	--stage: #fafafa;
+	--dot: #dedede;
+	--radius: 0.625rem;
+}
+.dark {
+	--background: #121212;
+	--foreground: #fafafa;
+	--muted: #272727;
+	--subtle: #b5b5b5;
+	--border: #333;
+	--stage: #1b1b1b;
+	--dot: #353535;
+}
