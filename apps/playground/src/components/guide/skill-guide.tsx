@@ -1,5 +1,6 @@
 "use client";
 
+import { track } from "@/lib/analytics";
 import dynamic from "next/dynamic";
 import { usePlaygroundDialog } from "@/components/dialog-provider";
 import { BookOpenIcon } from "lucide-react";
@@ -12,7 +13,14 @@ export function SkillGuide() {
 	const { open, setOpen } = usePlaygroundDialog();
 
 	return (
-		<Dialog open={open} onOpenChange={setOpen}>
+		<Dialog
+			open={open}
+			onOpenChange={(next) => {
+				setOpen(next);
+
+				if (next) track("guide_opened");
+			}}
+		>
 			<DialogTrigger asChild>
 				<Button variant="outline" size="lg">
 					<BookOpenIcon />

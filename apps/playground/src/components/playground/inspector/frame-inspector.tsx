@@ -1,3 +1,4 @@
+import { track } from "@/lib/analytics";
 import { sheetFilename } from "@/lib/assets";
 import { Slider } from "@/components/ui/slider";
 import { DownloadSheet } from "./download-sheet";
@@ -43,6 +44,7 @@ export function FrameInspector({ name, animation, playing, shadow, speed }: Prop
 	}, []);
 
 	function move(delta: number) {
+		track("control_used", { sheet: animation.src, control: "step" });
 		setFrame(((frame ?? current) + delta + count) % count);
 	}
 
@@ -79,7 +81,13 @@ export function FrameInspector({ name, animation, playing, shadow, speed }: Prop
 			<div className="flex flex-wrap items-center justify-between gap-2">
 				<PlaybackButton
 					playing={frame === undefined}
-					onToggle={() => setFrame(frame === undefined ? current : undefined)}
+					onToggle={() => {
+						track("control_used", {
+							sheet: animation.src,
+							control: frame === undefined ? "pause" : "play",
+						});
+						setFrame(frame === undefined ? current : undefined);
+					}}
 				/>
 				<div className="flex items-center gap-2">
 					<Button
@@ -106,6 +114,7 @@ export function FrameInspector({ name, animation, playing, shadow, speed }: Prop
 				aria-valuetext={(frame ?? current) + 1 + " of " + count}
 				value={[frame ?? current]}
 				onValueChange={([v]) => setFrame(v)}
+				onValueCommit={() => track("control_used", { sheet: animation.src, control: "scrub" })}
 			/>
 			<div className="grid gap-2 sm:grid-cols-2">
 				<DownloadSheet src={animation.src} name={name} />

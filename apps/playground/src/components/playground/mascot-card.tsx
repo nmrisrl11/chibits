@@ -1,3 +1,4 @@
+import { track } from "@/lib/analytics";
 import { usePlaygroundDialog } from "@/components/dialog-provider";
 import { useCardVisibility } from "./use-card-visibility";
 import { ArrowUpRightIcon } from "lucide-react";
@@ -23,7 +24,14 @@ export function MascotCard({ size, eager, preview, ...props }: Props) {
 	const count = animation.columns * animation.rows;
 
 	return (
-		<Dialog open={open} onOpenChange={setOpen}>
+		<Dialog
+			open={open}
+			onOpenChange={(next) => {
+				setOpen(next);
+
+				if (next) track("inspector_opened", { sheet: animation.src });
+			}}
+		>
 			<DialogTrigger className="group flex w-full flex-col overflow-hidden rounded-2xl border text-left transition-colors hover:border-ring">
 				<span
 					ref={stage}

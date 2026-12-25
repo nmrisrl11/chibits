@@ -1,0 +1,28 @@
+# Playground analytics
+
+Vercel counts pageviews. [Chibits Playground Activity](https://us.posthog.com/project/410223/dashboard/2557271) shows rolling 30-day action totals in the shared My Apps project. All insights filter on `app = chibits`. A fresh random ID per action makes user counts, retention and individual funnels misleading.
+
+## Event guide
+
+All event names start with `chibits_`.
+
+| Suffix                 | When it counts                                                                                      |
+| ---------------------- | --------------------------------------------------------------------------------------------------- |
+| character_selected     | A different character is selected. The initial gallery is excluded.                                 |
+| inspector_opened       | A sheet opens in the inspector.                                                                     |
+| download_requested     | Someone activates Download WebP. The browser does not confirm completion.                           |
+| component_copied       | The React component reaches the clipboard.                                                          |
+| manual_copy_offered    | A clipboard write fails and the interface offers manual selection.                                  |
+| control_used           | Explicit play, pause, replay, step, scrub, size, speed or shadow controls. Sliders count on commit. |
+| guide_opened           | The Codex guide opens.                                                                              |
+| install_command_copied | The installation command reaches the clipboard. Installation itself is unknown.                     |
+| prompt_copied          | The example prompt reaches the clipboard.                                                           |
+| github_clicked         | The header repository link is activated. GitHub stars are unknown.                                  |
+
+## Configuration and privacy
+
+Set the public US project token as `NEXT_PUBLIC_POSTHOG_KEY` in Vercel production. CI pulls it before building. Leave it unset to disable capture on the next build. Never use a personal API key.
+
+The [sender](../apps/playground/src/lib/analytics.ts) posts directly over HTTPS without a PostHog SDK, cookies, storage, person profiles or session replay. Only the production homepage with a mounted gallery can send. The sender respects Global Privacy Control and Do Not Track, skips offline browsers and omits referrers. It sends fixed action names and applicable character, pose and control labels. Clipboard text, code, prompts, asset URLs and query strings stay out of the payload. Network failures and blockers can reduce totals.
+
+Run `npm run test:skill` for mocked sender tests. To check a release without polluting analytics, intercept the capture endpoint in browser tests and inspect the request bodies locally.

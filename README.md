@@ -6,7 +6,7 @@
 
 Chibits turns a character reference into animated WebP sprites for React. Design your character with the Codex skill, review the animation in a browser, then copy a single React component into your app.
 
-[Contributing](CONTRIBUTING.md) · [Quick start](docs/getting-started.md) · [React API](docs/component-api.md) · [Create a mascot](docs/creating-mascots.md) · [Sprite format](docs/sprite-specification.md) · [Licensing](ARTWORK.md)
+[Contributing](CONTRIBUTING.md) · [Quick start](docs/getting-started.md) · [React API](docs/component-api.md) · [Create a mascot](docs/creating-mascots.md) · [Sprite format](docs/sprite-specification.md) · [Analytics](docs/analytics.md) · [Licensing](ARTWORK.md)
 
 ## Install the Codex skill
 

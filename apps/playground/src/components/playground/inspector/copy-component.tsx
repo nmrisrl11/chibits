@@ -1,3 +1,4 @@
+import { track } from "@/lib/analytics";
 import { createChibitSource } from "@/lib/create-chibit-source";
 import { useCopy } from "@/hooks/use-copy";
 import { memo, useState, useEffect } from "react";
@@ -62,7 +63,14 @@ export const CopyComponent = memo(function CopyComponent({
 
 	return (
 		<>
-			<Button onClick={() => copy(code)} aria-live="polite">
+			<Button
+				onClick={async () =>
+					track((await copy(code)) ? "component_copied" : "manual_copy_offered", {
+						sheet: animation.src,
+					})
+				}
+				aria-live="polite"
+			>
 				{status === "copied" ? (
 					<>
 						<BrandMark face="happy" className="size-5" />

@@ -17,8 +17,12 @@ export function useCopy() {
 			await navigator.clipboard.writeText(code);
 			setStatus("copied");
 			window.dispatchEvent(new Event(brand.copiedEvent));
+
+			return true;
 		} catch {
 			setStatus("manual");
+
+			return false;
 		}
 	}
 

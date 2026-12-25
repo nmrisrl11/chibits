@@ -1,3 +1,4 @@
+import { track } from "@/lib/analytics";
 import { RotateCcwIcon } from "lucide-react";
 import { Slider } from "@/components/ui/slider";
 import {
@@ -35,7 +36,10 @@ export function Toolbar({
 					name="character"
 					value={character}
 					onValueChange={(value) => {
-						if (value in characters) setCharacter(value as keyof typeof characters);
+						if (Object.hasOwn(characters, value) && value !== character) {
+							setCharacter(value as keyof typeof characters);
+							track("character_selected", { character: value });
+						}
 					}}
 				>
 					<SelectTrigger aria-label="Character">
@@ -51,12 +55,20 @@ export function Toolbar({
 						</SelectGroup>
 					</SelectContent>
 				</Select>
-				<PlaybackButton all playing={playing} onToggle={() => setPlaying(!playing)} />
+				<PlaybackButton
+					all
+					playing={playing}
+					onToggle={() => {
+						track("control_used", { character, control: playing ? "pause" : "play" });
+						setPlaying(!playing);
+					}}
+				/>
 				<Button
 					variant="outline"
 					size="icon"
 					aria-label="Replay all"
 					onClick={() => {
+						track("control_used", { character, control: "replay" });
 						setRun(run + 1);
 						setPlaying(true);
 					}}
@@ -66,7 +78,10 @@ export function Toolbar({
 				<Select
 					name="playback-speed"
 					value={String(speed)}
-					onValueChange={(v) => setSpeed(Number(v))}
+					onValueChange={(v) => {
+						setSpeed(Number(v));
+						track("control_used", { character, control: "speed" });
+					}}
 				>
 					<SelectTrigger aria-label="Playback speed">
 						<SelectValue />
@@ -94,13 +109,21 @@ export function Toolbar({
 						step={8}
 						value={[size]}
 						onValueChange={resize}
+						onValueCommit={() => track("control_used", { character, control: "size" })}
 						className="w-20 sm:w-28"
 					/>
 					<span className="w-11 font-mono text-xs text-muted-foreground">{size}px</span>
 				</label>
 				<label className="flex cursor-pointer items-center gap-2 border-l pl-4">
 					Shadows
-					<Switch name="shadows" checked={shadow} onCheckedChange={setShadow} />
+					<Switch
+						name="shadows"
+						checked={shadow}
+						onCheckedChange={(checked) => {
+							setShadow(checked);
+							track("control_used", { character, control: "shadows" });
+						}}
+					/>
 				</label>
 			</div>
 		</div>

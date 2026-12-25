@@ -17,7 +17,7 @@
 		"lint:tailwind:fix": "npm run lint:tailwind -- --fix",
 		"lint:all": "npm run lint && npm run lint:tailwind",
 		"brand": "node scripts/brand-assets.mjs",
-		"test:skill": "node --test scripts/skill.test.mjs scripts/copied-chibit.test.mjs",
+		"test:skill": "node --test scripts/analytics.test.mjs scripts/skill.test.mjs scripts/copied-chibit.test.mjs",
 		"hooks:install": "lefthook install",
 		"assets:upload": "node --env-file-if-exists=.env.local scripts/assets.mjs",
 		"assets:sync": "node --env-file-if-exists=.env.local scripts/assets.mjs --sync",
