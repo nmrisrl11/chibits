@@ -9,10 +9,12 @@ Use the built-in ChatGPT or Codex image generator for artwork. Use local scripts
 
 ## Choose the workflow
 
+For returning characters and existing apps follow [continuation and Next.js](references/existing-apps.md) before setup. Discover profiles in the target and explicitly identified source projects. Import a missing profile before creating a template. Snapshot existing code and assets before integration.
+
 - **One pass** when the user asks for everything at once, requests creation through integration, or skips reviews. Make reasonable design choices, select and check the character, poses and animations yourself, and finish all requested work in this turn. Skip user inspection stops. Deliver the offline preview with the result. Integration still requires a request for integration. Never infer permission to publish or deploy.
 - **Guided** when the user asks to review, requests a single stage or leaves the scope open. Pause at the requested checkpoints. Explicit review requests override one-pass defaults. Respect partial approvals.
 - Both modes require visual checks and the final validation gate. Fix defects and retry only the affected stage. If a defect remains, keep that action out of the app and report it. Ask only for essential missing inputs or required permissions.
-- For animation tasks run `node "SKILL/scripts/check-tools.mjs" --setup --character pip` from the target project first. Replace SKILL with this installed directory and pip with the character slug. Read and maintain the private `.mascot/<slug>.md` profile across sessions. Follow [local tools](references/tools.md) for diagnostics, motion checks, preview, export and smoke tests.
+- After any profile import, for animation tasks run `node "SKILL/scripts/check-tools.mjs" --setup --character pip` from the target project. Replace SKILL with this installed directory and pip with the character slug. Read and maintain the private `.mascot/<slug>.md` profile across sessions. Follow [local tools](references/tools.md) for diagnostics, motion checks, preview, export and smoke tests.
 
 ## Establish the character
 
@@ -28,6 +30,8 @@ Use the built-in ChatGPT or Codex image generator for artwork. Use local scripts
 
 ## Produce the animation
 
+Before final review, compare new standing poses with the approved still or sheet using [continuity.mjs](references/existing-apps.md#compare-standing-poses). Inspect deviations and record intentional changes.
+
 1. Read [motion recipes](references/animation-recipes.md). Plan key poses, stationary anchors, sequence and individual holds. Adapt the plan to custom actions.
 2. Generate one transparent grid per action using the selected still. Check the actual drawings against the movement plan. For biped runs record observed arm and foot contacts in the recipe. Regenerate incorrect anatomy, cadence or spacing. Do not stretch or morph a still into a movement cycle.
 3. Follow [packing and review](references/tools.md). Default to 288px, quality 92 and CSS shadows. Preserve original large frames and recipes.
@@ -36,6 +40,8 @@ Use the built-in ChatGPT or Codex image generator for artwork. Use local scripts
 6. For requested integration use [React export and verification](references/tools.md#react-export-and-verification). Wire up the UI yourself, build and verify all scheduled frames, reduced motion and responsive sizing. Exercise playback and speed controls when present.
 
 ## React handoff
+
+For Next.js follow the host's installed guides and [App Router checklist](references/existing-apps.md#nextjs-app-router). Run the saved preservation check after integration and build. Resolve unintended changes before reporting success.
 
 Complete integration yourself when requested. Use the existing player when available. Otherwise bring [the bundled player](assets/templates/chibit.tsx) and the MIT notice from LICENSE into the app. Wire up the named export and approved animation config at the requested location. Do not require a playground checkout, manual downloads or clipboard steps. In the Chibits playground, **Copy component** produces a default `Chibit` export in `chibit.tsx`. Pair it with the WebP basename in `public/`. The generic named `Chibit` accepts an animation object. Keep the license notice. For custom sheets, use the approved timing and grid, omit validation-only `transparentRuns` from runtime props and test the copied code in the target project. Keep Sharp and authoring scripts out of the browser.
 

@@ -1,42 +1,15 @@
+import { prepare } from "./private.mjs";
 import { encoder, encoderPath } from "./animation.mjs";
 import { spawnSync } from "node:child_process";
 import { homedir, userInfo } from "node:os";
 import { resolve, dirname } from "node:path";
-import {
-	existsSync,
-	mkdirSync,
-	lstatSync,
-	readFileSync,
-	appendFileSync,
-	copyFileSync,
-	constants,
-} from "node:fs";
+import { existsSync, copyFileSync, constants } from "node:fs";
 
 const setup = process.argv.includes("--setup");
 const cwd = process.cwd();
 const skill = dirname(import.meta.dirname);
 const args =
 	"install --prefix .mascot/tools --cache .mascot/cache --no-save --no-package-lock --no-audit --no-fund sharp@0.35.6";
-
-function prepare() {
-	for (const dir of [".mascot", ".mascot/tools", ".mascot/cache"]) {
-		if (!existsSync(dir)) mkdirSync(dir);
-
-		const stat = lstatSync(dir);
-
-		if (stat.isSymbolicLink() || !stat.isDirectory())
-			throw Error("Expected a private local directory at " + dir);
-	}
-
-	const ignore = ".mascot/.gitignore";
-
-	if (!existsSync(ignore)) appendFileSync(ignore, "*\n", { flag: "wx" });
-	else if (
-		lstatSync(ignore).isSymbolicLink() ||
-		!readFileSync(ignore, "utf8").split(/\r?\n/).includes("*")
-	)
-		throw Error("Protect private files by ignoring all of .mascot before setup.");
-}
 
 async function check() {
 	console.log(
@@ -84,7 +57,7 @@ async function check() {
 		);
 
 	if (setup) {
-		prepare();
+		prepare(".mascot/tools", ".mascot/cache");
 
 		const index = process.argv.indexOf("--character");
 
