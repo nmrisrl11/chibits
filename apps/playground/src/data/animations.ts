@@ -1,0 +1,142 @@
+import { assetUrl } from "../lib/assets.ts";
+import type { Animation } from "chibits";
+
+type Preset = Pick<Animation, "durations" | "shadowWidth"> &
+	Partial<Omit<Animation, "src" | "durations" | "shadowWidth">>;
+
+function pose(name: string, path: string, settings: Preset) {
+	const {
+		columns = 3,
+		rows = 2,
+		sequence = Array.from({ length: columns * rows }, (_, i) => i),
+		...options
+	} = settings;
+	const animation: Animation = {
+		src: assetUrl("/mascots/" + path + ".webp"),
+		columns,
+		rows,
+		sequence,
+		...options,
+	};
+
+	return { name, animation };
+}
+
+export const characters = {
+	Nomer: [
+		pose("Wave", "nomer/wave", {
+			sequence: [0, 1, 2, 1, 3, 4, 0, 1, 2, 1, 5],
+			durations: [300, 95, 145, 95, 105, 160, 300, 95, 145, 95, 740],
+			shadowWidth: 46,
+		}),
+		pose("Celebrate", "nomer/celebrate", {
+			columns: 4,
+			rows: 4,
+			durations: [620, 145, 42, 42, 42, 42, 42, 42, 42, 42, 42, 42, 42, 42, 125, 360],
+			scale: 1.15,
+			shadowWidth: 46,
+			shadowScale: [1, 1, 1, 0.9, 0.82, 0.74, 0.68, 0.63, 0.62, 0.63, 0.68, 0.74, 0.82, 0.92, 1, 1],
+		}),
+		pose("Offline", "nomer/offline", {
+			sequence: [0, 1, 2, 3, 2, 1, 4, 5],
+			durations: [520, 200, 260, 700, 260, 200, 470, 620],
+			scale: 1.04,
+			shadowWidth: 32,
+		}),
+		pose("Search", "nomer/search", {
+			sequence: [0, 1, 2, 1, 3, 4, 5],
+			durations: [490, 340, 650, 340, 100, 510, 260],
+			shadowWidth: 60,
+		}),
+		pose("Sleep", "nomer/sleep", {
+			columns: 2,
+			durations: [720, 660, 760, 710],
+			scale: 1.02,
+			shadowWidth: 71,
+		}),
+		pose("Empty", "nomer/empty", {
+			sequence: [0, 5, 1, 5, 2, 3, 4, 3, 5],
+			durations: [420, 230, 520, 230, 105, 320, 680, 320, 230],
+			shadowWidth: 77,
+		}),
+	],
+	Tala: [
+		pose("Sowing", "tala/sow", {
+			durations: [460, 170, 90, 170, 150, 600],
+			baseline: 94.4,
+			shadowWidth: 76,
+			scale: 1.01,
+		}),
+		pose("Watering", "tala/water", {
+			sequence: [0, 1, 2, 3, 2, 3, 4, 1, 5],
+			durations: [600, 220, 140, 160, 140, 160, 150, 230, 460],
+			baseline: 94.8,
+			shadowWidth: 60,
+			scale: 1.045,
+		}),
+		pose("Repotting", "tala/repot", {
+			columns: 4,
+			sequence: [0, 1, 2, 3, 4, 5, 4, 5, 6, 7],
+			durations: [320, 430, 170, 180, 220, 170, 190, 180, 630, 840],
+			baseline: 94.4,
+			shadowWidth: 72,
+			scale: 0.99,
+		}),
+		pose("Pruning", "tala/prune", {
+			durations: [480, 200, 100, 160, 160, 700],
+			baseline: 94.8,
+			shadowWidth: 74,
+			scale: 1.035,
+		}),
+		pose("Harvesting", "tala/harvest", {
+			columns: 4,
+			durations: [490, 320, 220, 100, 350, 190, 300, 950],
+			shadowWidth: 59,
+		}),
+		pose("Wheelbarrow", "tala/wheelbarrow", {
+			columns: 4,
+			durations: [125, 125, 125, 125, 125, 125, 125, 125],
+			baseline: 94.1,
+			shadowWidth: 78,
+			scale: 1.035,
+		}),
+	],
+	Tibo: [
+		pose("Limit reached", "tibo/limit-reached", {
+			durations: [420, 230, 460, 130, 400, 310],
+			baseline: 94.1,
+			shadowWidth: 42,
+			scale: 1.02,
+		}),
+		pose("Waiting", "tibo/waiting", {
+			durations: [520, 260, 140, 130, 220, 380],
+			baseline: 94.1,
+			shadowWidth: 43,
+			scale: 1.05,
+		}),
+		pose("Almost there", "tibo/almost-there", {
+			durations: [390, 140, 110, 420, 140, 160],
+			baseline: 94.4,
+			shadowWidth: 73,
+			scale: 1.06,
+		}),
+		pose("Reset", "tibo/reset", {
+			durations: [620, 90, 65, 230, 120, 300],
+			baseline: 93.75,
+			shadowWidth: 72,
+			scale: 1.08,
+		}),
+		pose("Token drop", "tibo/token-drop", {
+			durations: [480, 170, 130, 120, 160, 950],
+			baseline: 94.4,
+			shadowWidth: 63,
+			scale: 1.06,
+		}),
+		pose("Restored", "tibo/restored", {
+			sequence: [0, 1, 2, 3, 4, 5, 4, 3, 2, 1],
+			durations: [420, 120, 120, 170, 140, 520, 130, 120, 120, 120],
+			baseline: 94.4,
+			shadowWidth: 43,
+		}),
+	],
+};
