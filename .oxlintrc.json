@@ -1,0 +1,30 @@
+{
+	"$schema": "./node_modules/oxlint/configuration_schema.json",
+	"plugins": ["eslint", "typescript", "react", "nextjs", "unicorn", "oxc"],
+	"categories": {
+		"correctness": "error"
+	},
+	"rules": {
+		"react/rules-of-hooks": "error",
+		"typescript/ban-ts-comment": "error",
+		"typescript/no-explicit-any": "error"
+	},
+	"env": {
+		"builtin": true,
+		"browser": true,
+		"node": true
+	},
+	"ignorePatterns": [
+		"**/.agents/**",
+		"**/.next/**",
+		"**/.vercel/**",
+		"**/dist/**",
+		"**/out/**",
+		"**/coverage/**",
+		"**/build/**",
+		"**/node_modules/**",
+		"**/next-env.d.ts",
+		"**/package-lock.json",
+		"**/components/ui/**"
+	]
+}

@@ -1,0 +1,20 @@
+pre-commit:
+  parallel: true
+  jobs:
+    - name: oxlint
+      glob: "*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}"
+      run: npm run lint
+    - name: tailwind
+      glob: "apps/playground/src/**/*.{js,jsx,ts,tsx,css,mdx}"
+      run: npm run lint:tailwind
+    - name: formatting
+      glob: "*.{js,jsx,mjs,cjs,ts,tsx,mts,cts,css,json,md,mdx,html,yml,yaml}"
+      run: npm run format:check
+
+pre-push:
+  parallel: true
+  jobs:
+    - name: types
+      run: npm run typecheck
+    - name: skill-and-gallery
+      run: npm run test:skill

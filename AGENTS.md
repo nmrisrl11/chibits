@@ -1,0 +1,3 @@
+Read the installed Next.js guides before updating the app. Keep the player free of runtime dependencies apart from host React. Keep shadows in CSS and test reduced motion. Preserve original artwork. Do not publish packages or deploy without explicit instructions.
+Use kebab-case file and directory names with framework-required exceptions. Keep components focused on one responsibility. Share repeated behavior. Use neutral semantic tokens and Lucide Icon suffixes. Run npm run lint:all, npm run format:check and npm run typecheck.
+Use npm run format to apply Oxfmt and statement spacing. Leave a blank line between functions, exported declarations and logical blocks. Run npm run test:skill when changing the Codex skill.

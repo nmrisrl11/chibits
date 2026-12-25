@@ -1,0 +1,69 @@
+{
+	"skills": {
+		"emil-design-eng": {
+			"commit": "cdc447ac47ade70daa931b5134a56f9ba0b26e95",
+			"computedHash": "e1b377ccde1d32743d1d3f7d8626629deb8055c9114d180c184697928cc66cc6",
+			"installMode": "copy",
+			"skillPath": "skills/emil-design-eng/SKILL.md",
+			"source": "emilkowalski/skills",
+			"sourceType": "github"
+		},
+		"frontend-a11y": {
+			"commit": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
+			"computedHash": "a75b4ef44b6b14f0eef8e48238f6e8e15c44cf3d329bf517e6bbc471de74efd2",
+			"installMode": "copy",
+			"skillPath": "skills/frontend-a11y/SKILL.md",
+			"source": "affaan-m/ECC",
+			"sourceType": "github"
+		},
+		"frontend-design": {
+			"commit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+			"computedHash": "83485963700bcf11d5bf78118facb301676b69d918fee2e45a95e7f1a2840f6c",
+			"installMode": "copy",
+			"skillPath": "skills/frontend-design/SKILL.md",
+			"source": "anthropics/skills",
+			"sourceType": "github"
+		},
+		"load-project-context": {
+			"commit": "38f5dfd6d5162b104b527d28ca128ea57c9b1ad9",
+			"computedHash": "3c8d14b3340fd7e069e9688efb386dce4072dbead9f8b84f80110496bd63bbc8",
+			"installMode": "copy",
+			"skillPath": "skills/load-project-context/SKILL.md",
+			"source": "nmrisrl11/nmrisrl-skills",
+			"sourceType": "github"
+		},
+		"shadcn": {
+			"commit": "c1ead5c92572ce6e95dc7bb3221feaf2b3aa59a7",
+			"computedHash": "388962d16c7a4f13aaeee0d8f128e50a87df8553d42ef7988c39c0e1c74a40e8",
+			"installMode": "copy",
+			"skillPath": "skills/shadcn/SKILL.md",
+			"source": "shadcn-ui/ui",
+			"sourceType": "github"
+		},
+		"sync-and-push": {
+			"commit": "38f5dfd6d5162b104b527d28ca128ea57c9b1ad9",
+			"computedHash": "8a967bc08fbbfb6b62e566fd9e8e92d7fa2fd5a65fa533562dee7fa554a60a94",
+			"installMode": "copy",
+			"skillPath": "skills/sync-and-push/SKILL.md",
+			"source": "nmrisrl11/nmrisrl-skills",
+			"sourceType": "github"
+		},
+		"vercel-react-best-practices": {
+			"commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+			"computedHash": "7991ed4fbecdac23f47c1a40c243e00a212a9e7f3604db93959b3ae11dffe299",
+			"installMode": "copy",
+			"skillPath": "skills/react-best-practices/SKILL.md",
+			"source": "vercel-labs/agent-skills",
+			"sourceType": "github"
+		},
+		"web-design-guidelines": {
+			"commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+			"computedHash": "5994e4cfd86144903d2ba750f862b9e36af15e3297aac983679e347b99f6cb71",
+			"installMode": "copy",
+			"skillPath": "skills/web-design-guidelines/SKILL.md",
+			"source": "vercel-labs/agent-skills",
+			"sourceType": "github"
+		}
+	},
+	"version": 2
+}
