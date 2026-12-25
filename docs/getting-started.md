@@ -56,11 +56,11 @@ Only a push to main that passes all six checks can deploy. Pull requests and man
 
 The [brand settings](../apps/playground/src/lib/brand.json) drive the metadata, manifest, structured data, status copy and logo generator. Run `npm run brand` after changing the name, repository or tagline. The [standalone SVG variants](brand) stay outside the deployed app. Local and preview builds request no indexing. Production lists only the homepage in the sitemap. Web Analytics accepts only the canonical production playground and discards query strings and fragments.
 
-The [gallery](../apps/playground/src/data/animations.ts) exposes six sheets per character. Local development and preview builds read those 18 files from [examples](../examples/mascots). The four extra Nomer sheets remain local references. Vercel production builds use [the asset URL helper](../apps/playground/src/lib/assets.ts) and exclude the sample directory. Keep brand icons, social metadata and the generated component text on the application origin.
+The [gallery](../apps/playground/src/data/animations.ts) exposes six sheets per character. Local development and preview builds read those 30 files from [examples](../examples/mascots). The four extra Nomer sheets remain local references. Vercel production builds use [the asset URL helper](../apps/playground/src/lib/assets.ts) and exclude the sample directory. Keep brand icons, social metadata and the generated component text on the application origin.
 
 ## R2 sprite sheets
 
-Production gallery cards use 192px cells under `assets/chibits/v1/previews-192/`. The inspector, downloads, copied code and manifest use the original `mascots/` sheets. Set `NEXT_PUBLIC_ASSETS_URL=https://assets.nmrisrl.dev/chibits/v1` only in Vercel Production. Local builds and previews prerender the 18 gallery files. Production emits no local sheets.
+Production gallery cards use 192px cells under `assets/chibits/v1/previews-192/`. The inspector, downloads, copied code and manifest use the original `mascots/` sheets. Set `NEXT_PUBLIC_ASSETS_URL=https://assets.nmrisrl.dev/chibits/v1` only in Vercel Production. Local builds and previews prerender the 30 gallery files and three reference images. Production emits no local sheets.
 
 Run commands from the repository root. The upload and sync commands read `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY` and optional `R2_BUCKET_NAME=assets` from the shell or ignored root `.env.local`. Use credentials scoped to this bucket. Keep them out of Vercel and browser code. Public verification needs no credentials.
 
@@ -71,9 +71,12 @@ npm run assets:verify
 npm run assets:sync -- --previews --dry-run
 npm run assets:sync -- --previews
 npm run assets:verify -- --previews
+npm run assets:sync -- --reference --dry-run
+npm run assets:sync -- --reference
+npm run assets:verify -- --reference
 ```
 
-Review the keys before removing `--dry-run`. Sync selects only gallery entries. Both commands validate the sheets, compare existing objects and skip identical bytes. They never delete objects or replace existing keys. The preview flag generates smaller inline WebPs in memory and checks the grid, transparency and byte savings before uploading. Always verify both sets before releasing a new prefix. The original uploader preserves the original WebPs and sets attachment filenames for direct downloads without cross-origin JavaScript access.
+Review the keys before removing `--dry-run`. By default, sync selects only gallery entries. Use `--reference` separately for the photo, character and wave in [the guide example](../examples/mascots/reference). Both commands validate the sheets, compare existing objects and skip identical bytes. They never delete objects or replace existing keys. The preview flag generates smaller inline WebPs in memory and checks the grid, transparency and byte savings before uploading. Always verify both sets before releasing a new prefix. The original uploader preserves the original WebPs and sets attachment filenames for direct downloads without cross-origin JavaScript access.
 
 Objects use `public, max-age=31536000, immutable`. For changed artwork, increment the version in the asset helper, sync the new prefix and verify it before switching the public environment variable. Retain prior versions for cached clients.
 

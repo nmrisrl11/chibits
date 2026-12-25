@@ -16,10 +16,12 @@ All event names start with `chibits_`.
 | control_used           | Explicit play, pause, replay, step, scrub, size, speed or shadow controls. Sliders count on commit. |
 | guide_opened           | The Codex guide opens.                                                                              |
 | install_command_copied | The installation command reaches the clipboard. Installation itself is unknown.                     |
-| prompt_copied          | The example prompt reaches the clipboard.                                                           |
+| prompt_copied          | A guide or inspector prompt reaches the clipboard. Inspector copies include character and pose.     |
 | github_clicked         | The header repository link is activated. GitHub stars are unknown.                                  |
 
 ## Configuration and privacy
+
+The **Most inspected poses** table breaks down inspector opens by character and pose together. For example, Cat / Knead and Tibo / Reset retain their character context. A fresh Brave profile with Global Privacy Control enabled sends no Chibits events. Check browser privacy signals and blocked network requests when diagnosing missing counts. Successful requests can take several minutes to appear in the dashboard.
 
 Set the public US project token as `NEXT_PUBLIC_POSTHOG_KEY` in Vercel production. CI pulls it before building. Leave it unset to disable capture on the next build. Never use a personal API key.
 

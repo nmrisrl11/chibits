@@ -4,17 +4,32 @@
 
 ![Chibits — Tiny characters. Big personality. Animated mascots for React. A nine-frame sheet shows the logo winking and smiling. Install with npx skills add nmrisrl11/chibits.](apps/playground/src/app/opengraph-image.png)
 
-Chibits turns a character reference into animated WebP sprites for React. Design your character with the Codex skill, review the animation in a browser, then copy a single React component into your app.
+Chibits turns a description or reference into animated WebP sprites for React. Ask Codex to create and integrate a mascot in one pass, or approve the character, poses and animation separately. Both workflows include an offline preview.
 
 [Contributing](CONTRIBUTING.md) · [Quick start](docs/getting-started.md) · [React API](docs/component-api.md) · [Create a mascot](docs/creating-mascots.md) · [Sprite format](docs/sprite-specification.md) · [Analytics](docs/analytics.md) · [Licensing](ARTWORK.md)
 
+<details>
+<summary>From photo to Chibit</summary>
+
+|                                           AI-generated reference                                            |                                                    Chibi design                                                    |                                              Wave                                               |
+| :---------------------------------------------------------------------------------------------------------: | :----------------------------------------------------------------------------------------------------------------: | :---------------------------------------------------------------------------------------------: |
+| <img src="examples/mascots/reference/photo.webp" width="160" alt="Lina in a mustard beanie and red jacket"> | <img src="examples/mascots/reference/character.webp" width="160" alt="Lina as a smiling chibi in the same outfit"> | <img src="docs/images/lina-wave.webp" width="160" alt="Lina raising her hand and waving twice"> |
+
+Attach your own image to Codex. [See the reference workflow and sample prompt](docs/creating-mascots.md#from-photo-to-chibit).
+
+</details>
+
 ## Install the Codex skill
 
-Run the command below and select Codex. For a local checkout, follow the [local installation guide](docs/creating-mascots.md).
+From your React project, install for **this project only**. Add `-g` for all projects on your account. See [setup and workflow options](docs/creating-mascots.md).
 
 ```sh
-npx skills add nmrisrl11/chibits
+npx skills add nmrisrl11/chibits --skill chibits -a codex -y
 ```
+
+Start a new Codex chat in the app. The playground’s **Use the Codex skill** guide has separate controls for installation scope and workflow. You can switch workflows without reinstalling.
+
+Open any gallery animation and expand **Sample Codex prompt** to copy a starting point for your own character and movement.
 
 ## Try the playground
 
@@ -67,7 +82,11 @@ Each animation uses one transparent WebP grid. The player moves a background acr
 
 ## Create your own character
 
-Follow the [Codex setup guide](docs/creating-mascots.md), then try this prompt.
+For a complete result in one pass, start a new Codex session in the target app and try this prompt.
+
+> $chibits Create a tiny forest courier, animate a wave, run and delivery, then integrate all three into this React app in one pass. Include an offline preview.
+
+For design approval before animation, try this instead.
 
 > $chibits Create a rooftop gardener from my reference. Show me the character first, then make a watering pose for approval. Keep the boots and flowerpot steady. Preview the loop at 128px before integrating it.
 

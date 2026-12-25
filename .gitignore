@@ -35,3 +35,4 @@ Thumbs.db
 .vercel
 .env*
 !/apps/playground/.env.example
+/launch-video/

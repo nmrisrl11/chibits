@@ -1,18 +1,72 @@
 # Creating mascots with Codex
 
-Install the [skill](../skills/chibits/SKILL.md) once from this checkout with Node.js 24.
+## Choose one installation scope
+
+Choose project scope for a team or a version tied to one app. Choose global scope for personal use across apps. Codex can list both copies at once. If both are installed, check which path you are using before troubleshooting a version mismatch.
+
+With Node.js 24, run this in the target app for a project-only install. The skills CLI places Chibits in `.agents/skills/chibits` and records it in `skills-lock.json`. Decide whether to share these files with collaborators. Private authoring files belong in ignored `.mascot/`.
 
 ```sh
-npx skills add ./skills/chibits --skill chibits -a codex -g -y
+npx skills add nmrisrl11/chibits --skill chibits -a codex -y
 ```
 
-Open a fresh Codex session in the target app. The skill includes the React player, review templates and validation scripts. Codex checks for Sharp before packing and installs it locally if needed. First use may require network approval. The production guide uses `NEXT_PUBLIC_CHIBITS_SKILL_SOURCE=nmrisrl11/chibits`. Local previews default to the checkout.
+For a user-wide install across projects, add `-g`.
 
-## Example request
+```sh
+npx skills add nmrisrl11/chibits --skill chibits -a codex -g -y
+```
+
+To test an unpublished checkout, stay in the **target app** and substitute the full path to the skill. Keep the quotes for paths with spaces.
+
+```sh
+npx skills add "/absolute/path/to/chibits/skills/chibits" --skill chibits -a codex -y
+```
+
+Open a fresh Codex session in the target app. The skill includes the React player, review templates and validation scripts. Codex checks for Sharp before packing and installs it locally if needed. First use may require network approval. The playground defaults to `nmrisrl11/chibits`. Set `NEXT_PUBLIC_CHIBITS_SKILL_SOURCE` to override the source at build time.
+
+If discovery fails, restart Codex in the target project. Check the installed location with `node ".agents/skills/chibits/scripts/check-tools.mjs"` for a project install, or substitute the absolute user installation path. On Windows keep the normal account home. Redirecting `HOME` or `USERPROFILE` can put the global install outside Codex's search path. A fresh `CODEX_HOME` does not isolate user-wide skills.
+
+## One pass
+
+In the playground choose **Use the Codex skill**, select **This project** or **All projects**, and copy the command. Pick **One pass** or **Guided review** independently. Changing the workflow changes the prompt and requires no reinstall.
+
+> $chibits Create a red panda mail carrier. Draw and animate a wave, run and successful delivery. Integrate all three into the existing React welcome screen in one pass. Skip approval stops and include a local preview.
+
+Codex makes design choices, checks the artwork and playback, fixes defects and verifies the app. You can still request revisions afterward. Tool permissions may be needed. Nothing is published.
+
+## Guided review
 
 > $chibits Use my attached reference to design a full-body character. Show me the design first. After approval, propose a wave and a watering-can pose. Keep the sheets transparent and show both animations in a local preview before integration.
 
 Review the character first and each still pose second. After animation review you can ask for targeted revisions, for example keeping the first Wave while changing the jump timing. The skill preserves earlier outputs in separate directories.
+
+## From photo to Chibit
+
+Lina is a fictional character. We generated the studio photo, then used that image as the reference for the drawing. Look for the freckles, wavy bob, mustard beanie and striped shirt. The drawing exaggerates the head and simplifies the clothing so those details read at small sizes.
+
+|                                                    AI-generated photo                                                     |                                                             Full-body Chibit                                                              |                                            Wave                                            |
+| :-----------------------------------------------------------------------------------------------------------------------: | :---------------------------------------------------------------------------------------------------------------------------------------: | :----------------------------------------------------------------------------------------: |
+| <img src="../examples/mascots/reference/photo.webp" width="220" alt="Lina wearing a beanie, red jacket and cuffed jeans"> | <img src="../examples/mascots/reference/character.webp" width="220" alt="Illustrated Lina with freckles, a wavy bob and matching outfit"> | <img src="images/lina-wave.webp" width="220" alt="Lina raising her hand and waving twice"> |
+
+The wave uses [six drawings](../examples/mascots/reference/lina-wave.webp) and [13 timed steps](../apps/playground/src/data/lina-wave.json). The documentation animation plays once. Open the playground example to pause or replay the loop.
+
+1. Attach an image you have permission to use **in the Codex chat**. The playground only displays the example. Choose a clear full-body photo for clothing and proportions, a sketch for silhouette, or an existing mascot for continuity.
+2. Name the features to preserve and describe one movement. If you supply a portrait, describe anything outside the crop.
+3. Use the character drawing as the reference for later poses. Review the loop at the size it will appear in the app. Keep personal source images out of public assets.
+
+> $chibits Turn my attached image into a full-body chibi. Keep the face, hairstyle, outfit and colors recognizable. Animate a friendly wave with both feet planted. Create the artwork, validate the loop and integrate it into my React app in one pass. Include the offline preview.
+
+For checkpoints, replace the final two sentences with “Wait for my approval after the character, wave pose and animated preview before integrating into React.”
+
+In the playground, open **Use the Codex skill → From photo to Chibit**. The prompt follows your workflow selection.
+
+## Make the result fit your app
+
+Include the character, actions, target screen and trigger. For example, ask for a single sip loop on a break timer, with a pause button and reduced-motion support. Attach your own reference if you have one. For artwork only, say “Stop after the offline preview and leave the app unchanged.”
+
+The default React handoff uses `src/chibits/` for the player, MIT license and timing JSON, and `public/mascots/` for WebP sheets. Existing projects can use different paths. Keep `.mascot/` private. It holds the character profile, artwork, recipes and review notes. Ask Codex to reuse the profile when adding an action.
+
+> $chibits Reuse Miso’s profile. Keep the sip animation unchanged and add a wave when the timer finishes. Integrate and test it in one pass.
 
 ## Local workflow
 
