@@ -1,0 +1,18 @@
+{
+	"input": "wave.png",
+	"cell": 288,
+	"padding": 4,
+	"quality": 92,
+	"lossless": false,
+	"offsets": {},
+	"animation": {
+		"src": "/mascots/wave.webp",
+		"columns": 3,
+		"rows": 2,
+		"sequence": [0, 1, 2, 1, 3, 4, 0, 1, 2, 1, 5],
+		"durations": [300, 95, 145, 95, 105, 160, 300, 95, 145, 95, 740],
+		"baseline": 95,
+		"scale": 1,
+		"shadowWidth": 46
+	}
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Chibits"
+  short_description: "Design and preview animated chibi mascot sheets"
+  default_prompt: "Use $chibits to design a mascot and show me the pose before animation."
