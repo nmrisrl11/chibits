@@ -1,3 +1,4 @@
+import { track, type GuideContext } from "@/lib/analytics";
 import Image from "next/image";
 import { useState } from "react";
 import { Snippet } from "./snippet";
@@ -24,7 +25,7 @@ function WaveExample() {
 
 	return (
 		<figure>
-			<div className="mb-1 grid aspect-square grid-cols-1 place-items-center rounded-md bg-muted">
+			<div className="mb-1 grid aspect-square min-w-0 grid-cols-1 place-items-center rounded-md bg-muted">
 				<Chibit
 					animation={animation}
 					size={160}
@@ -48,8 +49,9 @@ function WaveExample() {
 	);
 }
 
-export function ReferenceExample({ guided }: { guided: boolean }) {
-	const [open, setOpen] = useState(false);
+export function ReferenceExample({ guide, expanded }: { guide: GuideContext; expanded: boolean }) {
+	const [open, setOpen] = useState(expanded);
+	const guided = guide.workflow === "guided";
 	const prompt =
 		"$chibits Turn my attached image into a full-body chibi. Keep the face, hairstyle, outfit and colors recognizable. Animate a friendly wave with both feet planted. " +
 		(guided
@@ -59,7 +61,12 @@ export function ReferenceExample({ guided }: { guided: boolean }) {
 	return (
 		<details
 			className="mt-3 rounded-lg border px-3"
-			onToggle={(event) => setOpen(event.currentTarget.open)}
+			open={open}
+			onToggle={(event) => {
+				if (event.currentTarget.open && !open) track("reference_example_opened", { guide });
+
+				setOpen(event.currentTarget.open);
+			}}
 		>
 			<summary className="cursor-pointer py-3 font-medium">From photo to Chibit</summary>
 			{open && (
@@ -68,6 +75,7 @@ export function ReferenceExample({ guided }: { guided: boolean }) {
 						{stages.map((stage) => (
 							<figure key={stage.file}>
 								<Image
+									draggable={false}
 									unoptimized
 									src={assetUrl(reference[stage.file])}
 									width={512}
@@ -84,7 +92,13 @@ export function ReferenceExample({ guided }: { guided: boolean }) {
 						Lina’s photo is AI-generated. Attach your own photo, sketch or illustration in Codex and
 						describe what to keep.
 					</p>
-					<Snippet key={prompt} label="example prompt" text={prompt} />
+					<Snippet
+						guide={guide}
+						referencePrompt
+						key={prompt}
+						label="example prompt"
+						text={prompt}
+					/>
 				</div>
 			)}
 		</details>

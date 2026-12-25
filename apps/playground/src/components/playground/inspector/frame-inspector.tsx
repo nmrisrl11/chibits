@@ -125,6 +125,10 @@ export function FrameInspector({ name, poseKey, animation, playing, shadow, spee
 					onValueChange={([v]) => setFrame(v)}
 					onValueCommit={() => track("control_used", { sheet: animation.src, control: "scrub" })}
 				/>
+				<p className="text-xs text-muted-foreground">
+					The React code is MIT licensed. Download sample art for local testing only. Use your own
+					artwork or get permission before publishing.
+				</p>
 				<div className="grid gap-2 sm:grid-cols-2">
 					<DownloadSheet src={animation.src} name={name} />
 					<CopyComponent animation={animation} name={name} />
@@ -139,10 +143,6 @@ export function FrameInspector({ name, poseKey, animation, playing, shadow, spee
 					Save the code as <code>chibit.tsx</code> and put{" "}
 					<code>{sheetFilename(animation.src)}</code> in <code>public/</code>. Render the default
 					export as <code>&lt;Chibit /&gt;</code>.
-				</p>
-				<p className="text-xs text-muted-foreground">
-					The code is MIT licensed. Mascot artwork is reserved. Use your own sheet for public
-					projects.
 				</p>
 			</div>
 		</DialogContent>

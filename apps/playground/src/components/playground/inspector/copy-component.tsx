@@ -67,6 +67,7 @@ export const CopyComponent = memo(function CopyComponent({
 				onClick={async () =>
 					track((await copy(code)) ? "component_copied" : "manual_copy_offered", {
 						sheet: animation.src,
+						copyType: "component",
 					})
 				}
 				aria-live="polite"

@@ -9,6 +9,13 @@
 	.dark {
 		color-scheme: dark;
 	}
+	img,
+	[role="img"],
+	.sprite-stage {
+		-webkit-user-drag: none;
+		-webkit-user-select: none;
+		user-select: none;
+	}
 	button:enabled,
 	select {
 		cursor: pointer;

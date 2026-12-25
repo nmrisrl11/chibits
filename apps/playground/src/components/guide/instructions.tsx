@@ -1,3 +1,4 @@
+import type { GuideContext } from "@/lib/analytics";
 import {
 	DialogContent,
 	DialogHeader,
@@ -11,10 +12,14 @@ import { useState } from "react";
 import { GuideChoice } from "./guide-choice";
 import { ReferenceExample } from "./reference-example";
 
-export default function Instructions() {
+export default function Instructions({ photo }: { photo: boolean }) {
 	const source = process.env.NEXT_PUBLIC_CHIBITS_SKILL_SOURCE || "nmrisrl11/chibits";
 	const [globalInstall, setGlobalInstall] = useState(false);
 	const [guided, setGuided] = useState(false);
+	const guide: GuideContext = {
+		installationScope: globalInstall ? "global" : "project",
+		workflow: guided ? "guided" : "one_pass",
+	};
 	const command =
 		"npx skills add " + source + " --skill chibits -a codex" + (globalInstall ? " -g" : "") + " -y";
 	const prompt =
@@ -28,7 +33,7 @@ export default function Instructions() {
 			<DialogHeader className="flex-row items-center gap-3 border-b p-4 pr-10 sm:p-5 sm:pr-12">
 				<BrandMark face="wink" className="size-10 shrink-0" />
 				<div>
-					<DialogTitle>Create a Chibit</DialogTitle>
+					<DialogTitle>{photo ? "From photo to Chibit" : "Create a Chibit"}</DialogTitle>
 					<DialogDescription>Use Node.js 24 and Codex with image generation.</DialogDescription>
 				</div>
 			</DialogHeader>
@@ -54,7 +59,7 @@ export default function Instructions() {
 							{source.startsWith(".") &&
 								" For this local build, replace the relative source with the quoted full path to the skill."}
 						</p>
-						<Snippet key={command} label="installation command" text={command} />
+						<Snippet guide={guide} key={command} label="installation command" text={command} />
 					</li>
 					<li>
 						<h3 className="font-semibold">Choose how to create</h3>
@@ -72,8 +77,8 @@ export default function Instructions() {
 						<p className="mb-3">
 							Start a new Codex chat in your app. Describe your character or attach an image.
 						</p>
-						<Snippet key={prompt} label="example prompt" text={prompt} />
-						<ReferenceExample guided={guided} />
+						{!photo && <Snippet guide={guide} key={prompt} label="example prompt" text={prompt} />}
+						<ReferenceExample guide={guide} expanded={photo} />
 					</li>
 					<li>
 						<h3 className="mb-1 font-semibold">Try it in React</h3>

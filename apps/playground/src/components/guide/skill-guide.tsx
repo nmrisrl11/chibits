@@ -9,7 +9,7 @@ import { Dialog, DialogTrigger } from "@/components/ui/dialog";
 
 const Instructions = dynamic(() => import("./instructions"));
 
-export function SkillGuide() {
+export function SkillGuide({ photo = false }: { photo?: boolean }) {
 	const { open, setOpen } = usePlaygroundDialog();
 
 	return (
@@ -18,16 +18,30 @@ export function SkillGuide() {
 			onOpenChange={(next) => {
 				setOpen(next);
 
-				if (next) track("guide_opened");
+				if (next) {
+					track("guide_opened");
+
+					if (photo) track("reference_example_opened");
+				}
 			}}
 		>
 			<DialogTrigger asChild>
-				<Button variant="outline" size="lg">
-					<BookOpenIcon />
-					Use the Codex skill
-				</Button>
+				{photo ? (
+					<Button
+						variant="link"
+						size="sm"
+						className="px-1 text-inherit underline underline-offset-4 hover:text-foreground"
+					>
+						From photo to Chibit
+					</Button>
+				) : (
+					<Button variant="outline" size="lg">
+						<BookOpenIcon />
+						Use the Codex skill
+					</Button>
+				)}
 			</DialogTrigger>
-			{open && <Instructions />}
+			{open && <Instructions photo={photo} />}
 		</Dialog>
 	);
 }

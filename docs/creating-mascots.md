@@ -58,7 +58,7 @@ The wave uses [six drawings](../examples/mascots/reference/lina-wave.webp) and [
 
 For checkpoints, replace the final two sentences with “Wait for my approval after the character, wave pose and animated preview before integrating into React.”
 
-In the playground, open **Use the Codex skill → From photo to Chibit**. The prompt follows your workflow selection.
+In the playground, open **Use the Codex skill → From photo to Chibit**. On wider screens, you can also open the example directly below Lina’s animation. The prompt follows your workflow selection.
 
 ## Make the result fit your app
 

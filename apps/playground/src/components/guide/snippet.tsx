@@ -1,4 +1,4 @@
-import { track } from "@/lib/analytics";
+import { track, type GuideContext } from "@/lib/analytics";
 import { useCopy } from "@/hooks/use-copy";
 import { Button } from "@/components/ui/button";
 
@@ -6,10 +6,14 @@ export function Snippet({
 	text,
 	label,
 	sheet,
+	guide,
+	referencePrompt,
 }: {
 	text: string;
 	label: "installation command" | "example prompt";
 	sheet?: string;
+	guide?: GuideContext;
+	referencePrompt?: boolean;
 }) {
 	const { status, copy } = useCopy();
 
@@ -26,7 +30,19 @@ export function Snippet({
 								? "install_command_copied"
 								: "prompt_copied"
 							: "manual_copy_offered",
-						{ sheet },
+						{
+							sheet,
+							guide,
+							copyType: label === "installation command" ? "install" : "prompt",
+							promptSource:
+								label === "installation command"
+									? undefined
+									: sheet
+										? "inspector"
+										: referencePrompt
+											? "reference"
+											: "guide",
+						},
 					)
 				}
 				aria-live="polite"
