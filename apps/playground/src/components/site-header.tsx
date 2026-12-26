@@ -3,16 +3,13 @@
 import { track } from "@/lib/analytics";
 import brand from "@/lib/brand.json";
 import { Wordmark } from "./brand/wordmark";
-import { useState } from "react";
-import { MoonIcon, SunIcon, StarIcon } from "lucide-react";
+import { ThemePicker } from "./theme-picker";
+import { StarIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 import { ExternalLink } from "./external-link";
 
 export function SiteHeader() {
-	const [dark, setDark] = useState(false);
-	const ThemeIcon = dark ? SunIcon : MoonIcon;
-
 	return (
 		<header id="top" className="pt-6">
 			<a
@@ -36,14 +33,7 @@ export function SiteHeader() {
 							<span className="sm:hidden">GitHub</span>
 						</ExternalLink>
 					</Button>
-					<Button
-						variant="outline"
-						size="icon"
-						aria-label={dark ? "Use light mode" : "Use dark mode"}
-						onClick={() => setDark(document.documentElement.classList.toggle("dark"))}
-					>
-						<ThemeIcon />
-					</Button>
+					<ThemePicker />
 				</div>
 			</nav>
 		</header>

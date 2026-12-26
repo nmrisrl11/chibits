@@ -9,6 +9,8 @@ npm run dev
 
 Open the local URL printed by Next.js. Use the character picker to switch between Nomer, Tala, Tibo, Dog, Cat, Byte, Mochi and Sprout. Open a card to inspect frames and copy its TSX. For the portable version see the [React API](component-api.md).
 
+The header’s theme menu defaults to **System**. Choose **Light** or **Dark** to override your device preference. The playground saves the choice in local storage. Select **System** to follow device changes again.
+
 ## Preview status screens
 
 With `npm run dev`, use the port printed by Next.js.

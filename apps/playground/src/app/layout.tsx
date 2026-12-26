@@ -1,4 +1,5 @@
 import { SiteHeader } from "@/components/site-header";
+import { ThemeProvider } from "next-themes";
 import { title, isPublic } from "@/lib/site";
 import brand from "@/lib/brand.json";
 import localFont from "next/font/local";
@@ -36,15 +37,23 @@ export const metadata = {
 export default function Layout({ children }: { children: React.ReactNode }) {
 	return (
 		<html
+			suppressHydrationWarning
 			data-scroll-behavior="smooth"
 			lang={brand.language}
 			className={GeistSans.variable + " " + GeistMono.variable}
 		>
 			<body className="font-sans antialiased">
-				<div data-page-root="" className="mx-auto flex min-h-dvh max-w-6xl flex-col px-5 sm:px-9">
-					<SiteHeader />
-					{children}
-				</div>
+				<ThemeProvider
+					attribute="class"
+					defaultTheme="system"
+					enableSystem
+					disableTransitionOnChange
+				>
+					<div data-page-root="" className="mx-auto flex min-h-dvh max-w-6xl flex-col px-5 sm:px-9">
+						<SiteHeader />
+						{children}
+					</div>
+				</ThemeProvider>
 			</body>
 		</html>
 	);
