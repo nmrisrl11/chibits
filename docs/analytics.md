@@ -27,7 +27,7 @@ The four launch tables require `reporting_period = launch_v1`. Earlier actions r
 
 Guide copies include `installation_scope` (project or global) and `workflow` (one_pass or guided). Prompt copies include `prompt_source` (guide, reference or inspector). Inspector prompts have no guide settings. The `copy_type` field distinguishes install, prompt and component actions, including failed writes.
 
-For a production smoke test, keep `?chibits_qa=1` in the page URL to suppress Chibits PostHog events. This does not disable Vercel pageviews. Unmarked QA actions count alongside public activity.
+Browsers reporting `navigator.webdriver` skip Chibits PostHog events. For manual production checks, keep `?chibits_qa=1` in the page URL. Neither safeguard disables Vercel pageviews. Earlier automated checks and unmarked manual checks can appear in historical totals.
 
 ## Configuration and privacy
 

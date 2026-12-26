@@ -76,6 +76,7 @@ test("Production actions omit URLs and use independent identities", async (t) =>
 		[location, "origin", "https://preview.example"],
 		[location, "pathname", "/404"],
 		[browser, "globalPrivacyControl", true],
+		[browser, "webdriver", true],
 		[browser, "onLine", false],
 		[browser, "doNotTrack", "1"],
 		[process.env, "NODE_ENV", "development"],

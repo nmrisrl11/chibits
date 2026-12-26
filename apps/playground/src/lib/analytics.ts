@@ -45,6 +45,7 @@ export function track(
 			!document.querySelector("[data-playground]") ||
 			new URLSearchParams(location.search).get("chibits_qa") === "1" ||
 			!browser.onLine ||
+			browser.webdriver ||
 			browser.globalPrivacyControl ||
 			browser.doNotTrack === "1"
 		)
