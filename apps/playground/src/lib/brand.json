@@ -8,7 +8,7 @@
 	"heading": "Playground",
 	"tagline": "Animated mascots for React",
 	"description": "Create animated chibi mascots with the Chibits Codex skill. Preview WebP sprite sheets frame by frame and copy a React component for your own project.",
-	"intro": "Pick a mascot to inspect frames, copy the React component or download the sheet.",
+	"intro": "Choose a character, then open an animation to inspect frames or get the React files.",
 	"copiedEvent": "chibits:copied",
 	"iconPrefix": "/icons/chibits-",
 	"status": {

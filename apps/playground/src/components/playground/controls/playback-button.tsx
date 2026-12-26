@@ -13,10 +13,12 @@ export function PlaybackButton({
 	const Icon = playing ? PauseIcon : PlayIcon;
 
 	return (
-		<Button onClick={onToggle}>
+		<Button onClick={onToggle} className={all ? "max-[440px]:size-8 max-[440px]:p-0" : undefined}>
 			<Icon className="fill-current" />
-			{playing ? "Pause" : "Play"}
-			{all ? " all" : ""}
+			<span className={all ? "max-[440px]:sr-only" : undefined}>
+				{playing ? "Pause" : "Play"}
+				{all ? " all" : ""}
+			</span>
 		</Button>
 	);
 }

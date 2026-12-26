@@ -31,8 +31,8 @@ export function Toolbar({
 	setRun,
 }: ReturnType<typeof usePlayground>) {
 	return (
-		<div className="mt-7 mb-5 flex flex-wrap items-center justify-between gap-4 text-sm">
-			<div className="flex flex-wrap items-center gap-2">
+		<div className="mt-5 mb-4 flex flex-wrap items-center justify-between gap-3 text-sm">
+			<div className="flex flex-wrap items-center gap-2 max-[360px]:gap-1 max-md:w-full">
 				<Select
 					name="character"
 					value={character}
@@ -43,8 +43,16 @@ export function Toolbar({
 						}
 					}}
 				>
-					<SelectTrigger aria-label="Character">
-						<SelectValue>{character}</SelectValue>
+					<SelectTrigger aria-label="Character" className="max-[360px]:px-1.5 max-md:grow">
+						<SelectValue>
+							<Chibit
+								animation={characters[character][0].preview}
+								size={24}
+								playing={false}
+								shadow={false}
+							/>
+							{character}
+						</SelectValue>
 					</SelectTrigger>
 					<SelectContent position="popper">
 						<SelectGroup>
@@ -69,6 +77,7 @@ export function Toolbar({
 					variant="outline"
 					size="icon"
 					aria-label="Replay all"
+					title="Replay all"
 					onClick={() => {
 						track("control_used", { character, control: "replay" });
 						setRun(run + 1);
@@ -99,8 +108,8 @@ export function Toolbar({
 					</SelectContent>
 				</Select>
 			</div>
-			<div className="flex flex-wrap items-center gap-4">
-				<label className="flex flex-wrap items-center gap-2">
+			<div className="flex flex-wrap items-center gap-3 max-md:w-full">
+				<div className="flex items-center gap-2 max-md:flex-1">
 					Size
 					<Slider
 						name="sprite-size"
@@ -112,11 +121,11 @@ export function Toolbar({
 						value={[size]}
 						onValueChange={resize}
 						onValueCommit={() => track("control_used", { character, control: "size" })}
-						className="w-20 sm:w-28"
+						className="w-28 max-md:w-auto max-md:flex-1"
 					/>
 					<span className="w-11 font-mono text-xs text-muted-foreground">{size}px</span>
-				</label>
-				<label className="flex cursor-pointer items-center gap-2 border-l pl-4">
+				</div>
+				<label className="flex cursor-pointer items-center gap-2 border-l pl-3">
 					Shadows
 					<Switch
 						name="shadows"
