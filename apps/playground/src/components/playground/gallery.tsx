@@ -10,6 +10,15 @@ export default function Gallery() {
 
 	return (
 		<>
+			{/* Discover the first two CSS sprites before the visibility observer runs. */}
+			<link rel="preload" as="image" href={collection[0].preview.src} fetchPriority="high" />
+			<link
+				rel="preload"
+				as="image"
+				href={collection[1].preview.src}
+				media="(min-width: 380px) and (min-height: 640px)"
+				fetchPriority="high"
+			/>
 			<Toolbar {...controls} />
 			<ul key={run} className="grid gap-3 min-[380px]:grid-cols-2 sm:grid-cols-3">
 				{collection.map((pose, index) => (
