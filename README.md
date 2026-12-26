@@ -53,7 +53,10 @@ Open [localhost:3000](http://localhost:3000) or the address printed by Next.js. 
 | Mochi     | Empty cart, Order placed, Processing, Shipping, Delivered, Payment failed |
 | Sprout    | Welcome, Empty state, In progress, Achievement, Reminder, Streak lost     |
 
-![Tala selected in the playground, with six gardening poses, frame counts and playback, size and shadow controls](docs/images/tala-playground.webp)
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/images/mascot-preview.webp">
+  <img src="docs/images/mascot-preview.gif" width="840" alt="Nomer waves, Tala waters two seedlings and Dog waves a paw.">
+</picture>
 
 Choose **Use the Codex skill** for installation, a starter prompt and React integration. Choose a card to pause playback, inspect individual frames or download its sheet for local review. Try **Harvesting** at half speed to see how a longer pause makes the final grin readable.
 
