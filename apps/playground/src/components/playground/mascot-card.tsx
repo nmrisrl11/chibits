@@ -14,13 +14,14 @@ const FrameInspector = dynamic(() =>
 type Props = ComponentProps<typeof FrameInspector> & {
 	size: number;
 	eager: boolean;
+	preloadOnWideScreens: boolean;
 	preview: ComponentProps<typeof Chibit>["animation"];
 };
 
-export function MascotCard({ size, eager, preview, ...props }: Props) {
+export function MascotCard({ size, eager, preloadOnWideScreens, preview, ...props }: Props) {
 	const { name, animation, shadow, playing, speed } = props;
 	const { open, setOpen, covered } = usePlaygroundDialog();
-	const { stage, loaded, visible } = useCardVisibility(eager);
+	const { stage, loaded, visible } = useCardVisibility();
 	const count = animation.columns * animation.rows;
 
 	return (
@@ -37,15 +38,17 @@ export function MascotCard({ size, eager, preview, ...props }: Props) {
 					ref={stage}
 					className="flex h-48 w-full items-center justify-center sprite-stage px-2 pt-5 sm:h-52"
 				>
-					{loaded && (
-						<Chibit
-							respectReducedMotion={false}
-							animation={preview}
-							size={size}
-							shadow={shadow}
-							speed={speed}
-							playing={playing && visible && !covered}
-						/>
+					{(eager || preloadOnWideScreens || loaded) && (
+						<span className={preloadOnWideScreens && !loaded ? "opening-preview" : "contents"}>
+							<Chibit
+								respectReducedMotion={false}
+								animation={preview}
+								size={size}
+								shadow={shadow}
+								speed={speed}
+								playing={playing && visible && !covered}
+							/>
+						</span>
 					)}
 				</span>
 				<span className="flex w-full items-center justify-between gap-1 border-t px-3 py-3 sm:px-4">

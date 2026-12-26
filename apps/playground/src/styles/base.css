@@ -42,6 +42,15 @@
 	background-position: center;
 }
 
+/* Match the second preview's preload hint until the card enters the viewport. */
+.opening-preview {
+	display: none;
+
+	@media (min-width: 380px) and (min-height: 640px) {
+		display: contents;
+	}
+}
+
 @keyframes show-status {
 	from {
 		opacity: 0;

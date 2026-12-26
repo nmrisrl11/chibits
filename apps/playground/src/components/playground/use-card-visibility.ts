@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 
-export function useCardVisibility(eager: boolean) {
+export function useCardVisibility() {
 	const stage = useRef<HTMLSpanElement>(null);
-	const [loaded, setLoaded] = useState(eager);
+	const [loaded, setLoaded] = useState(false);
 	const [visible, setVisible] = useState(false);
 
 	useEffect(() => {
