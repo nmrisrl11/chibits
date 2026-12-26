@@ -39,6 +39,49 @@ function DialogOverlay({
 	);
 }
 
+function DrawerHandle({ onDismiss }: { onDismiss: () => void }) {
+	const drag = React.useRef<{ id: number; y: number } | null>(null);
+
+	function finish(event: React.PointerEvent<HTMLDivElement>) {
+		if (drag.current?.id !== event.pointerId) return;
+
+		const panel = event.currentTarget.parentElement;
+		const distance = event.clientY - drag.current.y;
+
+		drag.current = null;
+		panel?.style.removeProperty("--drawer-offset");
+
+		if (event.type === "pointerup" && distance > 80 && event.currentTarget.offsetHeight) {
+			onDismiss();
+		}
+	}
+
+	return (
+		<div
+			aria-hidden
+			className="absolute inset-x-0 top-0 flex h-6 touch-none justify-center pt-2 md:hidden"
+			onPointerDown={(event) => {
+				if (drag.current || !event.isPrimary || event.button !== 0) return;
+
+				event.currentTarget.setPointerCapture(event.pointerId);
+				drag.current = { id: event.pointerId, y: event.clientY };
+			}}
+			onPointerMove={(event) => {
+				if (drag.current?.id !== event.pointerId) return;
+
+				const distance = Math.max(0, event.clientY - drag.current.y);
+
+				event.currentTarget.parentElement?.style.setProperty("--drawer-offset", distance + "px");
+			}}
+			onPointerUp={finish}
+			onPointerCancel={finish}
+			onLostPointerCapture={finish}
+		>
+			<span className="h-1 w-10 rounded-full bg-muted-foreground/40" />
+		</div>
+	);
+}
+
 function DialogContent({
 	className,
 	children,
@@ -47,21 +90,24 @@ function DialogContent({
 }: React.ComponentProps<typeof DialogPrimitive.Content> & {
 	showCloseButton?: boolean;
 }) {
+	const close = React.useRef<HTMLButtonElement>(null);
+
 	return (
 		<DialogPortal>
 			<DialogOverlay />
 			<DialogPrimitive.Content
 				data-slot="dialog-content"
 				className={cn(
-					"fixed top-1/2 left-1/2 z-50 grid w-full max-w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 gap-4 rounded-xl bg-popover p-4 text-sm text-popover-foreground ring-1 ring-foreground/10 duration-100 outline-none sm:max-w-sm data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95",
+					"fixed bottom-0 left-0 z-50 grid w-full gap-4 rounded-t-2xl bg-popover p-4 text-sm text-popover-foreground ring-1 ring-foreground/10 transition-none duration-200 outline-none max-md:translate-y-(--drawer-offset,0px) max-md:pb-[env(safe-area-inset-bottom)] md:top-1/2 md:bottom-auto md:left-1/2 md:max-w-sm md:-translate-x-1/2 md:-translate-y-1/2 md:rounded-xl md:duration-100 data-open:animate-in max-md:data-open:slide-in-from-bottom md:data-open:fade-in-0 md:data-open:zoom-in-95 data-closed:animate-out max-md:data-closed:slide-out-to-bottom md:data-closed:fade-out-0 md:data-closed:zoom-out-95",
 					className,
 				)}
 				{...props}
 			>
+				{showCloseButton && <DrawerHandle onDismiss={() => close.current?.click()} />}
 				{children}
 				{showCloseButton && (
-					<DialogPrimitive.Close data-slot="dialog-close" asChild>
-						<Button variant="ghost" className="absolute top-2 right-2" size="icon-sm">
+					<DialogPrimitive.Close ref={close} data-slot="dialog-close" asChild>
+						<Button variant="ghost" className="absolute top-3 right-2 md:top-2" size="icon">
 							<XIcon />
 							<span className="sr-only">Close</span>
 						</Button>
@@ -74,7 +120,11 @@ function DialogContent({
 
 function DialogHeader({ className, ...props }: React.ComponentProps<"div">) {
 	return (
-		<div data-slot="dialog-header" className={cn("flex flex-col gap-2", className)} {...props} />
+		<div
+			data-slot="dialog-header"
+			className={cn("flex flex-col gap-2 max-md:pt-6", className)}
+			{...props}
+		/>
 	);
 }
 
