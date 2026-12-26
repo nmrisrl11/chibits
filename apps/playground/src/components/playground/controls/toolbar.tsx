@@ -43,7 +43,10 @@ export function Toolbar({
 						}
 					}}
 				>
-					<SelectTrigger aria-label="Character" className="max-[360px]:px-1.5 max-md:grow">
+					<SelectTrigger
+						aria-label="Character"
+						className="border-foreground/25 font-medium shadow-xs hover:border-ring max-[360px]:px-1.5 max-md:grow data-open:border-ring"
+					>
 						<SelectValue>
 							<Chibit
 								animation={characters[character][0].preview}

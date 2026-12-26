@@ -10,7 +10,18 @@ export function Introduction() {
 				<h1 className="mb-5 text-4xl font-semibold tracking-tight sm:text-5xl md:mb-4 lg:text-6xl">
 					Tiny characters.
 					<br />
-					Big personality.
+					Big{" "}
+					<span className="relative">
+						personality
+						<svg
+							aria-hidden="true"
+							viewBox="0 0 240 12"
+							className="pointer-events-none absolute bottom-[-0.1em] left-0 w-full fill-highlight"
+						>
+							<path d="M1 9Q84 -5 233 4Q243 6 237 8Q113 3 4 12Q0 12 1 9" />
+						</svg>
+					</span>
+					.
 				</h1>
 				<p className="max-w-lg text-base leading-relaxed text-muted-foreground lg:text-lg">
 					Turn a photo, sketch or description into an animated mascot for React. Let Codex build it

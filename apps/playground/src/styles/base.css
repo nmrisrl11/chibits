@@ -3,8 +3,13 @@
 		border-color: var(--border);
 	}
 	body {
-		background: var(--background);
+		background: var(--paper) url("/grain.svg");
 		color: var(--foreground);
+	}
+	@media (forced-colors: active) {
+		body {
+			background-image: none;
+		}
 	}
 	.dark {
 		color-scheme: dark;

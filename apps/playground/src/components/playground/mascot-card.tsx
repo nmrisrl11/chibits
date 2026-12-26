@@ -32,7 +32,7 @@ export function MascotCard({ size, eager, preview, ...props }: Props) {
 				if (next) track("inspector_opened", { sheet: animation.src });
 			}}
 		>
-			<DialogTrigger className="group flex w-full flex-col overflow-hidden rounded-2xl border text-left transition-colors hover:border-ring">
+			<DialogTrigger className="group flex w-full flex-col overflow-hidden rounded-2xl border bg-background text-left transition-[translate,border-color,box-shadow] duration-150 ease-out hover:border-ring motion-safe:hover:-translate-y-0.5 motion-safe:hover:shadow-sm motion-safe:active:translate-y-0">
 				<span
 					ref={stage}
 					className="flex h-48 w-full items-center justify-center sprite-stage px-2 pt-5 sm:h-52"

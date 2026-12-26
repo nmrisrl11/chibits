@@ -2,6 +2,7 @@
 	--font-sans: var(--font-geist-sans);
 	--font-mono: var(--font-geist-mono), ui-monospace, monospace;
 	--color-background: var(--background);
+	--color-highlight: var(--highlight);
 	--color-foreground: var(--foreground);
 	--color-primary: var(--foreground);
 	--color-primary-foreground: var(--background);
@@ -19,6 +20,8 @@
 	--color-ring: var(--subtle);
 }
 :root {
+	--paper: #fffefa;
+	--highlight: #e99b24;
 	--background: #fff;
 	--foreground: #171717;
 	--muted: #f6f6f6;
@@ -29,6 +32,8 @@
 	--radius: 0.625rem;
 }
 .dark {
+	--paper: #121210;
+	--highlight: #ffc25c;
 	--background: #121212;
 	--foreground: #fafafa;
 	--muted: #272727;
