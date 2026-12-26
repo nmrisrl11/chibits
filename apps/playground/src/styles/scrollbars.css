@@ -53,6 +53,17 @@
 		scrollbar-gutter: stable;
 		--scrollbar-size: 6px;
 	}
+
+	@supports (scrollbar-gutter: stable) {
+		/* The root already reserves the track. Radix also adds a scrollbar-width margin. */
+		body[data-scroll-locked] {
+			margin-right: 0 !important;
+		}
+
+		html:has(> body[data-scroll-locked]) {
+			background-color: var(--muted);
+		}
+	}
 }
 
 @media (prefers-reduced-motion: no-preference) {
