@@ -36,14 +36,14 @@ Save any local edits to the installed skill first. From your app folder, update 
 
 | Installed scope | Update command                 | Verify               |
 | --------------- | ------------------------------ | -------------------- |
-| This project    | `npx skills update chibits -p` | `npx skills list`    |
-| All projects    | `npx skills update chibits -g` | `npx skills list -g` |
+| Project         | `npx skills update chibits -p` | `npx skills list`    |
+| Global          | `npx skills update chibits -g` | `npx skills list -g` |
 
 Review any project lockfile changes. Start a fresh chat and type `$chibits`. If the expected version is missing, check both lists for duplicate installations. Updating the skill leaves existing artwork and copied React players in place.
 
 ## One pass
 
-In the playground choose **Use the Codex skill**, select **This project** or **All projects**, and copy the command. Pick **One pass** or **Guided review** independently. Changing the workflow changes the prompt and requires no reinstall.
+In the playground choose **Use the Codex skill**, select **Project** or **Global**, and copy the command. Pick **Automatic** or **Guided** independently. Changing the workflow changes the prompt and requires no reinstall.
 
 > $chibits Create a red panda mail carrier. Draw and animate a wave, run and successful delivery. Integrate all three into the existing React welcome screen in one pass. Skip approval stops and include a local preview.
 

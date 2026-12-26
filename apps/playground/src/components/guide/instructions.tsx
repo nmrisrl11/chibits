@@ -31,7 +31,7 @@ export default function Instructions({ photo }: { photo: boolean }) {
 			: "Draw the character and pose, animate the sip and integrate it into my React app in one pass. Skip approval stops. Test playback and include an offline preview.");
 
 	return (
-		<DialogContent className="max-h-[92dvh] grid-cols-1 grid-rows-[auto_minmax(0,1fr)_auto] gap-0 overflow-hidden p-0 sm:max-w-lg">
+		<DialogContent className="max-h-[92dvh] grid-cols-1 grid-rows-[auto_minmax(0,1fr)_auto] gap-0 overflow-hidden p-0 md:max-w-lg">
 			<DialogHeader className="flex-row items-center gap-3 border-b p-4 pr-10 sm:p-5 sm:pr-12">
 				<BrandMark face="wink" className="size-10 shrink-0" />
 				<div>
@@ -50,14 +50,14 @@ export default function Instructions({ photo }: { photo: boolean }) {
 						<h3 className="font-semibold">Install the skill</h3>
 						<GuideChoice
 							label="Installation scope"
-							options={["This project", "All projects"]}
+							options={["Project", "Global"]}
 							second={globalInstall}
 							onChange={setGlobalInstall}
 						/>
 						<p className="mb-3">
 							{globalInstall
-								? "Run once in your terminal for all projects."
-								: "Run in a terminal at your React project’s root."}
+								? "Run once in your terminal to use Chibits in every project."
+								: "Run this command in the project folder. The skill applies only to this project."}
 							{source.startsWith(".") &&
 								" For this local build, replace the relative source with the quoted full path to the skill."}
 						</p>
@@ -68,14 +68,14 @@ export default function Instructions({ photo }: { photo: boolean }) {
 						<h3 className="font-semibold">Start a new Codex chat</h3>
 						<GuideChoice
 							label="Workflow"
-							options={["One pass", "Guided review"]}
+							options={["Automatic", "Guided"]}
 							second={guided}
 							onChange={setGuided}
 						/>
 						<p className="mb-3">
 							{guided
-								? "Review the character, pose and animation before integration."
-								: "Codex creates, tests and adds the animation without pausing for approval."}
+								? "Approve the character, pose and animation one step at a time."
+								: "Codex skips artwork approvals and adds the animation to your app."}
 						</p>
 						<p className="mb-3">
 							Open your project in Codex. Adapt the prompt below or attach a photo.
