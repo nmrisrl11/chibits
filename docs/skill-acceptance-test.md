@@ -1,5 +1,11 @@
 # Chibits skill acceptance tests
 
+## Mobile and clean project setup · 2026-12-26
+
+At `b75956b`, automated tests on the [live playground](https://chibits.vercel.app) passed in touch emulation with Edge and WebKit. At 390px, Guided added an approval step to the prompt. The installation command copied successfully. Mochi’s Empty cart inspector advanced to frame 2 of 8, copied the component and downloaded `empty-cart.webp`. The inspector also fit at 740 × 360 and 320 × 568 without horizontal scrolling. WebKit started paused with reduced motion.
+
+In an isolated Node.js 24 Linux container, a fresh Vite React TypeScript project built before and after project-local installation and setup. Codex discovery passed and Sharp reported the WebP encoder ready. This trial covered setup only. Physical phones and independent first-time users remain untested in this trial.
+
 ## Piko · Artwork and React integration · 2026-12-26
 
 **Passed on Windows with agent review.** A fresh Vite 8.4.6 React TypeScript repository (`piko-trial`, local commit `7b67b22`) built before integration. The project install from GitHub at `e9e33c9` supplied the scripts. A global copy was also present. The agent selected the original chick concept, the raised-wing still and the final chirp animation.
