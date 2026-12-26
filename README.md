@@ -40,7 +40,7 @@ npm ci
 npm run dev
 ```
 
-Open [localhost:3000](http://localhost:3000) or the address printed by Next.js. Choose from 48 animations across eight characters. Each has six sheets.
+Open [localhost:3000](http://localhost:3000) or the address printed by Next.js. Choose from 60 animations across ten characters. Each has six sheets.
 
 | Character | Animations                                                                |
 | --------- | ------------------------------------------------------------------------- |
@@ -52,6 +52,8 @@ Open [localhost:3000](http://localhost:3000) or the address printed by Next.js. 
 | Byte      | 404 Not found, 403 Forbidden, 500 Server error, Loading, Error, Success   |
 | Mochi     | Empty cart, Order placed, Processing, Shipping, Delivered, Payment failed |
 | Sprout    | Welcome, Empty state, In progress, Achievement, Reminder, Streak lost     |
+| Codi      | Typing, Debugging, Building, Tests passed, Build failed, Deploying        |
+| Claudie   | Thinking, Writing, Reading, Idea, Confused, Celebrating                   |
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="docs/images/mascot-preview.webp">
