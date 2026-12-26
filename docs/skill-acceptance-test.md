@@ -1,5 +1,19 @@
 # Chibits skill acceptance tests
 
+## Gallery and published install · 2026-12-26
+
+At revision `a9945b4`, all 48 original sheets, 48 previews and three reference files passed public asset verification. In Edge on Windows, all 18 new cards on the [production playground](https://chibits.vercel.app) copied TSX pointing to the matching downloaded WebP. Sprout’s Achievement download passed on retry after an eight-second timeout.
+
+Byte’s 404 Not found, Mochi’s Empty cart and Sprout’s Welcome advanced at 1280px. With reduced motion at 390px and 320px, each inspector held one frame and had no horizontal overflow. These were emulated viewports.
+
+In an isolated Linux Node 24 container, a fresh React TypeScript Git repository at `/tmp/trial` built with Vite 8.4.6. The command displayed under **Use the Codex skill** installed only Chibits at project scope.
+
+```sh
+npx skills add nmrisrl11/chibits --skill chibits -a codex -y
+```
+
+The Skills CLI skipped its security assessment because GitHub did not confirm public visibility. The first discovery attempt stopped because npm omitted the optional Linux executable for Codex 0.180.0. In a separate clean container with the matching Linux package installed explicitly, the empty control found no Chibits skill and the test repository found one enabled project skill. Setup created the private profile, installed Sharp locally and verified WebP encoding. This run did not cover guided artwork approvals or integration of a newly generated mascot.
+
 ## P1 · Continuing Mika in an existing Next.js app
 
 **Passed on Windows in a local copy of the Chibits playground.** The existing Next.js App Router app built before integration. The test added a separate `/mika` page with the existing Chibit player, site header, buttons and reduced-motion hook. No tracked host files changed. The test used local public assets and a static export. Production R2 delivery and deployment were outside this run.
