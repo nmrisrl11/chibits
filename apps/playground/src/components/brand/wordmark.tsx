@@ -46,6 +46,7 @@ export function Wordmark() {
 	return (
 		<Link
 			href="/#top"
+			prefetch={false}
 			title={brand.name + " home"}
 			aria-label={brand.name + " home"}
 			className="wordmark inline-flex items-center gap-2 rounded-sm"
