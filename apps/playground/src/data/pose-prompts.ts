@@ -1,4 +1,17 @@
 const movements = {
+	"codi/typing": "Tap the keys of a small laptop and blink with a smile.",
+	"codi/debugging": "Sweep a magnifying glass over the laptop and grin at the discovery.",
+	"codi/building": "Raise a wooden mallet and tap a yellow block.",
+	"codi/tests-passed": "Lift a green check badge and smile with closed eyes.",
+	"codi/build-failed": "Show a red cross on the laptop and slump in disappointment.",
+	"codi/deploying": "Launch a small red rocket from both hands.",
+	"claudie/thinking": "Look up and tap a pencil against one cheek.",
+	"claudie/writing": "Write in a spiral notebook and blink.",
+	"claudie/reading": "Scan an open green book and turn the page.",
+	"claudie/idea": "Point up as a yellow light bulb appears.",
+	"claudie/confused": "Tilt the head and hug a notebook as a question mark appears.",
+	"claudie/celebrating": "Raise both paws and cheer with eyes closed.",
+
 	"byte/not-found":
 		"Search for a missing page with a magnifying glass. Sweep it away from one eye and look around.",
 	"byte/forbidden": "Brace both boots and tug a padlock on a red door twice before recoiling.",
@@ -73,6 +86,9 @@ const movements = {
 export type PoseKey = keyof typeof movements;
 
 const subjects = {
+	codi: "an ivory robot with a dark visor, mint eyes and a mint cat-ear hoodie",
+	claudie: "a fluffy orange creature with a sunburst mane, peach cheeks and brown paws",
+
 	byte: "a white robot with a navy screen, cyan eyes and a blue antenna",
 	mochi: "a penguin courier with a red cap and tan satchel",
 	sprout: "a green seed spirit with two leaves and an acorn clasp",

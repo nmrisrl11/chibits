@@ -339,6 +339,8 @@ test("Every gallery preset matches a unique transparent sheet", async () => {
 		"Byte",
 		"Mochi",
 		"Sprout",
+		"Codi",
+		"Claudie",
 	]);
 
 	for (const items of Object.values(characters)) assert.equal(items.length, 6);
@@ -354,10 +356,16 @@ test("Every gallery preset matches a unique transparent sheet", async () => {
 	}
 });
 
-test("Byte, Mochi and Sprout keep clear margins and no isolated haze at both sizes", async () => {
+test("Linear previews and original sheets keep clear margins and no isolated haze at both sizes", async () => {
 	const { characters } = await import("../apps/playground/src/data/animations.ts");
 
-	for (const { animation } of [...characters.Byte, ...characters.Mochi, ...characters.Sprout]) {
+	for (const { animation } of [
+		...characters.Byte,
+		...characters.Mochi,
+		...characters.Sprout,
+		...characters.Codi,
+		...characters.Claudie,
+	]) {
 		const path = animation.src.slice(animation.src.lastIndexOf("/mascots/"));
 		const bytes = await readFile("examples" + path);
 		const preview = await resizePreview(

@@ -4,7 +4,7 @@ import sharp from "sharp";
 export async function resizePreview(bytes, width, height, key) {
 	const source = sharp(bytes);
 
-	if (!/^chibits\/v1\/previews-192\/(byte|mochi|sprout)\//.test(key)) {
+	if (!/^chibits\/v1\/previews-192\/(byte|mochi|sprout|codi|claudie)\//.test(key)) {
 		return source.resize(width, height, { fit: "fill" });
 	}
 
