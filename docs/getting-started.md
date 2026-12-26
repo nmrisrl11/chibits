@@ -62,6 +62,8 @@ The [gallery](../apps/playground/src/data/animations.ts) exposes six sheets per 
 
 ## R2 sprite sheets
 
+The first two Nomer cards show small local AVIF stills while their animation sheets load in parallel. Run `node scripts/opening-frames.mjs` after changing Wave or Celebrate to regenerate those first frames. The player, inspector and downloads still use the complete animation sheets.
+
 Production gallery cards use 192px cells under `assets/chibits/v1/previews-192/`. The inspector, downloads, copied code and manifest use the original `mascots/` sheets. Set `NEXT_PUBLIC_ASSETS_URL=https://assets.nmrisrl.dev/chibits/v1` only in Vercel Production. Local builds and previews prerender the 48 gallery files and three reference images. Production emits no local sheets. Byte, Mochi and Sprout use a linear preview resize with isolated alpha cleanup. Earlier immutable previews keep their original encoder settings.
 
 Run commands from the repository root. The upload and sync commands read `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY` and optional `R2_BUCKET_NAME=assets` from the shell or ignored root `.env.local`. Use credentials scoped to this bucket. Keep them out of Vercel and browser code. Public verification needs no credentials.

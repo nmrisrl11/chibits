@@ -1,6 +1,7 @@
 import { track } from "@/lib/analytics";
 import { usePlaygroundDialog } from "@/components/dialog-provider";
 import { useCardVisibility } from "./use-card-visibility";
+import { usePreview } from "./opening-frames";
 import { ArrowUpRightIcon } from "lucide-react";
 import { Chibit } from "chibits";
 import { Dialog, DialogTrigger } from "@/components/ui/dialog";
@@ -22,6 +23,7 @@ export function MascotCard({ size, eager, preloadOnWideScreens, preview, ...prop
 	const { name, animation, shadow, playing, speed } = props;
 	const { open, setOpen, covered } = usePlaygroundDialog();
 	const { stage, loaded, visible } = useCardVisibility();
+	const displayed = usePreview(props.poseKey, preview, visible);
 	const count = animation.columns * animation.rows;
 
 	return (
@@ -42,7 +44,7 @@ export function MascotCard({ size, eager, preloadOnWideScreens, preview, ...prop
 						<span className={preloadOnWideScreens && !loaded ? "opening-preview" : "contents"}>
 							<Chibit
 								respectReducedMotion={false}
-								animation={preview}
+								animation={displayed}
 								size={size}
 								shadow={shadow}
 								speed={speed}

@@ -14,6 +14,7 @@ import { Chibit } from "chibits";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import { PlaybackButton } from "./playback-button";
+import { firstFrame } from "../opening-frames";
 import type { usePlayground } from "../use-playground";
 
 export function Toolbar({
@@ -49,7 +50,7 @@ export function Toolbar({
 					>
 						<SelectValue>
 							<Chibit
-								animation={characters[character][0].preview}
+								animation={firstFrame(characters[character][0])}
 								size={24}
 								playing={false}
 								shadow={false}

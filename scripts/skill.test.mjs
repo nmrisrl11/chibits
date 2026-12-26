@@ -300,6 +300,32 @@ test("Every gallery pose has a distinct copyable Codex prompt", async () => {
 	}
 });
 
+test("Opening stills are transparent and preserve the gallery playback settings", async () => {
+	const { characters } = await import("../apps/playground/src/data/animations.ts");
+	const { firstFrame } =
+		await import("../apps/playground/src/components/playground/opening-frames.ts");
+	const { previewCell } = await import("../apps/playground/src/lib/assets.ts");
+
+	for (const pose of characters.Nomer.slice(0, 2)) {
+		const still = firstFrame(pose);
+		const metadata = await sharp("apps/playground/public" + still.src).metadata();
+
+		assert.equal(metadata.width, previewCell);
+		assert.equal(metadata.height, previewCell);
+		assert(metadata.hasAlpha);
+		assert.deepEqual(still, {
+			...pose.preview,
+			src: "/" + pose.poseKey.replace("/", "-") + ".avif",
+			columns: 1,
+			rows: 1,
+			sequence: [0],
+			durations: [pose.preview.durations[0]],
+		});
+	}
+
+	assert.equal(firstFrame(characters.Nomer[2]), characters.Nomer[2].preview);
+});
+
 test("Every gallery preset matches a unique transparent sheet", async () => {
 	const { characters } = await import("../apps/playground/src/data/animations.ts");
 	const seen = new Set();
