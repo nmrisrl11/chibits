@@ -1,5 +1,13 @@
 # Chibits skill acceptance tests
 
+## Piko · Artwork and React integration · 2026-12-26
+
+**Passed on Windows with agent review.** A fresh Vite 8.4.6 React TypeScript repository (`piko-trial`, local commit `7b67b22`) built before integration. The project install from GitHub at `e9e33c9` supplied the scripts. A global copy was also present. The agent selected the original chick concept, the raised-wing still and the final chirp animation.
+
+- Sole alignment and a baseline of 86.8% placed the feet over the CSS shadow. The 2 × 2 WebP used 288px cells, quality 92 and 66,066 bytes. All six flagged regions were eye highlights. Final validation passed without motion warnings.
+- A clean clone built with `npm ci` and `npm run build` without the skill, Sharp or private drafts. The output sheet matched the reviewed bytes. React and React DOM were the only runtime dependencies.
+- Edge showed all four positions at 1280px and one stationary position at 390px with reduced motion. Pause, resume and half speed passed. The 320px dark layout fit without horizontal scrolling.
+
 ## Gallery and published install · 2026-12-26
 
 At revision `a9945b4`, all 48 original sheets, 48 previews and three reference files passed public asset verification. In Edge on Windows, all 18 new cards on the [production playground](https://chibits.vercel.app) copied TSX pointing to the matching downloaded WebP. Sprout’s Achievement download passed on retry after an eight-second timeout.
