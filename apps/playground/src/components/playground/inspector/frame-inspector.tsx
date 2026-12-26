@@ -70,12 +70,12 @@ export function FrameInspector({ name, poseKey, animation, playing, shadow, spee
 				</DialogDescription>
 			</DialogHeader>
 			<div
-				className="subtle-scrollbar grid grid-cols-1 gap-4 overflow-y-auto overscroll-contain p-4"
+				className="subtle-scrollbar grid grid-cols-1 gap-3 overflow-y-auto overscroll-contain p-4"
 				role="region"
 				aria-label="Animation controls and exports"
 				tabIndex={0}
 			>
-				<div className="flex justify-center rounded-xl border sprite-stage px-3 pt-10 pb-4">
+				<div className="flex justify-center rounded-xl border sprite-stage px-3 pt-6 pb-3 sm:pt-10 sm:pb-4">
 					<Chibit
 						respectReducedMotion={false}
 						animation={animation}
@@ -126,24 +126,23 @@ export function FrameInspector({ name, poseKey, animation, playing, shadow, spee
 					onValueCommit={() => track("control_used", { sheet: animation.src, control: "scrub" })}
 				/>
 				<p className="text-xs text-muted-foreground">
-					The React code is MIT licensed. Download sample art for local testing only. Use your own
-					artwork or get permission before publishing.
+					Save <code className="wrap-anywhere">public/{sheetFilename(animation.src)}</code> and the
+					code as <code>chibit.tsx</code>. Render <code>&lt;Chibit /&gt;</code>.
 				</p>
 				<div className="grid gap-2 sm:grid-cols-2">
 					<DownloadSheet src={animation.src} name={name} />
 					<CopyComponent animation={animation} name={name} />
 				</div>
+				<p className="text-xs text-muted-foreground">
+					MIT code. Sample art is for local testing only. Use your own art or get permission before
+					publishing.
+				</p>
 				<details className="rounded-lg border px-3 text-sm">
 					<summary className="cursor-pointer py-3 font-medium">Sample Codex prompt</summary>
 					<div className="pb-3">
 						<Snippet label="example prompt" text={posePrompt(poseKey)} sheet={animation.src} />
 					</div>
 				</details>
-				<p className="text-xs text-muted-foreground">
-					Save the code as <code>chibit.tsx</code> and put{" "}
-					<code>{sheetFilename(animation.src)}</code> in <code>public/</code>. Render the default
-					export as <code>&lt;Chibit /&gt;</code>.
-				</p>
 			</div>
 		</DialogContent>
 	);

@@ -2,7 +2,7 @@ import { ExternalLink } from "../external-link";
 
 export function SetupHelp({ globalInstall }: { globalInstall: boolean }) {
 	return (
-		<details className="mb-3">
+		<details className="mt-2">
 			<summary className="cursor-pointer py-1 text-sm underline underline-offset-4">
 				Set up Codex or update Chibits
 			</summary>

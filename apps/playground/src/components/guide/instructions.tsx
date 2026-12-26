@@ -45,7 +45,7 @@ export default function Instructions({ photo }: { photo: boolean }) {
 				aria-label="Skill instructions"
 				className="subtle-scrollbar overflow-y-auto overscroll-contain p-4 leading-relaxed sm:p-5"
 			>
-				<ol className="grid list-decimal gap-6 pl-5 marker:font-semibold">
+				<ol className="grid list-decimal gap-4 pl-5 marker:font-semibold">
 					<li>
 						<h3 className="font-semibold">Install the skill</h3>
 						<GuideChoice
@@ -56,16 +56,16 @@ export default function Instructions({ photo }: { photo: boolean }) {
 						/>
 						<p className="mb-3">
 							{globalInstall
-								? "Run once in your terminal to use Chibits across your projects."
-								: "Run in your React app’s root folder to install only in this project."}
+								? "Run once in your terminal for all projects."
+								: "Run in a terminal at your React project’s root."}
 							{source.startsWith(".") &&
 								" For this local build, replace the relative source with the quoted full path to the skill."}
 						</p>
-						<SetupHelp globalInstall={globalInstall} />
 						<Snippet guide={guide} key={command} label="installation command" text={command} />
+						<SetupHelp globalInstall={globalInstall} />
 					</li>
 					<li>
-						<h3 className="font-semibold">Choose how to create</h3>
+						<h3 className="font-semibold">Start a new Codex chat</h3>
 						<GuideChoice
 							label="Workflow"
 							options={["One pass", "Guided review"]}
@@ -74,11 +74,11 @@ export default function Instructions({ photo }: { photo: boolean }) {
 						/>
 						<p className="mb-3">
 							{guided
-								? "Approve the character, pose and animation before Codex adds it to your app."
-								: "Codex creates, checks and integrates the animation without stopping for artwork approvals."}
+								? "Review the character, pose and animation before integration."
+								: "Codex creates, tests and adds the animation without pausing for approval."}
 						</p>
 						<p className="mb-3">
-							Start a new Codex chat in your app. Describe your character or attach an image.
+							Open your project in Codex. Adapt the prompt below or attach a photo.
 						</p>
 						{!photo && <Snippet guide={guide} key={prompt} label="example prompt" text={prompt} />}
 						<ReferenceExample guide={guide} expanded={photo} />
