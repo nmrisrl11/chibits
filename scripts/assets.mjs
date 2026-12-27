@@ -91,7 +91,11 @@ for (const entry of plan) {
 	if (!entry.animation) {
 		const meta = await sharp(Body).metadata();
 
-		if (values.companion) assert(meta.format === "heif" && meta.hasAlpha, entry.file);
+		if (values.companion)
+			assert(
+				meta.format === "heif" && (meta.hasAlpha || entry.Key.endsWith("/display-lina-photo.avif")),
+				entry.file,
+			);
 		else assert(meta.format === "webp" && meta.width === 512 && meta.height === 512);
 
 		files.push({ ...entry, Body });

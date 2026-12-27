@@ -1,30 +1,36 @@
 "use client";
 
-import Image from "next/image";
-
 import { Chibit } from "chibits";
 import { reference, wave } from "@/data/reference";
-import { assetUrl } from "@/lib/assets";
+import { assetUrl, displayPath } from "@/lib/assets";
 
 import { SkillGuide } from "./skill-guide";
 
-const animation = { ...wave, src: assetUrl(wave.src) };
+const animation = { ...wave, src: assetUrl(displayPath("lina-wave")) };
 
 export function PhotoDemo({ playing, visible }: { playing: boolean; visible: boolean }) {
 	return (
 		<figure className="hidden flex-col items-center gap-2 justify-self-center md:flex">
 			<div className="relative flex items-center">
 				<div className="aspect-3/4 w-24 -rotate-9 rounded-md bg-white p-1 shadow-md ring-1 ring-black/10 lg:w-28">
-					<Image
-						draggable={false}
-						unoptimized
-						src={assetUrl(reference.photo)}
-						width={512}
-						height={512}
-						alt="AI-generated photo of Lina wearing a yellow beanie and red jacket"
-						title="Reference photo for Lina’s waving Chibit"
-						className="size-full rounded-xs object-cover"
-					/>
+					{visible && (
+						<picture>
+							<source
+								type="image/avif"
+								media="(max-resolution: 2dppx)"
+								srcSet={assetUrl(displayPath("lina-photo"))}
+							/>
+							<img
+								draggable={false}
+								src={assetUrl(reference.photo)}
+								width={512}
+								height={512}
+								alt="AI-generated photo of Lina wearing a yellow beanie and red jacket"
+								title="Reference photo for Lina’s waving Chibit"
+								className="size-full rounded-xs object-cover"
+							/>
+						</picture>
+					)}
 				</div>
 				<svg
 					aria-hidden="true"

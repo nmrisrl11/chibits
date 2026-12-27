@@ -3,14 +3,14 @@ import { readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { gzipSync } from "node:zlib";
 import { characters } from "../apps/playground/src/data/animations.ts";
-import { assetsBase, previewPath, requestPath } from "../apps/playground/src/lib/assets.ts";
+import { assetsBase, displayPath, requestPath } from "../apps/playground/src/lib/assets.ts";
 
 const app = "apps/playground";
 const next = join(app, ".next");
 const html = await readFile(join(next, "server/app/index.html"), "utf8");
 
 assert(
-	html.includes(assetsBase + previewPath("/mascots/")) &&
+	html.includes(assetsBase + displayPath("hello")) &&
 		html.includes(assetsBase + "/mascots/companion/chibi-hello.avif") &&
 		!html.includes("url(&quot;" + assetsBase + "/mascots/chibi/"),
 	"The production gallery must reference R2 previews",

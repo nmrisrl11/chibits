@@ -30,7 +30,14 @@ export function previewPath(path: string) {
 	return path.replace("/mascots/", "/previews-" + previewCell + "/");
 }
 
+export function displayPath(name: string) {
+	return "/mascots/companion/display-" + name + ".avif";
+}
+
 export function gallerySource(src: string) {
+	if (base && src.startsWith(base + "/mascots/chibi/"))
+		return assetUrl(displayPath(src.slice(src.lastIndexOf("/") + 1, -5)));
+
 	return base && src.startsWith(base + "/mascots/")
 		? base + previewPath(src.slice(base.length))
 		: src;

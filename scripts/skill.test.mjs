@@ -442,7 +442,11 @@ test("Only production gallery previews use the smaller R2 variant", () => {
 		assert(animation.src.startsWith("https://example.org/v1/mascots/"));
 		assert.deepEqual(preview, {
 			...animation,
-			src: animation.src.replace("/mascots/", "/previews-192/"),
+			src: animation.src.includes("/mascots/chibi/")
+				? animation.src
+						.replace("/mascots/chibi/", "/mascots/companion/display-")
+						.replace(".webp", ".avif")
+				: animation.src.replace("/mascots/", "/previews-192/"),
 		});
 	}
 });
@@ -644,5 +648,40 @@ test("Hero sheets have matching grids and valid frame timings", async () => {
 			clip.sequence.every((i) => Number.isInteger(i) && i >= 0 && i < clip.columns * clip.rows),
 			action,
 		);
+	}
+});
+
+test("Compact previews preserve the exact alpha channel and grid of each source", async () => {
+	const { characters } = await import("../apps/playground/src/data/animations.ts");
+	const { wave } = await import("../apps/playground/src/data/reference.ts");
+	const { displayPath, previewCell, previewPath } =
+		await import("../apps/playground/src/lib/assets.ts");
+
+	for (const { animation } of [...characters["Chibi & Bit"], { animation: wave }]) {
+		const name = animation.src.split("/").pop().replace(".webp", "");
+		const original = await readFile("examples" + animation.src);
+		const source =
+			animation === wave
+				? sharp(original)
+				: await resizePreview(
+						original,
+						animation.columns * previewCell,
+						animation.rows * previewCell,
+						"chibits/v1" + previewPath(animation.src),
+					);
+		const bytes = await readFile("examples" + displayPath(name));
+		const expected = await source
+			.extractChannel("alpha")
+			.raw()
+			.toBuffer({ resolveWithObject: true });
+		const actual = await sharp(bytes)
+			.extractChannel("alpha")
+			.raw()
+			.toBuffer({ resolveWithObject: true });
+
+		assert.equal(actual.info.width, expected.info.width, name);
+		assert.equal(actual.info.height, expected.info.height, name);
+		assert.ok(actual.data.equals(expected.data), name + " changed transparency");
+		assert.ok(bytes.length < original.length, name);
 	}
 });
