@@ -1,3 +1,4 @@
+import { companionPaths } from "@/data/companion";
 import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { characters } from "@/data/animations";
@@ -12,6 +13,7 @@ const paths = new Set(
 	isPublic
 		? []
 		: [
+				...companionPaths,
 				...Object.values(reference),
 				...Object.values(characters)
 					.flat()
@@ -40,6 +42,9 @@ export async function GET(_request: Request, { params }: { params: Promise<{ pat
 	const bytes = await readFile(resolve("../../examples", "." + pathname));
 
 	return new Response(new Uint8Array(bytes), {
-		headers: { "Content-Type": "image/webp", "Cache-Control": "no-cache" },
+		headers: {
+			"Content-Type": pathname.endsWith(".avif") ? "image/avif" : "image/webp",
+			"Cache-Control": "no-cache",
+		},
 	});
 }

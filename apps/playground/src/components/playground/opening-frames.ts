@@ -1,13 +1,11 @@
 import { useEffect, useState } from "react";
 import type { Animation } from "chibits";
 
-const frames = new Map([
-	["nomer/wave", "/nomer-wave.avif"],
-	["nomer/celebrate", "/nomer-celebrate.avif"],
-]);
+import { companionPath, posters } from "../../data/companion.ts";
+import { assetUrl } from "../../lib/assets.ts";
 
 export function openingFrame(key: string) {
-	return frames.get(key);
+	return posters.includes(key) ? assetUrl(companionPath(key)) : undefined;
 }
 
 export function firstFrame({ poseKey, preview }: { poseKey: string; preview: Animation }) {

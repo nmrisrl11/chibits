@@ -1,37 +1,16 @@
 "use client";
 
 import Image from "next/image";
-import { useSyncExternalStore } from "react";
-import { PauseIcon, PlayIcon } from "lucide-react";
+
 import { Chibit } from "chibits";
 import { reference, wave } from "@/data/reference";
 import { assetUrl } from "@/lib/assets";
-import { usePlayback } from "@/hooks/use-playback";
-import { usePlaygroundDialog } from "../dialog-provider";
-import { Button } from "../ui/button";
+
 import { SkillGuide } from "./skill-guide";
 
 const animation = { ...wave, src: assetUrl(wave.src) };
-const desktop = "(min-width: 48rem)";
 
-function subscribe(onChange: () => void) {
-	const media = matchMedia(desktop);
-
-	media.addEventListener("change", onChange);
-
-	return () => media.removeEventListener("change", onChange);
-}
-
-export function PhotoDemo() {
-	const visible = useSyncExternalStore(
-		subscribe,
-		() => matchMedia(desktop).matches,
-		() => false,
-	);
-	const [playing, setPlaying] = usePlayback();
-	const { covered } = usePlaygroundDialog();
-	const Icon = playing ? PauseIcon : PlayIcon;
-
+export function PhotoDemo({ playing, visible }: { playing: boolean; visible: boolean }) {
 	return (
 		<figure className="hidden flex-col items-center gap-2 justify-self-center md:flex">
 			<div className="relative flex items-center">
@@ -76,7 +55,7 @@ export function PhotoDemo() {
 							animation={animation}
 							size={224}
 							label="Lina as a waving Chibit"
-							playing={playing && !covered}
+							playing={playing}
 							respectReducedMotion={false}
 						/>
 					)}
@@ -84,14 +63,6 @@ export function PhotoDemo() {
 			</div>
 			<figcaption className="flex items-center text-muted-foreground">
 				<SkillGuide photo />
-				<Button
-					variant="ghost"
-					size="icon"
-					aria-label={playing ? "Pause Lina’s wave" : "Play Lina’s wave"}
-					onClick={() => setPlaying(!playing)}
-				>
-					<Icon />
-				</Button>
 			</figcaption>
 		</figure>
 	);

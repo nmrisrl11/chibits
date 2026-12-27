@@ -55,7 +55,7 @@ test("Every copied Chibit compiles with the README example and React alone", asy
 
 	for (const { animation, name } of presets) {
 		const filename = animation.src.split("/").pop();
-		const folder = root + "/" + filename;
+		const folder = root + "/" + animation.src.split("/").slice(-2).join("-");
 		const code = createChibitSource(
 			source,
 			{ ...animation, src: "https://example.org/sheets/" + filename + "?hash=abc" },

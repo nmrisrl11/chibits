@@ -11,7 +11,8 @@ const html = await readFile(join(next, "server/app/index.html"), "utf8");
 
 assert(
 	html.includes(assetsBase + previewPath("/mascots/")) &&
-		!html.includes("url(&quot;" + assetsBase + "/mascots/"),
+		html.includes(assetsBase + "/mascots/companion/chibi-hello.avif") &&
+		!html.includes("url(&quot;" + assetsBase + "/mascots/chibi/"),
 	"The production gallery must reference R2 previews",
 );
 
@@ -57,20 +58,27 @@ async function audit(root) {
 
 		total += bytes.length;
 		assert(
-			!/\.webp(?:\.body)?$/i.test(file) &&
+			!/\.(?:webp|avif)(?:\.body)?$/i.test(file) &&
+				!bytes.includes("ftypavif") &&
+				!bytes.includes("data:image/avif;base64,") &&
 				!bytes.includes("WEBPVP8") &&
 				!bytes.includes("data:image/webp;base64,"),
-			"Unexpected bundled WebP: " + file,
+			"Unexpected bundled mascot asset: " + file,
 		);
 
 		if (file.endsWith(".nft.json"))
 			assert(!bytes.includes("examples/mascots/"), "Sample trace: " + file);
 	}
 
-	console.log(root, total, "bytes, zero WebPs");
+	console.log(root, total, "bytes, zero WebPs or AVIFs");
 }
 
-for (const root of [join(next, "static"), join(next, "server"), join(app, "public")])
+for (const root of [
+	join(next, "static"),
+	join(next, "server"),
+	join(app, "public"),
+	join(app, "out"),
+])
 	await audit(root);
 
 if (process.argv.includes("--vercel")) {

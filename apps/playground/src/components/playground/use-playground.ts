@@ -3,7 +3,7 @@ import { characters } from "@/data/animations";
 import { usePlayback } from "@/hooks/use-playback";
 
 export function usePlayground() {
-	const [character, setCharacter] = useState<keyof typeof characters>("Nomer");
+	const [character, setCharacter] = useState<keyof typeof characters>("Chibi & Bit");
 	const collection = characters[character];
 	const [playing, setPlaying] = usePlayback();
 	const [shadow, setShadow] = useState(true);

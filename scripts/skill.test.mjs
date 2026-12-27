@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { mkdtemp, readFile, writeFile, rm } from "node:fs/promises";
+import { mkdtemp, readdir, readFile, writeFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { alignment, checkContacts, movement } from "../skills/chibits/scripts/motion.mjs";
@@ -306,16 +306,18 @@ test("Opening stills are transparent and preserve the gallery playback settings"
 		await import("../apps/playground/src/components/playground/opening-frames.ts");
 	const { previewCell } = await import("../apps/playground/src/lib/assets.ts");
 
-	for (const pose of characters.Nomer.slice(0, 2)) {
+	for (const pose of [characters.Nomer, characters["Chibi & Bit"]].flatMap((group) =>
+		group.slice(0, 2),
+	)) {
 		const still = firstFrame(pose);
-		const metadata = await sharp("apps/playground/public" + still.src).metadata();
+		const metadata = await sharp("examples" + still.src).metadata();
 
 		assert.equal(metadata.width, previewCell);
 		assert.equal(metadata.height, previewCell);
 		assert(metadata.hasAlpha);
 		assert.deepEqual(still, {
 			...pose.preview,
-			src: "/" + pose.poseKey.replace("/", "-") + ".avif",
+			src: "/mascots/companion/" + pose.poseKey.replace("/", "-") + ".avif",
 			columns: 1,
 			rows: 1,
 			sequence: [0],
@@ -331,6 +333,7 @@ test("Every gallery preset matches a unique transparent sheet", async () => {
 	const seen = new Set();
 
 	assert.deepEqual(Object.keys(characters), [
+		"Chibi & Bit",
 		"Nomer",
 		"Tala",
 		"Tibo",
@@ -360,6 +363,7 @@ test("Linear previews and original sheets keep clear margins and no isolated haz
 	const { characters } = await import("../apps/playground/src/data/animations.ts");
 
 	for (const { animation } of [
+		...characters["Chibi & Bit"],
 		...characters.Byte,
 		...characters.Mochi,
 		...characters.Sprout,
@@ -615,4 +619,30 @@ test("Continuity normalizes stills and detects upper silhouette drift per cell",
 		JSON.parse(result.stdout).results.map((r) => r.warnings),
 		[[], ["upper"]],
 	);
+});
+
+test("Hero sheets have matching grids and valid frame timings", async () => {
+	const clips = await readJson("apps/playground/src/components/companion/clips.json");
+	const { companionPaths, companionPath } =
+		await import("../apps/playground/src/data/companion.ts");
+	const files = await readdir("examples/mascots/companion");
+
+	assert.deepEqual(files.sort(), companionPaths.map((path) => path.split("/").pop()).sort());
+
+	for (const [action, clip] of Object.entries(clips)) {
+		const { width, height, hasAlpha } = await sharp("examples" + companionPath(action)).metadata();
+
+		assert.equal(width, 128 * clip.columns, action);
+		assert.equal(height, 128 * clip.rows, action);
+		assert.ok(hasAlpha, action);
+		assert.equal(clip.durations.length, clip.sequence.length, action);
+		assert.ok(
+			clip.durations.every((ms) => ms > 0),
+			action,
+		);
+		assert.ok(
+			clip.sequence.every((i) => Number.isInteger(i) && i >= 0 && i < clip.columns * clip.rows),
+			action,
+		);
+	}
 });

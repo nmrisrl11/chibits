@@ -1,3 +1,4 @@
+import { companionPaths } from "../apps/playground/src/data/companion.ts";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
@@ -20,6 +21,7 @@ const { values, positionals } = parseArgs({
 	options: {
 		sync: { type: "boolean" },
 		previews: { type: "boolean" },
+		companion: { type: "boolean" },
 		reference: { type: "boolean" },
 		"dry-run": { type: "boolean" },
 		verify: { type: "boolean" },
@@ -32,6 +34,11 @@ assert(
 );
 assert(!(values.verify && values["dry-run"]), "Choose one read-only mode");
 assert(!values.reference || (values.sync && !values.previews), "Use --reference with sync only");
+
+assert(
+	!values.companion || (values.sync && !values.reference && !values.previews),
+	"Use --companion with sync only",
+);
 
 const cache = "public, max-age=31536000, immutable";
 const bucket = "assets";
@@ -56,8 +63,13 @@ const gallery = Object.values(characters)
 		};
 	});
 
-const entries = values.reference
-	? Object.values(reference).map((path) => ({
+const extras = values.companion
+	? companionPaths
+	: values.reference
+		? Object.values(reference)
+		: null;
+const entries = extras
+	? extras.map((path) => ({
 			animation: path === wave.src ? wave : null,
 			file: resolve("examples" + path),
 			Key: prefix + path,
@@ -79,7 +91,9 @@ for (const entry of plan) {
 	if (!entry.animation) {
 		const meta = await sharp(Body).metadata();
 
-		assert(meta.format === "webp" && meta.width === 512 && meta.height === 512);
+		if (values.companion) assert(meta.format === "heif" && meta.hasAlpha, entry.file);
+		else assert(meta.format === "webp" && meta.width === 512 && meta.height === 512);
+
 		files.push({ ...entry, Body });
 		continue;
 	}
@@ -109,8 +123,12 @@ for (const entry of plan) {
 	files.push({ ...entry, Body });
 }
 
+function contentType(path) {
+	return path.endsWith(".avif") ? "image/avif" : "image/webp";
+}
+
 function disposition(path) {
-	if (values.previews || values.reference) return "inline";
+	if (values.previews || extras) return "inline";
 
 	return 'attachment; filename="' + path.split("/").pop() + '"';
 }
@@ -120,7 +138,7 @@ async function verify({ url, Body }) {
 
 	assert.equal(response.status, 200, url);
 	assert.equal(response.headers.get("content-disposition"), disposition(url));
-	assert.equal(response.headers.get("content-type"), "image/webp");
+	assert.equal(response.headers.get("content-type"), contentType(url));
 	assert.match(response.headers.get("cache-control") ?? "", /max-age=31536000/);
 	assert.match(response.headers.get("cache-control") ?? "", /immutable/);
 	assert(Body.equals(Buffer.from(await response.arrayBuffer())), "Public file mismatch " + url);
@@ -162,7 +180,7 @@ async function exists(r2, item) {
 	}
 	assert(
 		info.ContentDisposition === disposition(item.Key) &&
-			info.ContentType === "image/webp" &&
+			info.ContentType === contentType(item.Key) &&
 			info.CacheControl === cache &&
 			info.ContentLength === item.Body.length,
 		"Immutable metadata conflict " + item.Key,
@@ -210,7 +228,7 @@ async function sync() {
 				Key,
 				Body,
 				IfNoneMatch: "*",
-				ContentType: "image/webp",
+				ContentType: contentType(Key),
 				CacheControl: cache,
 				ContentDisposition: disposition(Key),
 			}),

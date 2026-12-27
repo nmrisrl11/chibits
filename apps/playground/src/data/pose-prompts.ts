@@ -1,4 +1,10 @@
 const movements = {
+	"chibi/hello": "Raise one hand and wave twice with a wink.",
+	"chibi/idle": "Breathe slowly while a little companion circles overhead.",
+	"chibi/thinking": "Tilt the head and bring one hand to the chin as three thought bubbles appear.",
+	"chibi/creating": "Guide a floating companion to trace a star in midair.",
+	"chibi/alive": "Jump joyfully as a little star opens its eyes, then land softly.",
+	"chibi/oops": "Stumble as a companion splits into three, then catch them and recover.",
 	"codi/typing": "Tap the keys of a small laptop and blink with a smile.",
 	"codi/debugging": "Sweep a magnifying glass over the laptop and grin at the discovery.",
 	"codi/building": "Raise a wooden mallet and tap a yellow block.",
@@ -86,6 +92,7 @@ const movements = {
 export type PoseKey = keyof typeof movements;
 
 const subjects = {
+	chibi: "a tiny artist and a floating companion of your own design",
 	codi: "an ivory robot with a dark visor, mint eyes and a mint cat-ear hoodie",
 	claudie: "a fluffy orange creature with a sunburst mane, peach cheeks and brown paws",
 

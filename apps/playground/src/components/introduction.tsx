@@ -1,11 +1,11 @@
 import { ArrowDownIcon } from "lucide-react";
 import { Button } from "./ui/button";
 import { SkillGuide } from "./guide/skill-guide";
-import { PhotoDemo } from "./guide/photo-demo";
+import { HeroMotion } from "./companion/hero-motion";
 
 export function Introduction() {
 	return (
-		<section className="grid items-center border-b py-12 md:grid-cols-[1.35fr_1fr] md:gap-7 lg:py-16">
+		<section className="relative grid items-center border-b pt-12 pb-16 md:grid-cols-[1.35fr_1fr] md:gap-7 lg:py-16">
 			<div>
 				<h1 className="mb-5 text-4xl font-semibold tracking-tight sm:text-5xl md:mb-4 lg:text-6xl">
 					Tiny characters.
@@ -37,7 +37,7 @@ export function Introduction() {
 					<SkillGuide />
 				</div>
 			</div>
-			<PhotoDemo />
+			<HeroMotion />
 		</section>
 	);
 }

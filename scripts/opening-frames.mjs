@@ -1,8 +1,11 @@
+import { posters, companionPath } from "../apps/playground/src/data/companion.ts";
 import sharp from "sharp";
 import { characters } from "../apps/playground/src/data/animations.ts";
 import { previewCell } from "../apps/playground/src/lib/assets.ts";
 
-for (const { poseKey, animation } of characters.Nomer.slice(0, 2)) {
+for (const { poseKey, animation } of Object.values(characters)
+	.flat()
+	.filter((p) => posters.includes(p.poseKey))) {
 	const sheet = sharp("examples/mascots/" + poseKey + ".webp");
 	const { width, height } = await sheet.metadata();
 	const cell = width / animation.columns;
@@ -19,5 +22,5 @@ for (const { poseKey, animation } of characters.Nomer.slice(0, 2)) {
 		})
 		.resize(previewCell)
 		.avif({ quality: 76, effort: 7 })
-		.toFile("apps/playground/public/" + poseKey.replace("/", "-") + ".avif");
+		.toFile("examples" + companionPath(poseKey));
 }

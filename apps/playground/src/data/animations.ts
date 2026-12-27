@@ -31,6 +31,63 @@ function pose(name: string, path: PoseKey, settings: Preset) {
 }
 
 export const characters = {
+	"Chibi & Bit": [
+		pose("Hello", "chibi/hello", {
+			columns: 3,
+			rows: 2,
+			sequence: [0, 1, 2, 3, 4, 5, 4, 3, 2, 1],
+			durations: [390, 90, 100, 130, 110, 210, 110, 150, 110, 200],
+			baseline: 90,
+			scale: 1,
+			shadowWidth: 38,
+		}),
+		pose("Idle", "chibi/idle", {
+			columns: 4,
+			rows: 3,
+			sequence: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+			durations: [590, 250, 230, 230, 220, 220, 320, 290, 235, 235, 240, 540],
+			baseline: 90,
+			scale: 1,
+			shadowWidth: 38,
+		}),
+		pose("Thinking", "chibi/thinking", {
+			columns: 3,
+			rows: 2,
+			sequence: [0, 1, 2, 3, 4, 5, 4, 3, 2, 1],
+			durations: [320, 195, 210, 205, 210, 550, 175, 175, 180, 180],
+			baseline: 90,
+			scale: 1,
+			shadowWidth: 38,
+		}),
+		pose("Creating", "chibi/creating", {
+			columns: 4,
+			rows: 3,
+			sequence: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+			durations: [240, 150, 160, 150, 150, 150, 150, 150, 150, 150, 400, 400],
+			baseline: 90,
+			scale: 1,
+			shadowWidth: 38,
+		}),
+		pose("Alive!", "chibi/alive", {
+			columns: 3,
+			rows: 3,
+			sequence: [0, 1, 2, 3, 4, 5, 6, 7, 8],
+			durations: [155, 215, 180, 110, 190, 110, 145, 115, 280],
+			baseline: 90,
+			scale: 1,
+			shadowWidth: 38,
+			shadowScale: [1, 1, 1, 0.8, 0.65, 0.8, 1, 1, 1],
+		}),
+		pose("Oops", "chibi/oops", {
+			columns: 4,
+			rows: 3,
+			sequence: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+			durations: [260, 150, 125, 125, 130, 155, 145, 240, 150, 140, 155, 425],
+			baseline: 90,
+			scale: 1,
+			shadowWidth: 38,
+		}),
+	],
 	Nomer: [
 		pose("Wave", "nomer/wave", {
 			sequence: [0, 1, 2, 1, 3, 4, 0, 1, 2, 1, 5],
