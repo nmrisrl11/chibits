@@ -1,57 +1,54 @@
 "use client";
 
-import * as React from "react";
-import { cn } from "@/lib/utils";
-import * as SliderPrimitive from "@radix-ui/react-slider";
+import { useEffect, useRef, type ComponentProps, type CSSProperties } from "react";
 
-function Slider({
-	className,
-	"aria-label": label,
-	"aria-valuetext": valueText,
-	defaultValue,
+type Props = Pick<
+	ComponentProps<"input">,
+	"aria-label" | "aria-valuetext" | "name" | "step" | "className"
+> & {
+	min: number;
+	max: number;
+	value: number;
+	onValueChange: (value: number) => void;
+	onValueCommit: () => void;
+};
+
+export function Slider({
+	min,
+	max,
 	value,
-	min = 0,
-	max = 100,
+	onValueChange,
+	onValueCommit,
+	className,
 	...props
-}: React.ComponentProps<typeof SliderPrimitive.Root>) {
-	const _values = React.useMemo(
-		() => (Array.isArray(value) ? value : Array.isArray(defaultValue) ? defaultValue : [min, max]),
-		[value, defaultValue, min, max],
-	);
+}: Props) {
+	const input = useRef<HTMLInputElement>(null);
+
+	// Native change fires when a drag commits. React onChange fires for each movement.
+	useEffect(() => {
+		const node = input.current;
+
+		node?.addEventListener("change", onValueCommit);
+
+		return () => node?.removeEventListener("change", onValueCommit);
+	}, [onValueCommit]);
+
+	const progress = (value - min) / Math.max(1, max - min);
 
 	return (
-		<SliderPrimitive.Root
-			data-slot="slider"
-			defaultValue={defaultValue}
-			value={value}
+		<input
+			{...props}
+			ref={input}
+			type="range"
 			min={min}
 			max={max}
-			className={cn(
-				"relative flex min-h-6 w-full touch-none items-center select-none data-disabled:opacity-50 data-vertical:h-full data-vertical:min-h-40 data-vertical:w-auto data-vertical:flex-col",
-				className,
-			)}
-			{...props}
-		>
-			<SliderPrimitive.Track
-				data-slot="slider-track"
-				className="relative grow overflow-hidden rounded-full bg-muted-foreground data-horizontal:h-1 data-horizontal:w-full data-vertical:h-full data-vertical:w-1"
-			>
-				<SliderPrimitive.Range
-					data-slot="slider-range"
-					className="absolute bg-primary select-none data-horizontal:h-full data-vertical:w-full"
-				/>
-			</SliderPrimitive.Track>
-			{Array.from({ length: _values.length }, (_, index) => (
-				<SliderPrimitive.Thumb
-					aria-label={label}
-					aria-valuetext={valueText}
-					data-slot="slider-thumb"
-					key={index}
-					className="relative block size-3 shrink-0 rounded-full border border-foreground bg-background ring-ring/50 transition-[color,box-shadow] select-none after:absolute after:-inset-2 hover:ring-3 focus-visible:ring-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground active:ring-3 disabled:pointer-events-none disabled:opacity-50"
-				/>
-			))}
-		</SliderPrimitive.Root>
+			value={value}
+			onChange={(event) => onValueChange(event.currentTarget.valueAsNumber)}
+			style={{ "--progress": progress } as CSSProperties}
+			className={
+				"sprite-range h-6 rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground " +
+				(className ?? "w-full")
+			}
+		/>
 	);
 }
-
-export { Slider };

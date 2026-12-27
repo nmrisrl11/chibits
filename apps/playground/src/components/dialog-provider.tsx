@@ -1,19 +1,21 @@
 "use client";
 
-import { createContext, useContext, useId, useState, type ReactNode } from "react";
+import { createContext, useContext, useId, type MouseEvent, useState, type ReactNode } from "react";
+
+type ActiveDialog = { id: string; trigger: HTMLButtonElement };
 
 const DialogContext = createContext<{
-	active: string | null;
-	setActive: (value: string | null) => void;
+	active: ActiveDialog | null;
+	setActive: (value: ActiveDialog | null) => void;
 } | null>(null);
 
 export function DialogProvider({ children }: { children: ReactNode }) {
-	const [active, setActive] = useState<string | null>(null);
+	const [active, setActive] = useState<ActiveDialog | null>(null);
 
 	return <DialogContext.Provider value={{ active, setActive }}>{children}</DialogContext.Provider>;
 }
 
-export function usePlaygroundDialog() {
+export function usePlaygroundDialog(onOpen?: () => void) {
 	const id = useId();
 	const context = useContext(DialogContext);
 
@@ -22,8 +24,18 @@ export function usePlaygroundDialog() {
 	const { active, setActive } = context;
 
 	return {
-		open: active === id,
+		open: active?.id === id,
 		covered: active !== null,
-		setOpen: (open: boolean) => setActive(open ? id : null),
+		triggerProps: {
+			type: "button" as const,
+			"aria-haspopup": "dialog" as const,
+			"aria-expanded": active?.id === id,
+			onClick: (event: MouseEvent<HTMLButtonElement>) => {
+				setActive({ id, trigger: event.currentTarget });
+				onOpen?.();
+			},
+		},
+		active,
+		close: () => setActive(null),
 	};
 }

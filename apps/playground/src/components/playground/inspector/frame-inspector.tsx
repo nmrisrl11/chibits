@@ -121,8 +121,8 @@ export function FrameInspector({ name, poseKey, animation, playing, shadow, spee
 					name="frame"
 					aria-label="Frame"
 					aria-valuetext={(frame ?? current) + 1 + " of " + count}
-					value={[frame ?? current]}
-					onValueChange={([v]) => setFrame(v)}
+					value={frame ?? current}
+					onValueChange={setFrame}
 					onValueCommit={() => track("control_used", { sheet: animation.src, control: "scrub" })}
 				/>
 				<p className="text-xs text-muted-foreground">

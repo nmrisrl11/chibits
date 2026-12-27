@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { CoffeeLink } from "@/components/coffee-link";
 import { DialogProvider } from "@/components/dialog-provider";
 import { StatusPreview } from "@/components/status-preview";
@@ -37,7 +38,9 @@ function Playground() {
 		<>
 			<main id="main" tabIndex={-1} data-playground="">
 				<DialogProvider>
-					<Introduction />
+					<Suspense>
+						<Introduction />
+					</Suspense>
 					<section className="py-9 sm:py-12">
 						<h2
 							id="playground"
@@ -47,7 +50,9 @@ function Playground() {
 							{brand.heading}
 						</h2>
 						<p className="mt-2 text-sm text-muted-foreground sm:text-base">{brand.intro}</p>
-						<Gallery />
+						<Suspense>
+							<Gallery />
+						</Suspense>
 					</section>
 				</DialogProvider>
 				<script

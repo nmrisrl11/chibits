@@ -4,7 +4,6 @@ import { useCardVisibility } from "./use-card-visibility";
 import { usePreview } from "./opening-frames";
 import { ArrowUpRightIcon } from "lucide-react";
 import { Chibit } from "chibits";
-import { Dialog, DialogTrigger } from "@/components/ui/dialog";
 import dynamic from "next/dynamic";
 import { type ComponentProps } from "react";
 
@@ -21,21 +20,19 @@ type Props = ComponentProps<typeof FrameInspector> & {
 
 export function MascotCard({ size, eager, preloadOnWideScreens, preview, ...props }: Props) {
 	const { name, animation, shadow, playing, speed } = props;
-	const { open, setOpen, covered } = usePlaygroundDialog();
+	const { open, triggerProps, covered } = usePlaygroundDialog(() =>
+		track("inspector_opened", { sheet: animation.src }),
+	);
 	const { stage, loaded, visible } = useCardVisibility();
 	const displayed = usePreview(props.poseKey, preview, visible);
 	const count = animation.columns * animation.rows;
 
 	return (
-		<Dialog
-			open={open}
-			onOpenChange={(next) => {
-				setOpen(next);
-
-				if (next) track("inspector_opened", { sheet: animation.src });
-			}}
-		>
-			<DialogTrigger className="group flex w-full flex-col overflow-hidden rounded-2xl border bg-background text-left transition-[translate,border-color,box-shadow] duration-150 ease-out hover:border-ring motion-safe:hover:-translate-y-0.5 motion-safe:hover:shadow-sm motion-safe:active:translate-y-0">
+		<>
+			<button
+				{...triggerProps}
+				className="group flex w-full flex-col overflow-hidden rounded-2xl border bg-background text-left transition-[translate,border-color,box-shadow] duration-150 ease-out hover:border-ring motion-safe:hover:-translate-y-0.5 motion-safe:hover:shadow-sm motion-safe:active:translate-y-0"
+			>
 				<span
 					ref={stage}
 					className="flex h-48 w-full items-center justify-center sprite-stage px-2 pt-5 sm:h-52"
@@ -64,8 +61,8 @@ export function MascotCard({ size, eager, preloadOnWideScreens, preview, ...prop
 						className="size-4 text-muted-foreground group-hover:text-foreground"
 					/>
 				</span>
-			</DialogTrigger>
+			</button>
 			{open && <FrameInspector {...props} />}
-		</Dialog>
+		</>
 	);
 }

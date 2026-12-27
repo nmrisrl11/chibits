@@ -77,3 +77,28 @@
 		outline-color: Highlight;
 	}
 }
+
+@media (forced-colors: none) {
+	.sprite-range {
+		appearance: none;
+		--fill: calc(6px + (100% - 12px) * var(--progress));
+		background: linear-gradient(to right, var(--foreground) var(--fill), var(--subtle) var(--fill))
+			center / 100% 4px no-repeat;
+	}
+	.sprite-range::-webkit-slider-thumb {
+		appearance: none;
+		width: 12px;
+		height: 12px;
+		border-radius: 50%;
+		background: var(--background);
+		border: 1px solid var(--foreground);
+	}
+	.sprite-range::-moz-range-thumb {
+		box-sizing: border-box;
+		width: 12px;
+		height: 12px;
+		border-radius: 50%;
+		background: var(--background);
+		border: 1px solid var(--foreground);
+	}
+}
