@@ -7,7 +7,7 @@ npm ci
 npm run dev
 ```
 
-Open the local URL printed by Next.js. Use the character picker to switch between Nomer, Tala, Tibo, Dog, Cat, Byte, Mochi, Sprout, Codi and Claudie. Open a card to inspect frames and copy its TSX. For the portable version see the [React API](component-api.md).
+Open the local URL printed by Next.js. Use the character picker to switch between Nomer, Tala, Tibo, Dog, Cat, Chibi & Bit, Byte, Mochi, Sprout, Codi and Claudie. Open a card to inspect frames and copy its TSX. For the portable version see the [React API](component-api.md).
 
 The header’s theme menu defaults to **System**. Choose **Light** or **Dark** to override your device preference. The playground saves the choice in local storage. Select **System** to follow device changes again.
 
@@ -58,13 +58,13 @@ Only a push to main that passes all six checks can deploy. Pull requests and man
 
 The [brand settings](../apps/playground/src/lib/brand.json) drive the metadata, manifest, structured data, status copy and logo generator. Run `npm run brand` after changing the name, repository or tagline. The [standalone SVG variants](brand) stay outside the deployed app. Local and preview builds request no indexing. Production lists only the homepage in the sitemap. Web Analytics accepts only the canonical production playground and discards query strings and fragments.
 
-The [gallery](../apps/playground/src/data/animations.ts) exposes six sheets per character. Local development and preview builds read those 60 files from [examples](../examples/mascots). The four extra Nomer sheets remain local references. Vercel production builds use [the asset URL helper](../apps/playground/src/lib/assets.ts) and exclude the sample directory. Keep brand icons, social metadata and the generated component text on the application origin.
+The [gallery](../apps/playground/src/data/animations.ts) exposes six sheets per character. Local development and preview builds read those files from [examples](../examples/mascots). The four extra Nomer sheets remain local references. Vercel production builds use [the asset URL helper](../apps/playground/src/lib/assets.ts) and exclude the sample directory. Keep brand icons, social metadata and the generated component text on the application origin.
 
 ## R2 sprite sheets
 
-The first two Nomer cards show small local AVIF stills while their animation sheets load in parallel. Run `node scripts/opening-frames.mjs` after changing Wave or Celebrate to regenerate those first frames. The player, inspector and downloads still use the complete animation sheets.
+The first two Chibi & Bit and Nomer cards show AVIF stills while their animation sheets load in parallel. Run `node scripts/opening-frames.mjs` after changing Hello, Idle, Wave or Celebrate to regenerate those first frames. The player, inspector and downloads still use the complete animation sheets.
 
-Production gallery cards use 192px cells under `assets/chibits/v1/previews-192/`. The inspector, downloads, copied code and manifest use the original `mascots/` sheets. Set `NEXT_PUBLIC_ASSETS_URL=https://assets.nmrisrl.dev/chibits/v1` only in Vercel Production. Local builds and previews prerender the 60 gallery files and three reference images. Production emits no local sheets. Byte, Mochi, Sprout, Codi and Claudie use a linear preview resize with isolated alpha cleanup. Earlier immutable previews keep their original encoder settings.
+Production gallery cards use 192px cells under `assets/chibits/v1/previews-192/`. The inspector, downloads, copied code and manifest use the original `mascots/` sheets. Set `NEXT_PUBLIC_ASSETS_URL=https://assets.nmrisrl.dev/chibits/v1` only in Vercel Production. Local builds and previews prerender the 66 gallery files, three reference images and companion AVIFs. Production emits no local sheets. Byte, Mochi, Sprout, Codi and Claudie use a linear preview resize with isolated alpha cleanup. Earlier immutable previews keep their original encoder settings.
 
 Run commands from the repository root. The upload and sync commands read `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY` and optional `R2_BUCKET_NAME=assets` from the shell or ignored root `.env.local`. Use credentials scoped to this bucket. Keep them out of Vercel and browser code. Public verification needs no credentials.
 
@@ -72,6 +72,9 @@ Run commands from the repository root. The upload and sync commands read `R2_ACC
 npm run assets:sync -- --dry-run
 npm run assets:upload -- examples/mascots/nomer/wave.webp --dry-run
 npm run assets:verify
+npm run assets:sync -- --companion --dry-run
+npm run assets:sync -- --companion
+npm run assets:verify -- --companion
 npm run assets:sync -- --previews --dry-run
 npm run assets:sync -- --previews
 npm run assets:verify -- --previews
@@ -80,7 +83,7 @@ npm run assets:sync -- --reference
 npm run assets:verify -- --reference
 ```
 
-Review the keys before removing `--dry-run`. By default, sync selects only gallery entries. Use `--reference` separately for the photo, character and wave in [the guide example](../examples/mascots/reference). Both commands validate the sheets, compare existing objects and skip identical bytes. They never delete objects or replace existing keys. The preview flag generates smaller inline WebPs in memory and checks the grid, transparency and byte savings before uploading. Verify originals, previews and reference assets before releasing a new prefix. The original uploader preserves the original WebPs and sets attachment filenames for direct downloads without cross-origin JavaScript access.
+Review the keys before removing `--dry-run`. By default, sync selects only gallery entries. Use `--companion` for hero sheets and gallery stills. Use a new key or version prefix when replacing immutable artwork. Use `--reference` separately for the photo, character and wave in [the guide example](../examples/mascots/reference). Both commands validate the sheets, compare existing objects and skip identical bytes. They never delete objects or replace existing keys. The preview flag generates smaller inline WebPs in memory and checks the grid, transparency and byte savings before uploading. Verify originals, previews, companion assets and reference assets before releasing a new prefix. The original uploader preserves the original WebPs and sets attachment filenames for direct downloads without cross-origin JavaScript access.
 
 Objects use `public, max-age=31536000, immutable`. For changed artwork, increment the version in the asset helper, sync the new prefix and verify it before switching the public environment variable. Retain prior versions for cached clients.
 
@@ -88,4 +91,4 @@ Objects use `public, max-age=31536000, immutable`. For changed artwork, incremen
 
 Use Node.js 24 and Vercel CLI 65.12.1. From the linked workspace root, run `vercel pull --yes --environment=production` and then `npm run build:vercel`. This builds and audits the artifact locally without publishing. On Windows the command uses the JavaScript CLI shipped with the global Vercel installation to avoid native builder symlinks. Install it with `npm install -g vercel@65.12.1` if needed.
 
-Next.js exports static files. Keep cache headers in `apps/playground/vercel.json`. Icons and the social image have a one-day browser lifetime. Unversioned component source and the sprite manifest revalidate before reuse. The inspector shares one successful source request per page load and retries failures on reopen. Next.js manages immutable hashed chunks. The production catalog lists R2 URLs in `/mascots/manifest.json`. The local and preview exports include the actual samples. The audit reports static files and the entire output directory separately. The latter includes build diagnostics.
+Next.js exports static files. Keep cache headers in `apps/playground/vercel.json`. Icons and the social image have a one-day browser lifetime. Unversioned component source and the sprite manifest revalidate before reuse. The inspector shares one successful source request per page load and retries failures on reopen. Next.js manages immutable hashed chunks. The production catalog lists R2 URLs in `/mascots/manifest.json`. The local and preview exports include the actual samples. The audit rejects bundled WebPs and AVIFs and reports static files and the entire output directory separately. The latter includes build diagnostics.

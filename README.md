@@ -40,20 +40,21 @@ npm ci
 npm run dev
 ```
 
-Open [localhost:3000](http://localhost:3000) or the address printed by Next.js. Choose from 60 animations across ten characters. Each has six sheets.
+Open [localhost:3000](http://localhost:3000) or the address printed by Next.js. Choose from 66 animations across eleven collections. Each has six sheets.
 
-| Character | Animations                                                                |
-| --------- | ------------------------------------------------------------------------- |
-| Nomer     | Wave, Celebrate, Offline, Lookout, Sleep, Empty                           |
-| Tala      | Sowing, Watering, Repotting, Pruning, Harvesting, Wheelbarrow             |
-| Tibo      | Limit reached, Waiting, Almost there, Reset, Token drop, Restored         |
-| Dog       | Paw wave, Head tilt, Fetch, Beg, Shake off, Nap                           |
-| Cat       | Yarn chase, Stretch, Groom, Pounce, Knead, Doze                           |
-| Byte      | 404 Not found, 403 Forbidden, 500 Server error, Loading, Error, Success   |
-| Mochi     | Empty cart, Order placed, Processing, Shipping, Delivered, Payment failed |
-| Sprout    | Welcome, Empty state, In progress, Achievement, Reminder, Streak lost     |
-| Codi      | Typing, Debugging, Building, Tests passed, Build failed, Deploying        |
-| Claudie   | Thinking, Writing, Reading, Idea, Confused, Celebrating                   |
+| Character   | Animations                                                                |
+| ----------- | ------------------------------------------------------------------------- |
+| Chibi & Bit | Hello, Idle, Thinking, Creating, Alive!, Oops                             |
+| Nomer       | Wave, Celebrate, Offline, Lookout, Sleep, Empty                           |
+| Tala        | Sowing, Watering, Repotting, Pruning, Harvesting, Wheelbarrow             |
+| Tibo        | Limit reached, Waiting, Almost there, Reset, Token drop, Restored         |
+| Dog         | Paw wave, Head tilt, Fetch, Beg, Shake off, Nap                           |
+| Cat         | Yarn chase, Stretch, Groom, Pounce, Knead, Doze                           |
+| Byte        | 404 Not found, 403 Forbidden, 500 Server error, Loading, Error, Success   |
+| Mochi       | Empty cart, Order placed, Processing, Shipping, Delivered, Payment failed |
+| Sprout      | Welcome, Empty state, In progress, Achievement, Reminder, Streak lost     |
+| Codi        | Typing, Debugging, Building, Tests passed, Build failed, Deploying        |
+| Claudie     | Thinking, Writing, Reading, Idea, Confused, Celebrating                   |
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="docs/images/mascot-preview.webp">
