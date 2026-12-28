@@ -64,6 +64,8 @@ Review the character first and each still pose second. After animation review yo
 
 ## From photo to Chibit
 
+Attach just your photo for the default human style. Codex uses Nomer as its primary drawing reference, Tala for optional details and your photo for likeness. You can request another style or provide your own drawing. An approved character keeps its existing design.
+
 Lina is a fictional character. We generated the studio photo, then used that image as the reference for the drawing. Look for the freckles, wavy bob, mustard beanie and striped shirt. The drawing exaggerates the head and simplifies the clothing so those details read at small sizes.
 
 |                                                    AI-generated photo                                                     |                                                             Full-body Chibit                                                              |                                            Wave                                            |
@@ -102,7 +104,7 @@ If the original profile lives in another project, give Codex its location and na
 
 ## Local workflow
 
-Use Node.js 24 and run `npm ci` from the Chibits root. Open [the tool guide](../skills/chibits/references/tools.md) for the recipe, CLI and standalone setup. Sharp is only needed for authoring. The HTML preview runs offline. No reference photos or generated sheets are included with the skill.
+Use Node.js 24 and run `npm ci` from the Chibits root. Open [the tool guide](../skills/chibits/references/tools.md) for the recipe, CLI and standalone setup. Sharp is only needed for authoring. The HTML preview runs offline. The skill includes two [illustrated style references](../skills/chibits/assets/style/README.md). It contains no reference photos or sprite sheets.
 
 Run `npm run test:skill` to check gallery sheets, packing, transparency, offline previews, profile imports, proportion comparisons and file preservation. Run `npm run format` and `npm run format:check` before sharing revisions.
 
