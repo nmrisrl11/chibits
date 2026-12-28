@@ -27,7 +27,7 @@ From your React project, install for **this project only**. Add `-g` for all pro
 npx skills add nmrisrl11/chibits --skill chibits -a codex -y
 ```
 
-Start a new Codex chat in the app. The playground’s **Use the Codex skill** guide has separate controls for installation scope and workflow. You can switch workflows without reinstalling. [New to Codex?](docs/creating-mascots.md#first-time-using-codex) · [Update Chibits](docs/creating-mascots.md#update-chibits)
+Start a new Codex chat in the app. The playground’s **Use the Codex skill** guide has separate controls for installation scope and workflow. You can switch workflows without reinstalling. [New to Codex?](docs/creating-mascots.md#first-time-using-codex) · [Troubleshooting](docs/creating-mascots.md#troubleshooting) · [Update Chibits](docs/creating-mascots.md#update-chibits)
 
 Open any gallery animation and expand **Sample Codex prompt** to copy a starting point for your own character and movement.
 

@@ -28,7 +28,14 @@ npx skills add "/absolute/path/to/chibits/skills/chibits" --skill chibits -a cod
 
 Open a fresh Codex session in the target app. A project install needs no global copy. See the [Windows discovery test](skill-acceptance-test.md#automatic-discovery-without-a-global-installation). The skill includes the React player, review templates and validation scripts. Codex checks for Sharp before packing and installs it locally if needed. First use may require network approval. The playground defaults to `nmrisrl11/chibits`. Set `NEXT_PUBLIC_CHIBITS_SKILL_SOURCE` to override the source at build time.
 
-If discovery fails, restart Codex in the target project. Check the installed location with `node ".agents/skills/chibits/scripts/check-tools.mjs"` for a project install, or substitute the absolute user installation path. On Windows keep the normal account home. Redirecting `HOME` or `USERPROFILE` can put the global install outside Codex's search path. A fresh `CODEX_HOME` does not isolate user-wide skills.
+## Troubleshooting
+
+- **`$chibits` is missing.** Restart Codex in the app where you installed the skill. Run `npx skills list` for a project install or `npx skills list -g` for a global install. On Windows, redirecting `HOME` or `USERPROFILE` can put a global install outside Codex’s search path.
+- **Chibits appears twice.** Check both lists and confirm which copy Codex is using before [updating the skill](#update-chibits). A fresh `CODEX_HOME` still sees user-wide skills.
+- **Sharp setup fails.** Check that `node -v` reports Node.js 24. From the project root, run `node ".agents/skills/chibits/scripts/check-tools.mjs"` or use the absolute path to the global copy. If Sharp is missing, check npm network access and write permissions before retrying setup. If WebP encoding fails, check the native binaries for your platform.
+- **Codex can’t generate artwork.** Check that image generation is available in the current chat and review any pending tool permission requests.
+- **The mascot stays still.** The player respects your device’s reduced-motion setting. In the playground, choose **Play all** or use **Next frame** in the inspector to review individual frames.
+- **The React component is blank.** Open the sheet URL directly in your browser. For example, `/wave.webp` should load the file at `public/wave.webp`. If it loads, compare the preset’s rows and columns with the [sprite grid](sprite-specification.md).
 
 ## Update Chibits
 
