@@ -3,6 +3,7 @@
 Keep this private. Update after each revision. Distinguish user approval from agent selection in one-pass mode.
 
 - Approved reference and revision
+- Identity source, style references and concept review at 128px
 - Hair, face, eye shape and expression
 - Skin tone and palette
 - Outfit, accessories, cuffs and footwear

@@ -20,7 +20,9 @@ For returning characters and existing apps follow [continuation and Next.js](ref
 
 - Look for supplied references, approved stills and earlier decisions first. Ask only for missing essentials, such as which person to depict or what action they want. A written description is sufficient. If asked for ideas, propose actions before illustrating.
 - Use a private working folder outside public and source-controlled paths. Keep original references private. Start a new revision for each attempt. Record approved choices using [the profile](assets/templates/character.md).
-- Read [art direction](references/art-direction.md) and [continuity](references/character-consistency.md). Inspect the actual reference at full size. Create one transparent full-body character concept. In guided mode show it inline and wait for design approval. Reuse an already approved character without asking again.
+- Read [art direction](references/art-direction.md) and [continuity](references/character-consistency.md). Reuse an approved character without restyling it. Follow an explicit style request over the default.
+- For a new human chibi in the default style, open [Nomer](assets/style/nomer.png) from this installed skill. Attach that image as the primary drawing reference alongside the user's identity input. Consult [Tala](assets/style/tala.png) only for supplementary detail. Do not ask the user for a playground sprite.
+- Create one transparent full-body concept. Run the [concept review](references/art-direction.md#concept-review) before showing it or starting poses. In guided mode show the checked concept inline and wait for design approval.
 
 ## Approve the action
 
