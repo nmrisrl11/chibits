@@ -28,6 +28,34 @@ function run(command, args, ok = true, cwd = process.cwd()) {
 	return result.stderr;
 }
 
+test("The installed skill points to faithful single-frame playground references", async () => {
+	const instructions = await readFile(root + "SKILL.md", "utf8");
+	const guide = await readFile(root + "references/art-direction.md", "utf8");
+
+	for (const [name, pose] of [
+		["nomer", "wave"],
+		["tala", "water"],
+	]) {
+		const file = "assets/style/" + name + ".png";
+
+		assert(instructions.includes("](" + file + ")"));
+		assert(guide.includes("](../" + file + ")"));
+
+		const still = await sharp(root + file)
+			.raw()
+			.toBuffer({ resolveWithObject: true });
+		const frame = await sharp("examples/mascots/" + name + "/" + pose + ".webp")
+			.extract({ left: 0, top: 0, width: 288, height: 288 })
+			.raw()
+			.toBuffer();
+
+		assert.equal(still.info.width, 288);
+		assert.equal(still.info.height, 288);
+		assert.equal(still.info.channels, 4);
+		assert(still.data.equals(frame), name + " differs from its playground sprite");
+	}
+});
+
 test("The documented wave configuration matches the packing recipe", async () => {
 	assert.deepEqual(await readJson(root + "assets/templates/wave.json"), recipe.animation);
 });

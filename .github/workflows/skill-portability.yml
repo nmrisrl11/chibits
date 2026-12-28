@@ -38,6 +38,9 @@ jobs:
           (
             cd "$project"
             npx --yes skills@1.12.2 add "$GITHUB_WORKSPACE/skills/chibits" --skill chibits -a codex -y
+            for image in nomer tala; do
+              cmp "$GITHUB_WORKSPACE/skills/chibits/assets/style/$image.png" ".agents/skills/chibits/assets/style/$image.png"
+            done
             node .agents/skills/chibits/scripts/check-tools.mjs --setup --character test
           )
           npm run test:discovery -- "$project"
